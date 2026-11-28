@@ -44,6 +44,8 @@ button{font:inherit;cursor:pointer}
 .fb{min-width:190px;padding:6px 12px 8px;background:rgba(40,25,14,.92);border:2px solid #1a0f07;border-radius:3px;color:#f3e3bd;text-align:center;font-size:14px;cursor:pointer;touch-action:manipulation}
 @property --ra{syntax:'<angle>';inherits:false;initial-value:0deg}
 @keyframes rspin{to{--ra:360deg}}
+#qband{position:relative}
+#qband .ring{position:absolute;inset:3px;border-radius:5px;padding:3px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;filter:drop-shadow(0 0 3px rgba(255,214,110,.8));pointer-events:none}
 .fb.cur{border-color:#e04030;box-shadow:0 0 12px rgba(255,50,30,.55)}
 .fb.cur::after{content:'';position:absolute;inset:-4px;border-radius:5px;padding:3px;background:conic-gradient(from var(--ra),transparent 0deg,transparent 200deg,rgba(255,60,40,.25) 250deg,#ff3b2f 315deg,#ffd2c4 345deg,#ff3b2f 358deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:rspin 1.8s linear infinite;filter:drop-shadow(0 0 5px #ff3b2f);pointer-events:none;z-index:3}
 .fb.pick{animation:pk 1s infinite}@keyframes pk{50%{border-color:#9fd0ff}}
@@ -1221,11 +1223,11 @@ function updCast(){const el=$('#cast');if(targeting){el.style.display='block';$(
 $('#castx').onclick=()=>{targeting=null;updCast()};
 
 /* ---------- actions ---------- */
-let bandT=0,potT=0;
+let bandT=0,bandS=0,potT=0;
 function useItem(it){const d=ID[it.d];
  if(d.t==='potion'){if(now<potT){log('You must wait to drink another potion.','bad');return}potT=now+6000;take(P.pack,it.d,1);sfx('gulp');
   if(it.d==='hpot'){vxHeal(P,false);const h=rint(12,22);P.hp=Math.min(maxHP(),P.hp+h);floatTxt(P,'+'+h,'#7aff8a')}else{const h=rint(15,25);P.mana=Math.min(maxMana(),P.mana+h);floatTxt(P,'+'+h,'#8ab0ff')}log('You drink the potion.','sys')}
- else if(d.t==='bandage'){if(bandT>now){log('You are already applying a bandage.','bad');return}if(P.hp>=maxHP()){log('You are at full health.','sys');return}take(P.pack,'bandage',1);bandT=now+Math.max(1500,4000-P.dex*25);sfx('cloth');log('You begin applying the bandage.','sys');setTimeout(()=>{if(P.dead)return;const ok=R()<.55+P.sk.healing/220;gain('healing');if(ok){vxHeal(P,false);const h=Math.round(rint(5,10)+P.sk.healing*.32);P.hp=Math.min(maxHP(),P.hp+h);floatTxt(P,'+'+h,'#7aff8a');log('You finish applying the bandage.','sys')}else log('You fail to heal yourself much.','bad');bandT=0},bandT-now)}
+ else if(d.t==='bandage'){if(bandT>now){log('You are already applying a bandage.','bad');return}if(P.hp>=maxHP()){log('You are at full health.','sys');return}take(P.pack,'bandage',1);bandS=now;bandT=now+Math.max(1500,4000-P.dex*25);sfx('cloth');log('You begin applying the bandage.','sys');setTimeout(()=>{if(P.dead)return;const ok=R()<.55+P.sk.healing/220;gain('healing');if(ok){vxHeal(P,false);const h=Math.round(rint(5,10)+P.sk.healing*.32);P.hp=Math.min(maxHP(),P.hp+h);floatTxt(P,'+'+h,'#7aff8a');log('You finish applying the bandage.','sys')}else log('You fail to heal yourself much.','bad');bandT=0},bandT-now)}
  else if(d.t==='food'){take(P.pack,it.d,1);sfx('gulp');const h=rint(2,5);P.hp=Math.min(maxHP(),P.hp+h);log('You eat the '+d.n.toLowerCase()+'. Delicious!','sys')}
  else if(d.t==='scroll'){if(!hasBook()){log('You need a spellbook to learn this.','bad');return}if(P.spells.includes(d.sp)){log('You already know '+SPM[d.sp].n+'.','sys');return}take(P.pack,it.d,1);P.spells.push(d.sp);log('You inscribe '+SPM[d.sp].n+' into your spellbook!','loot')}
  else if(it.d==='dyetub'){openPanel('dye');return}
@@ -1401,6 +1403,7 @@ document.querySelectorAll('#bar [data-p]').forEach(b=>b.onclick=()=>{const k=b.d
 
 /* ---------- quick bar & hud ---------- */
 let pinCaster=false;
+function updBand(){const b=$('#qband');if(!b)return;const on=bandT>now&&bandT>bandS;let r=b.querySelector('.ring');if(!on){if(r)r.remove();return}if(!r){r=document.createElement('span');r.className='ring';b.appendChild(r)}const d=(clamp((now-bandS)/(bandT-bandS),0,1)*360).toFixed(1);r.style.background=`conic-gradient(#ffe08a ${d}deg,rgba(0,0,0,.3) ${d}deg)`}
 function buildQuick(){const q=$('#quick');q.innerHTML=`${lootNear?'<button class="btn gold" id="qloot">Loot</button>':''}<button class="btn atk" id="qatk">${P&&P.atk?'Next target':'Attack'}</button>${P&&P.atk?'<button class="btn" id="qstop">Stop</button>':''}<button class="btn" id="qband">Bandage</button><button class="btn" id="qpot">Heal Potion</button>`;
  const pn=$('#pins');pinCaster=!!P&&(hasBook()||P.spells.length>0);pn.classList.toggle('off',!pinCaster);pn.innerHTML=P?[0,1,2,3].map(i=>{const s=P.pins[i];return s?`<button class="pin" data-q="${s}" title="${i+1}. ${SPM[s].n}" aria-label="Cast ${SPM[s].n} (${i+1})">${spIcon(s)}<span class="n">${i+1}</span></button>`:`<button class="pin empty" data-empty="1" title="Empty slot — pin a spell from your spellbook" aria-label="Empty spell slot ${i+1}"><span class="es"></span><span class="n">${i+1}</span></button>`}).join(''):'';
  pn.querySelectorAll('[data-empty]').forEach(b=>b.onclick=()=>openPanel('book'));
@@ -1889,7 +1892,7 @@ function loop(t){if(window.__pause){last=t;requestAnimationFrame(loop);return}no
   ents=ents.filter(e=>!(e.kind==='corpse'&&(now-e.t0>e.life||e.emptyAt&&now-e.emptyAt>CORPSE_EMPTY_MS)));
   if(openP==='corpse'&&(!ents.includes(panel.corpse)||panel.corpse.map!==P.map||cheb(P,panel.corpse)>2))closePanel();
   regen();if(now>spawnT){spawnT=now+2000;spawnTick()}
-  render();updTarget();drawMini();if(dirty){dirty=false;refresh()}else updHUD();
+  render();updTarget();drawMini();updBand();if(dirty){dirty=false;refresh()}else updHUD();
   if(now>saveT){saveT=now+10000;save()}}
  requestAnimationFrame(loop)}
 
