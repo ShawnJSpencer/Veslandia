@@ -51,6 +51,17 @@ button{font:inherit;cursor:pointer}
 #journal{position:fixed;left:max(8px,env(safe-area-inset-left));bottom:max(8px,env(safe-area-inset-bottom));width:min(430px,52vw);pointer-events:none;font-size:14px;color:#fff;text-shadow:0 1px 2px #000,0 0 3px #000}
 #journal div{transition:opacity 1s;margin-top:2px}
 @media(max-width:600px){.btn{min-height:40px;padding:4px 9px;font-size:14px}.btn.atk{min-width:0;font-size:15px}#bar .row{gap:4px}}
+#pins{position:fixed;right:max(8px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px}
+#pins:empty{display:none}
+.pin{position:relative;width:62px;height:62px;padding:0;border-radius:10px;border:2px solid #2a1709;background:radial-gradient(ellipse at 40% 35%,#f4e7c4 0%,#e6d3a2 55%,#c9ad72 100%);box-shadow:inset 0 0 0 3px rgba(239,226,191,.6),inset 0 0 0 4px rgba(80,45,15,.45),inset 0 0 10px rgba(90,55,20,.45),0 3px 6px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center}
+.pin:active{transform:translateY(1px)}
+.pin svg{width:50px;height:50px;overflow:visible}
+.pin .k{fill:none;stroke:#2b1709;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pin .t{fill:none;stroke:#2b1709;stroke-width:1;stroke-linecap:round;opacity:.7}
+.pin .i{fill:#2b1709;stroke:none}
+.pin .w{stroke:none;opacity:.32}
+.pin .n{position:absolute;left:3px;top:1px;font:700 11px Cinzel,serif;color:#5a2a10}
+@media(max-height:500px){.pin{width:48px;height:48px}.pin svg{width:40px;height:40px}#pins{top:42%;gap:6px}}
 #journal .sk{color:#9fd0ff}#journal .bad{color:#ff9d8f}#journal .loot{color:#ffe08a}#journal .sys{color:#d9d9d9}
 #panel{position:fixed;right:max(8px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));width:min(400px,calc(100vw - 16px));max-height:calc(100% - 150px);display:none;flex-direction:column;background:var(--wood);border:3px solid #1a0f07;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.6)}
 #panel.open{display:flex}
@@ -107,6 +118,8 @@ input[type=text]{font:inherit;font-size:17px;padding:8px 10px;border-radius:8px;
 <div id="cast"><span id="castt">Select a target</span><button class="btn sm" id="castx">Cancel</button></div>
 <div id="journal"></div>
 <div id="joy"><div id="knob"></div></div><div id="toast"></div>
+<div id="pins"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="inkw" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter></svg>
 <div id="bar">
  <div class="row" id="quick"></div>
  <div class="row">
@@ -445,6 +458,19 @@ const SP=[
  {id:'lightning',n:'Lightning',c:4,w:'Fulgur Ex',r:['mandrake','ash','pearl'],tg:'foe'},
  {id:'recall',n:'Recall',c:4,w:'Domum Ire',r:['pearl','moss','mandrake'],tg:null}];
 const SPM=Object.fromEntries(SP.map(s=>[s.id,s]));
+const SPI={
+ heal:`<path class="w" fill="#b8322a" d="M24 38C10 28 8 20 12 15C16 10 22 12 24 17C26 12 32 10 36 15C40 20 38 28 24 38Z"/><path class="k" d="M24 38C10 28 8 20 12 15C16 10 22 12 24 17C26 12 32 10 36 15C40 20 38 28 24 38Z"/><path class="k" d="M24 21V31M19 26H29"/><path class="t" d="M14 19l2 3M13 24l2 2M33 19l-2 3"/>`,
+ gheal:`<path class="w" fill="#b8322a" d="M24 40C9 30 7 21 11 15C15 10 22 12 24 17C26 12 33 10 37 15C41 21 39 30 24 40Z"/><path class="k" d="M24 40C9 30 7 21 11 15C15 10 22 12 24 17C26 12 33 10 37 15C41 21 39 30 24 40Z"/><path class="t" d="M24 35C14 28 12 22 15 18C18 15 22 16 24 20C26 16 30 15 33 18C36 22 34 28 24 35Z"/><path class="k" d="M24 21V31M19 26H29M24 3V8M10 6l3 4M38 6l-3 4M4 16l5 1M44 16l-5 1"/>`,
+ spark:`<path class="w" fill="#d9822a" d="M24 8L27 21L40 24L27 27L24 40L21 27L8 24L21 21Z"/><path class="k" d="M24 8L27 21L40 24L27 27L24 40L21 27L8 24L21 21Z"/><path class="t" d="M14 14l3 3M34 14l-3 3M14 34l3-3M34 34l-3-3"/><circle class="i" cx="12" cy="12" r="1.3"/><circle class="i" cx="37" cy="37" r="1.3"/><circle class="i" cx="37" cy="11" r="1"/>`,
+ weaken:`<circle class="k" cx="24" cy="5" r="2"/><path class="k" d="M24 7V12M15 13H33M21 14V24L24 22L27 25V14"/><path class="w" fill="#5a4a7a" d="M22 31L25 29L27 32L27 38L24 43L21 38Z"/><path class="k" d="M22 31L25 29L27 32L27 38L24 43L21 38Z"/><path class="t" d="M17 27l-3 2M31 27l3 2M24 26v2"/>`,
+ food:`<path class="w" fill="#b8322a" d="M24 16C18 11 9 14 10 24C11 34 18 40 24 37C30 40 37 34 38 24C39 14 30 11 24 16Z"/><path class="k" d="M24 16C18 11 9 14 10 24C11 34 18 40 24 37C30 40 37 34 38 24C39 14 30 11 24 16Z"/><path class="k" d="M24 16C24 12 25 9 27 7M26 11C30 6 35 7 36 9C33 12 29 12 26 11Z"/><path class="t" d="M15 22l2-3M14 27l2-3M15 32l2-3M30 31l3-2M31 35l2-1"/>`,
+ harm:`<path class="w" fill="#4a5a3a" d="M14 24C14 14 34 14 34 24C34 28 31 29 31 32L17 32C17 29 14 28 14 24Z"/><path class="k" d="M14 24C14 14 34 14 34 24C34 28 31 29 31 32L17 32C17 29 14 28 14 24Z"/><circle class="i" cx="19.5" cy="24" r="2.8"/><circle class="i" cx="28.5" cy="24" r="2.8"/><path class="i" d="M24 27L22.5 30H25.5Z"/><path class="k" d="M18 32V37H30V32M21 32V37M24 32V37M27 32V37"/><path class="t" d="M8 40L16 36M40 40L32 36M8 10l4 3M40 10l-4 3"/>`,
+ protect:`<path class="w" fill="#2f5fae" d="M24 6L38 11C38 25 33 35 24 42C15 35 10 25 10 11Z"/><path class="k" d="M24 6L38 11C38 25 33 35 24 42C15 35 10 25 10 11Z"/><path class="t" d="M24 10L34 13.5C34 24 30 32 24 37.5C18 32 14 24 14 13.5Z"/><path class="k" d="M24 16V33M24 23L18 17M24 23L30 17"/>`,
+ fireball:`<path class="w" fill="#d9822a" d="M28 12A8 8 0 1 1 27.9 12Z"/><circle class="k" cx="28" cy="20" r="8"/><path class="k" d="M28 15C32 16 33 22 28 24C25 25 24 21 27 20"/><path class="k" d="M22 26C16 30 12 34 7 41M24 28C20 33 16 36 13 41M20 24C15 26 10 29 6 34"/><path class="t" d="M33 9l2-3M38 15l3-1M38 24l3 1M31 30l1 3"/>`,
+ teleport:`<path class="w" fill="#6a3a9a" d="M24 9A15 15 0 1 1 23.9 9Z"/><path class="k" d="M24 24c2 0 3-2 2-3.5c-1.5-2.5-6-1.5-6 2c0 4 5 6 8.5 4c4.5-2.5 4-9-.5-11.5c-5-3-12 0-12.5 6c-.5 6.5 5 11.5 11 11c7-.5 11.5-6 11-12.5"/><path class="t" d="M8 8l2 2M10 8l-2 2M39 38l2 2M41 38l-2 2M40 7v3M38.5 8.5h3"/>`,
+ lightning:`<path class="w" fill="#6a7a8a" d="M13 22C8 22 8 15 13 15C13 10 20 9 23 12C25 8 33 8 34 13C39 13 40 21 35 22Z"/><path class="k" d="M13 22C8 22 8 15 13 15C13 10 20 9 23 12C25 8 33 8 34 13C39 13 40 21 35 22Z"/><path class="w" fill="#e9c46a" style="opacity:.6" d="M25 22L19 32H24L20 43L31 29H26L29 22Z"/><path class="k" d="M25 22L19 32H24L20 43L31 29H26L29 22"/><path class="t" d="M14 26l-2 4M35 26l-2 4M12 33l-1 2M37 33l-1 2"/>`,
+ recall:`<path class="w" fill="#8a6a3a" d="M15 22V36H33V22L24 14Z"/><path class="k" d="M12 24L24 13L36 24M15 22V36H33V22M21 36V29H27V36M30 18V14H33V21"/><path class="k" d="M8 30C4 18 12 6 24 5C30 5 35 7 38 10M38 10l-1-5M38 10l-5 1"/><path class="t" d="M17 25h3M28 25h3M10 39H38"/>`};
+const spIcon=id=>`<svg viewBox="0 0 48 48" aria-hidden="true"><g filter="url(#inkw)">${SPI[id]||`<circle class="k" cx="24" cy="24" r="12"/>`}</g></svg>`;
 const MANA=[0,4,6,9,11];
 for(const s of SP)if(s.c>1)def('scroll_'+s.id,{n:'Scroll: '+s.n,t:'scroll',p:[0,0,40,80,150][s.c],ic:'scroll',v:'mage',sp:s.id});
 const WT=['Sharp','Fierce','Brutal','Mighty','Legendary'],AT=['Sturdy','Reinforced','Hardened','Fortified','Invulnerable'];
@@ -1039,10 +1065,11 @@ function drawMapPanel(){const c=$('#mapc'),g=c.getContext('2d'),m=MAPS[P.map],s=
 document.querySelectorAll('#bar [data-p]').forEach(b=>b.onclick=()=>{const k=b.dataset.p;if(openP===k)closePanel();else openPanel(k)});
 
 /* ---------- quick bar & hud ---------- */
-function buildQuick(){const q=$('#quick');q.innerHTML=`<button class="btn atk" id="qatk">${P&&P.atk?'Next target':'Attack'}</button><button class="btn${P&&P.war?' on':''}" id="qwar">${P&&P.war?'War mode':'Peace'}</button><button class="btn" id="qband">Bandage</button><button class="btn" id="qpot">Heal Potion</button>`+(P?P.pins.map((s,i)=>`<button class="btn" data-q="${s}">${i+1}. ${SPM[s].n}</button>`).join(''):'');
+function buildQuick(){const q=$('#quick');q.innerHTML=`<button class="btn atk" id="qatk">${P&&P.atk?'Next target':'Attack'}</button><button class="btn${P&&P.war?' on':''}" id="qwar">${P&&P.war?'War mode':'Peace'}</button><button class="btn" id="qband">Bandage</button><button class="btn" id="qpot">Heal Potion</button>`;
+ const pn=$('#pins');pn.innerHTML=P?P.pins.map((s,i)=>`<button class="pin" data-q="${s}" title="${i+1}. ${SPM[s].n}" aria-label="Cast ${SPM[s].n} (${i+1})">${spIcon(s)}<span class="n">${i+1}</span></button>`).join(''):'';
  $('#qwar').onclick=toggleWar;$('#qatk').onclick=()=>attackNearest(true);$('#qband').onclick=()=>{const it=P.pack.find(i=>i.d==='bandage');if(it)useItem(it);else log('You have no bandages.','bad')};
  $('#qpot').onclick=()=>{const it=P.pack.find(i=>i.d==='hpot');if(it)useItem(it);else log('You have no heal potions.','bad')};
- q.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>cast(b.dataset.q))}
+ pn.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>cast(b.dataset.q))}
 function toggleWar(){P.war=!P.war;if(!P.war){P.atk=null;P.chase=false}buildQuick()}
 function foes(){const m=MAPS[P.map];return ents.filter(e=>e.kind==='mob'&&e.map===P.map&&!e.dead&&cheb(P,e)<=10&&los(m,P.x,P.y,e.x,e.y)).sort((a,b)=>cheb(P,a)-cheb(P,b)||(Math.hypot(a.x-P.x,a.y-P.y)-Math.hypot(b.x-P.x,b.y-P.y)))}
 function attackNearest(cycle){if(!P||P.dead)return;const L=foes();if(!L.length){log('No enemies nearby. Explore outside the town walls to find some.','sys');return}
