@@ -31,7 +31,12 @@ button{font:inherit;cursor:pointer}
 .bar b{position:absolute;inset:0;font-size:10px;line-height:12px;text-align:center;color:#fff;text-shadow:0 1px 1px #000;font-weight:700}
 #hpb i{background:linear-gradient(#e0574d,#9e231c)}#mpb i{background:linear-gradient(#5f93e8,#244f9e)}
 #hud .gold{font-size:13px;margin-top:4px;color:var(--gold)}
-#tgt{position:fixed;left:50%;transform:translateX(-50%);top:max(8px,env(safe-area-inset-top));min-width:180px;padding:6px 12px;background:rgba(40,25,14,.88);border:2px solid #1a0f07;border-radius:10px;color:#f3e3bd;display:none;text-align:center;font-size:14px}
+#tgt{position:fixed;left:50%;transform:translateX(-50%);top:max(8px,env(safe-area-inset-top));display:flex;flex-direction:column;gap:5px;z-index:4}
+.fb{min-width:190px;padding:5px 10px 7px;background:rgba(40,25,14,.9);border:2px solid #1a0f07;border-radius:10px;color:#f3e3bd;text-align:center;font-size:14px;cursor:pointer;touch-action:manipulation}
+.fb.cur{border-color:#e04030;box-shadow:0 0 0 2px rgba(224,64,48,.4)}
+.fb.pick{animation:pk 1s infinite}@keyframes pk{50%{border-color:#9fd0ff}}
+.fb .bar i{background:linear-gradient(#e0574d,#9e231c)}
+#hud.pick{pointer-events:auto;cursor:pointer;animation:pk 1s infinite}
 #tgt .bar i{background:linear-gradient(#e0574d,#9e231c)}
 #cast{position:fixed;left:50%;top:22%;transform:translateX(-50%);background:rgba(20,30,60,.9);color:#dfe8ff;padding:8px 14px;border-radius:10px;border:2px solid #0b1430;display:none;font-weight:700;text-align:center}
 #cast button{margin-left:8px}
@@ -98,7 +103,7 @@ input[type=text]{font:inherit;font-size:17px;padding:8px 10px;border-radius:8px;
 <div id="hud"><div class="nm"><span id="hnm">Adventurer</span><span id="hwar"></span></div>
 <div class="bar" id="hpb"><i></i><b></b></div><div class="bar" id="mpb"><i></i><b></b></div>
 <div class="gold" id="hgold"></div></div>
-<div id="tgt"><div id="tnm"></div><div class="bar"><i id="thp"></i></div></div>
+<div id="tgt"></div>
 <div id="cast"><span id="castt">Select a target</span><button class="btn sm" id="castx">Cancel</button></div>
 <div id="journal"></div>
 <div id="joy"><div id="knob"></div></div><div id="toast"></div>
@@ -405,7 +410,8 @@ def('ingot',{n:'Iron Ingot',pl:'iron ingots',t:'res',stack:1,p:6,ic:'ingot',v:'s
 def('dyetub',{n:'Dye Tub',t:'tool',p:50,ic:'dyetub',v:'tailor'});
 // reagents
 const REAGS=[['pearl','Black Pearl','#26222a'],['moss','Blood Moss','#8a2a2a'],['garlic','Garlic','#efe8d6'],['ginseng','Ginseng','#c8955a'],['mandrake','Mandrake Root','#9a6a3a'],['shade','Nightshade','#5e3a7a'],['silk','Spider Silk','#f4f4f4'],['ash','Sulfurous Ash','#d8c04a']];
-for(const[id,n,h]of REAGS)def(id,{n,t:'reag',stack:1,p:id==='pearl'||id==='mandrake'?6:4,ic:'reag_'+id,h,v:'mage'});
+const RPL={pearl:'black pearls',moss:'blood moss',garlic:'garlic',ginseng:'ginseng',mandrake:'mandrake roots',shade:'nightshade',silk:'spider silk',ash:'sulfurous ash'};
+for(const[id,n,h]of REAGS)def(id,{n,pl:RPL[id],t:'reag',stack:1,p:id==='pearl'||id==='mandrake'?6:4,ic:'reag_'+id,h,v:'mage'});
 def('gold',{n:'Gold Coin',pl:'gold coins',t:'gold',stack:1,p:1,ic:'gold'});
 def('hpot',{n:'Heal Potion',pl:'heal potions',t:'potion',stack:1,p:15,ic:'potion',h:'#d8b030',v:'healer'});
 def('mpot',{n:'Mana Potion',pl:'mana potions',t:'potion',stack:1,p:20,ic:'potion',h:'#3a6ad8',v:'mage'});
@@ -717,7 +723,7 @@ function newPlayer(name,tk,look,cols){
  for(const s of SK)P.sk[s]=t.sk[s]||0;
  const give=[['shirt',cols.shirt],['pants',cols.pants],['shoes']];
  for(const a of give)equip(mkItem(a[0],1,a[1]?{h:a[1]}:{}),true);
- for(const a of t.items()){const n=typeof a[1]==='number'?a[1]:1,h=typeof a[1]==='string'?a[1]:null;const it=mkItem(a[0],n,h?{h}:{});const d=ID[a[0]];if(d.slot)equip(it,true);else addItem(P.pack,it)}
+ for(const a of t.items()){const n=typeof a[1]==='number'?a[1]:1,h=cols.outer&&ID[a[0]].slot&&OUTER.has(ID[a[0]].slot)?cols.outer:typeof a[1]==='string'?a[1]:null;const it=mkItem(a[0],n,h?{h}:{});const d=ID[a[0]];if(d.slot)equip(it,true);else addItem(P.pack,it)}
  addItem(P.pack,mkItem('gold',150));addItem(P.pack,mkItem('bread',5));
  P.hp=maxHP();P.mana=maxMana()}
 const maxHP=()=>50+Math.floor(P.str/2),maxMana=()=>P.int;
@@ -734,7 +740,10 @@ const metalWorn=()=>Object.values(P.eq).some(it=>ID[it.d].metal&&ID[it.d].slot!=
 
 /* ---------- journal & text ---------- */
 const jEl=$('#journal');
-function log(t,c=''){const d=document.createElement('div');d.textContent=t;if(c)d.className=c;jEl.appendChild(d);while(jEl.children.length>7)jEl.firstChild.remove();setTimeout(()=>{d.style.opacity='0';setTimeout(()=>d.remove(),1100)},9000)}
+const RCOL=['#ece6d6','#62d862','#4ab0ff','#c084ff','#ffa030'],RNAME=['Common','Uncommon','Rare','Epic','Legendary'];
+function rarity(it){if(it.un)return 4;if(it.m)return it.m.tier>=5?4:it.m.tier>=4?3:it.m.tier>=2?2:1;if(it.ex)return 1;const t=ID[it.d].t;if(t==='scroll')return 2;if(t==='gem')return it.d==='diamond'?2:1;return 0}
+const rcol=it=>it.d==='gold'?'#ffd35a':RCOL[rarity(it)];
+function log(t,c='',col){const d=document.createElement('div');d.textContent=t;if(c)d.className=c;if(col)d.style.color=col;jEl.appendChild(d);while(jEl.children.length>14)jEl.firstChild.remove();setTimeout(()=>{d.style.opacity='0';setTimeout(()=>d.remove(),1100)},9000)}
 let floaters=[],speech=[],fx=[];
 const say=(e,t,col='#fff')=>{speech=speech.filter(s=>!(s.e===e&&now-s.t0>400));speech.push({e,t,col,t0:now})};
 const floatTxt=(e,t,col)=>floaters.push({map:e.map,x:e.rx,y:e.ry,t,col,t0:now});
@@ -859,7 +868,7 @@ function targetPick(e,tile){const s=targeting.s;
   if(cheb(P,e)>12||!los(MAPS[P.map],P.x,P.y,e.x,e.y)){log('That is too far away or out of sight.','bad');return}
   faceTo(P,e);apply(s,e);targeting=null;updCast();if(!P.atk){P.atk=e}return}
  if(s.tg==='ground'){const m=MAPS[P.map];if(!tile||!walkT(m,tile.x,tile.y)||occupied(P.map,tile.x,tile.y,P)||cheb(P,tile)>11||!los(m,P.x,P.y,tile.x,tile.y)){log('You cannot teleport there.','bad');return}apply(s,null,tile);targeting=null;updCast()}}
-function updCast(){const el=$('#cast');if(targeting){el.style.display='block';$('#castt').textContent=targeting.s.n+': '+(targeting.s.tg==='friend'?'tap yourself':targeting.s.tg==='ground'?'tap a spot':'tap a creature')}else if(casting){el.style.display='block';$('#castt').textContent='Casting '+casting.s.n+'…'}else el.style.display='none'}
+function updCast(){const el=$('#cast');if(targeting){el.style.display='block';$('#castt').textContent=targeting.s.n+': '+(targeting.s.tg==='friend'?'tap yourself or your status box':targeting.s.tg==='ground'?'tap a spot':'tap a creature or its health bar')}else if(casting){el.style.display='block';$('#castt').textContent='Casting '+casting.s.n+'…'}else el.style.display='none'}
 $('#castx').onclick=()=>{targeting=null;updCast()};
 
 /* ---------- actions ---------- */
@@ -947,13 +956,13 @@ const panel=$('#panel'),pbody=$('#pbody');
 function openPanel(k,arg){openP=k;selItem=null;if(k==='corpse')panel.corpse=arg;panel.classList.add('open');refresh()}
 function closePanel(){openP=null;panel.classList.remove('open');shopNpc=null}
 $('#pclose').onclick=closePanel;
-const slotHTML=(it,src,i)=>`<div class="slot${it.m?' mag':''}${selItem&&selItem.it===it?' sel':''}" data-a="sel" data-src="${src}" data-i="${i}" title="${esc(iname(it))}"><img alt="" src="${icon(it)}">${ID[it.d].stack&&it.n>1?`<span class="q">${it.n}</span>`:''}</div>`;
+const slotHTML=(it,src,i)=>`<div class="slot${selItem&&selItem.it===it?' sel':''}" data-a="sel" data-src="${src}" data-i="${i}" title="${esc(iname(it))}"${rarity(it)?` style="box-shadow:inset 0 0 0 2px ${RCOL[rarity(it)]};background:${RCOL[rarity(it)]}22"`:''}><img alt="" src="${icon(it)}">${ID[it.d].stack&&it.n>1?`<span class="q">${it.n}</span>`:''}</div>`;
 function itemDesc(it){const d=ID[it.d];let s=[];if(d.dmg){const b=(it.m?it.m.tier*2+(it.m.tier>3?2:0):0)+(it.ex?2:0);s.push(`Damage ${d.dmg[0]+b}–${d.dmg[1]+b}`,`Speed ${(d.spd/1000).toFixed(1)}s`,SKN[d.sk]);if(it.m&&it.m.hit)s.push(`+${it.m.hit}% to hit`);if(d.two)s.push('Two-handed')}
  if(d.ar)s.push(`Armor ${d.ar+(it.m?it.m.tier:0)+(it.ex?2:0)}`);if(it.d==='ore')s.push('Smelt it at the smithy forge');if(it.d==='ingot')s.push("Use a smith's hammer at the smithy to craft");if(it.d==='pickaxe')s.push('Tap a rock to mine ore');if(d.metal)s.push('Metal: blocks meditation');if(d.t==='cloth')s.push('Color: '+hueName(hueOf(it)));if(d.t==='reag')s.push('Spell reagent');if(d.t==='scroll')s.push('Teaches '+SPM[d.sp].n+' (circle '+SPM[d.sp].c+')');if(d.bless)s.push('Blessed: kept on death');if(it.un)s.push('Legendary blade of the Draugr Jarl');
  s.push('Worth about '+ival(it)+' gold');return s.join(' · ')}
 function refresh(){updHUD();if(!openP)return;const T=$('#ptitle');let h='';
  if(openP==='pack'){T.textContent='Backpack';const g=count(P.pack,'gold');h+=`<div class="muted">Gold in pack: <b>${g}</b> · Bank: <b>${count(P.bank,'gold')}</b> · ${P.pack.length} items</div><div class="grid" style="margin-top:8px">${P.pack.map((it,i)=>slotHTML(it,'pack',i)).join('')||'<div class="muted">Empty</div>'}</div>`;
-  if(selItem&&selItem.src==='pack'){const it=selItem.it,d=ID[it.d];h+=`<div class="detail"><b>${esc(iname(it))}</b><div class="muted">${esc(itemDesc(it))}</div><div class="acts">${d.slot?'<button class="btn sm" data-a="equip">Equip</button>':''}${(['potion','bandage','food','scroll','tool'].includes(d.t)||it.d==='ore')?'<button class="btn sm" data-a="use">Use</button>':''}${nearBanker()?'<button class="btn sm" data-a="dep">Deposit</button>':''}<button class="btn sm" data-a="drop">Discard</button></div></div>`}}
+  if(selItem&&selItem.src==='pack'){const it=selItem.it,d=ID[it.d];h+=`<div class="detail"><b style="color:${rarity(it)?shade(RCOL[rarity(it)],-.35):'inherit'}">${esc(iname(it))}</b>${rarity(it)?` <span class="muted">${RNAME[rarity(it)]}</span>`:''}<div class="muted">${esc(itemDesc(it))}</div><div class="acts">${d.slot?'<button class="btn sm" data-a="equip">Equip</button>':''}${(['potion','bandage','food','scroll','tool'].includes(d.t)||it.d==='ore')?'<button class="btn sm" data-a="use">Use</button>':''}${nearBanker()?'<button class="btn sm" data-a="dep">Deposit</button>':''}<button class="btn sm" data-a="drop">Discard</button></div></div>`}}
  else if(openP==='doll'){T.textContent=P.name;h+=`<canvas id="doll" width="320" height="380" style="width:160px;height:190px;display:block;margin:0 auto;border-radius:10px;background:radial-gradient(ellipse at 50% 80%,#c9b483,#e9dab3)"></canvas>
   <div class="stats" style="margin-top:8px"><div>Strength<b>${P.str}</b></div><div>Hit points<b>${P.hp}/${maxHP()}</b></div><div>Dexterity<b>${P.dex}</b></div><div>Mana<b>${P.mana}/${maxMana()}</b></div><div>Intelligence<b>${P.int}</b></div><div>Armor<b>${armor()}</b></div><div>Damage<b>${(()=>{const w=weap();return Math.round(w.dmg[0]+w.bd)+'–'+Math.round(w.dmg[1]*(1+P.sk.tactics/200+P.str/300)+w.bd)})()}</b></div><div>Gold<b>${totalGold()}</b></div></div>
   <h3>Equipped (tap to remove)</h3>${['head','chest','shirt','robe','cloak','gloves','legs','pants','feet','hand','shield'].filter(s=>P.eq[s]).map(s=>`<div class="row2" data-a="uneq" data-s="${s}" style="cursor:pointer"><img alt="" src="${icon(P.eq[s])}"><div class="grow">${esc(iname(P.eq[s]))}</div><span class="muted">${s}</span></div>`).join('')}`}
@@ -986,7 +995,7 @@ pbody.addEventListener('input',e=>{if(e.target.id==='jx'){JOY.x=+e.target.value;
 pbody.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a;
  if(a==='sel'){const src=el.dataset.src,i=+el.dataset.i;const list=src==='pack'?P.pack:src==='bank'?P.bank:panel.corpse.items;const it=list[i];if(!it)return;
   if(openP==='bank'){if(src==='bank'){P.bank.splice(i,1);addItem(P.pack,it)}else{P.pack.splice(i,1);addItem(P.bank,it)}dirty=true}
-  else if(openP==='corpse'){list.splice(i,1);addItem(P.pack,it);sfx(it.d==='gold'?'coin':'loot');if(it.d==='gold')vxGold(P);log('You take '+iname(it)+'.','loot');dirty=true}
+  else if(openP==='corpse'){list.splice(i,1);addItem(P.pack,it);sfx(it.d==='gold'?'coin':'loot');if(it.d==='gold')vxGold(P);log('You take '+iname(it)+'.','',rcol(it));dirty=true}
   else selItem={it,src}}
  else if(a==='equip'){equip(selItem.it);selItem=null;dirty=true}
  else if(a==='use'){const it=selItem.it;selItem=null;useItem(it);return}
@@ -1001,7 +1010,7 @@ pbody.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)
  else if(a==='buy'){const d=el.dataset.d,n=+el.dataset.n,cost=ID[d].p*n;if(!pay(cost)){say(shopNpc,'You cannot afford that.','#ffe08a');return}
   const it=mkItem(d,n);addItem(P.pack,it);sfx('coin');log(`You buy ${iname(it)} for ${cost} gold.`,'loot');dirty=true}
  else if(a==='sell'){const it=P.pack.find(x=>x.u==+el.dataset.u);if(!it)return;const each=Math.max(1,Math.floor(ival(it)/2)),tot=each*(ID[it.d].stack?it.n:1);P.pack.splice(P.pack.indexOf(it),1);addItem(P.pack,mkItem('gold',tot));sfx('coin');log(`You sell ${iname(it)} for ${tot} gold.`,'loot');dirty=true}
- else if(a==='lootall'){const c=panel.corpse;for(const it of c.items)addItem(P.pack,it);sfx('coin');vxGold(P);log('You take everything.','loot');c.items=[];dirty=true}
+ else if(a==='lootall'){const c=panel.corpse;log('You loot:','sys');for(const it of [...c.items].sort((a,b)=>rarity(b)-rarity(a))){log('  '+iname(it)+(rarity(it)>=2?'  ('+RNAME[rarity(it)]+')':''),'',rcol(it));addItem(P.pack,it)}sfx('coin');vxGold(P);c.items=[];dirty=true;closePanel();return}
  else if(a==='make'){const r=RECIPES.find(x=>x[0]===el.dataset.d);if(!r||!nearForge())return;const[d,ing,min]=r,c=craftCh(min);if(count(P.pack,'ingot')<ing||c<=0)return;gain('blacksmith',1.3);P.swT=now;sfx('anvil');
   if(R()<c){take(P.pack,'ingot',ing);const it=mkItem(d,1);if(R()<clamp((P.sk.blacksmith-min)/160,0,.4)){it.ex=1;it.by=P.name}addItem(P.pack,it);log(`You create ${iname(it)}.`,'loot')}else{take(P.pack,'ingot',Math.ceil(ing/2));log('You failed to create the item, and some metal was lost.','bad')}dirty=true}
  else if(a==='hue'){panel.hue=+el.dataset.i}
@@ -1038,7 +1047,17 @@ let hudKey='';
 function updHUD(){if(!P)return;const k=[P.name,P.hp,maxHP(),P.mana,maxMana(),count(P.pack,'gold'),P.war,P.prot>now,SUN.label,P.map].join('|');if(k===hudKey)return;hudKey=k;
  $('#hnm').textContent=P.name;$('#hwar').textContent=(P.prot>now?'Shielded · ':'')+(P.map!=='over'?'Underground':SUN.label);
  $('#hpb i').style.width=(100*P.hp/maxHP())+'%';$('#hpb b').textContent=P.hp+' / '+maxHP();$('#mpb i').style.width=(100*P.mana/Math.max(1,maxMana()))+'%';$('#mpb b').textContent=P.mana+' / '+maxMana();$('#hgold').textContent=count(P.pack,'gold')+' gold'}
-function updTarget(){const t=P&&P.atk,el=$('#tgt');if(!t){el.style.display='none';return}el.style.display='block';$('#tnm').textContent=cap(t.def.n);$('#thp').style.width=(100*Math.max(0,t.hp)/t.maxhp)+'%'}
+let fbKey='';
+function updTarget(){const el=$('#tgt');if(!P){el.innerHTML='';return}
+ const L=[];if(P.atk&&!P.atk.dead)L.push(P.atk);
+ for(const e of ents)if(e.kind==='mob'&&e.map===P.map&&!e.dead&&!L.includes(e)&&(e.target===P&&cheb(P,e)<=14))L.push(e);
+ if(targeting&&targeting.s.tg==='foe')for(const e of foes())if(!L.includes(e))L.push(e);
+ const show=L.slice(0,4),pk=targeting&&targeting.s.tg==='foe',key=show.map(e=>e.id).join(',')+'|'+(P.atk?P.atk.id:0)+'|'+pk;
+ if(key!==fbKey){fbKey=key;el.innerHTML=show.map(e=>`<div class="fb${e===P.atk?' cur':''}${pk?' pick':''}" data-id="${e.id}"><div>${esc(cap(e.def.n))}${e===P.atk?' · target':''}</div><div class="bar"><i></i></div></div>`).join('')}
+ el.querySelectorAll('.fb').forEach((d,i)=>{const e=show[i];if(e)d.querySelector('i').style.width=(100*Math.max(0,e.hp)/e.maxhp)+'%'});
+ $('#hud').classList.toggle('pick',!!(targeting&&targeting.s.tg==='friend'))}
+$('#tgt').addEventListener('click',ev=>{const d=ev.target.closest('.fb');if(!d)return;const e=ents.find(x=>x.id==+d.dataset.id);if(!e||e.dead)return;if(targeting&&targeting.s.tg==='foe')targetPick(e,null);else attackEnt(e)});
+$('#hud').addEventListener('click',()=>{if(targeting&&targeting.s.tg==='friend')targetPick(P,null)});
 
 /* ---------- input ---------- */
 let down=null;
@@ -1479,7 +1498,7 @@ function loop(t){if(window.__pause){last=t;requestAnimationFrame(loop);return}no
   if(down&&!down.ent&&!holdMove&&now-down.t>330&&!targeting){holdMove={sx:down.cx||down.x,sy:down.cy||down.y}}
   padTick();playerTick(dt);for(const e of ents){if(e.kind==='mob'){if(e.map===P.map&&cheb(e,P)<34)mobTick(e,dt)}else if(e.kind==='npc'){moveTick(e,dt);if(R()<dt/9000)e.d8=pick([1,2,3])}else if(e.kind==='critter'&&e.map===P.map)critterTick(e,dt)}
   ents=ents.filter(e=>!(e.kind==='corpse'&&now-e.t0>e.life));
-  if(openP==='corpse'&&!ents.includes(panel.corpse))closePanel();
+  if(openP==='corpse'&&(!ents.includes(panel.corpse)||panel.corpse.map!==P.map||cheb(P,panel.corpse)>2))closePanel();
   regen();if(now>spawnT){spawnT=now+2000;spawnTick()}
   render();updTarget();if(dirty){dirty=false;refresh()}else updHUD();
   if(now>saveT){saveT=now+10000;save()}}
@@ -1503,7 +1522,8 @@ $('#revive').onclick=()=>{P.dead=false;P.hp=Math.ceil(maxHP()/2);$('#dead').styl
 const SKINS=['#f0d0b0','#e8c4a0','#d8a880','#b07a50','#8a5a3a','#5e3a24'],HAIRS=['#1a1410','#4a2e18','#8a5a2a','#c8903a','#e8d090','#a8501a','#d8d8d8'];
 const N1=['Ar','Bjor','Ei','Fre','Gun','Hal','In','Kar','Lei','Sig','Thor','Ul','Vi','As','Ber','Dag','Ey','Hro','Ra','Sol','Tor','Yng','Hel','Ast','Os','Sva','Ket','Run'],N2=['vald','na','rik','dis','mund','grim','hild','stein','rid','ulf','ar','a','vor','gerd','leif','run','bera','ny','fast','geir','laug','mar'];
 const rname=()=>{const n=pick(N1)+pick(N2);return n[0]+n.slice(1).toLowerCase()};
-let cc={name:rname(),tpl:'warrior',skin:1,hair:1,hs:0,shirt:2,pants:12};
+let cc={name:rname(),tpl:'warrior',skin:1,hair:1,hs:0,shirt:2,pants:12,outer:-1};
+const OUTER=new Set(['chest','legs','head','robe','cloak','gloves']);
 function showTitle(force){$('#title').style.display='flex';let saved=null;try{saved=JSON.parse(localStorage.getItem(SKEY)||'null')}catch(e){}
  const card=$('#tcard');
  const sw=(arr,key)=>`<div class="swrow">${arr.map((c,i)=>`<div class="sw${cc[key]===i?' sel':''}" data-cc="${key}" data-i="${i}" style="background:${Array.isArray(c)?c[1]:c}" title="${Array.isArray(c)?c[0]:''}"></div>`).join('')}</div>`;
@@ -1512,15 +1532,16 @@ function showTitle(force){$('#title').style.display='flex';let saved=null;try{sa
  <div class="cc"><div><h3>Name</h3><div class="namerow"><input type="text" id="ccn" maxlength="16" placeholder="Type a name" value="${esc(cc.name)}"><button class="btn sm" id="rnd">Random</button><button class="btn sm" id="clr">Clear</button></div>
  <h3>Path</h3><div class="tpls">${Object.entries(TPL).map(([k,t])=>`<button class="tpl${cc.tpl===k?' sel':''}" data-tpl="${k}"><b>${t.n}</b>${t.d}</button>`).join('')}</div>
  <h3>Skin</h3>${sw(SKINS,'skin')}<h3>Hair</h3>${sw(HAIRS,'hair')}<div class="tabs" style="margin-top:6px">${['Short','Long','Bald'].map((n,i)=>`<button class="btn sm${cc.hs===i?' on':''}" data-hs="${i}">${n}</button>`).join('')}</div>
+ <h3>Outfit color <span class="muted" style="font:400 13px 'Alegreya Sans'">(robe, armor, hat)</span></h3><div class="swrow"><div class="sw${cc.outer===-1?' sel':''}" data-cc="outer" data-i="-1" title="Natural" style="background:repeating-linear-gradient(45deg,#9a7a50 0 5px,#c4ccd6 5px 10px)"></div>${HUES.map((c,i)=>`<div class="sw${cc.outer===i?' sel':''}" data-cc="outer" data-i="${i}" title="${c[0]}" style="background:${c[1]}"></div>`).join('')}</div>
  <h3>Shirt</h3>${sw(HUES,'shirt')}<h3>Pants</h3>${sw(HUES,'pants')}</div>
  <div><canvas id="prev" width="340" height="440"></canvas><button class="btn gold" id="begin" style="width:100%;margin-top:12px">Begin adventure</button>${saved&&force?'<div class="muted" style="margin-top:6px">This replaces your saved character on this device.</div>':''}</div></div>`;
  const pv=()=>{const c=$('#prev'),g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,340,440);const t=TPL[cc.tpl],eq={shirt:{d:'shirt',h:HUES[cc.shirt][1]},pants:{d:'pants',h:HUES[cc.pants][1]},feet:{d:'shoes'}};
-  for(const a of t.items()){const d=ID[a[0]];if(d.slot)eq[d.slot]={d:a[0],h:typeof a[1]==='string'?a[1]:undefined}}drawHuman(g,170,400,6.5,{skin:SKINS[cc.skin],hair:HAIRS[cc.hair],hs:cc.hs},eq,{d8:1})};pv();
+  for(const a of t.items()){const d=ID[a[0]];if(d.slot)eq[d.slot]={d:a[0],h:cc.outer>=0&&OUTER.has(d.slot)?HUES[cc.outer][1]:typeof a[1]==='string'?a[1]:undefined}}drawHuman(g,170,400,6.5,{skin:SKINS[cc.skin],hair:HAIRS[cc.hair],hs:cc.hs},eq,{d8:1})};pv();
  card.onclick=e=>{const t=e.target;if(t.dataset.cc){cc[t.dataset.cc]=+t.dataset.i;cc.name=$('#ccn').value;showTitle(force)}else if(t.closest('[data-tpl]')){cc.tpl=t.closest('[data-tpl]').dataset.tpl;cc.name=$('#ccn').value;showTitle(force)}else if(t.dataset.hs){cc.hs=+t.dataset.hs;cc.name=$('#ccn').value;showTitle(force)}};
  $('#rnd').onclick=e=>{e.stopPropagation();$('#ccn').value=cc.name=rname()};$('#clr').onclick=e=>{e.stopPropagation();$('#ccn').value=cc.name='';$('#ccn').focus()};
  if($('#cont'))$('#cont').onclick=()=>{if(load(saved))startGame(false)};
  $('#begin').onclick=()=>{const n=$('#ccn').value.trim()||rname();if(P)ents=ents.filter(e=>e!==P);
-  newPlayer(n,cc.tpl,{skin:SKINS[cc.skin],hair:HAIRS[cc.hair],hs:cc.hs},{shirt:HUES[cc.shirt][1],pants:HUES[cc.pants][1]});save();startGame(true)}}
+  newPlayer(n,cc.tpl,{skin:SKINS[cc.skin],hair:HAIRS[cc.hair],hs:cc.hs},{shirt:HUES[cc.shirt][1],pants:HUES[cc.pants][1],outer:cc.outer>=0?HUES[cc.outer][1]:null});save();startGame(true)}}
 function startGame(fresh){document.body.classList.toggle('joyon',!joyEl.classList.contains('off'));joyApply();clockOff=DAYLEN*.1-performance.now();$('#title').style.display='none';$('#dead').style.display='none';buildQuick();hudKey='';updHUD();
  if(fresh){log('Welcome to Veslandia, '+P.name+'.','loot');log('Brightvale is safe. Beyond its walls, beware.','sys');setTimeout(()=>toast('To fight: tap a monster, or press the red Attack button. Move with the joystick, by tapping the ground, or with a controller.',7000),1200);const h=ents.find(e=>e.role==='healer');say(h,'Welcome, traveler! Visit the shops, then test your mettle outside the walls.','#ffe08a')}
  else log('Welcome back, '+P.name+'.','loot')}
