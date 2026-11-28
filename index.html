@@ -37,7 +37,7 @@ button{font:inherit;cursor:pointer}
 #cast button{margin-left:8px}
 #bar{position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px;align-items:flex-end;max-width:calc(100vw - 16px)}
 #bar .row{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-#joy{position:fixed;left:max(18px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));width:136px;height:136px;border-radius:50%;background:radial-gradient(circle,rgba(40,25,14,.35),rgba(40,25,14,.6));border:3px solid rgba(233,196,106,.55);touch-action:none;z-index:5}
+#joy{position:fixed;left:40px;bottom:60px;width:136px;height:136px;border-radius:50%;background:radial-gradient(circle,rgba(40,25,14,.35),rgba(40,25,14,.6));border:3px solid rgba(233,196,106,.55);touch-action:none;z-index:5}
 #joy.off{display:none}
 #knob{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6dc96,#b8862a 70%,#6d4a12);box-shadow:0 3px 8px rgba(0,0,0,.5);pointer-events:none}
 .btn.atk{background:linear-gradient(#c8402e,#7a1d14);min-width:96px;font-size:17px}
@@ -45,7 +45,7 @@ button{font:inherit;cursor:pointer}
 .namerow{display:flex;gap:6px}.namerow input{flex:1}
 #journal{position:fixed;left:max(8px,env(safe-area-inset-left));bottom:max(8px,env(safe-area-inset-bottom));width:min(430px,52vw);pointer-events:none;font-size:14px;color:#fff;text-shadow:0 1px 2px #000,0 0 3px #000}
 #journal div{transition:opacity 1s;margin-top:2px}
-body.joyon #journal{bottom:170px}
+@media(max-width:600px){.btn{min-height:40px;padding:4px 9px;font-size:14px}.btn.atk{min-width:0;font-size:15px}#bar .row{gap:4px}}
 #journal .sk{color:#9fd0ff}#journal .bad{color:#ff9d8f}#journal .loot{color:#ffe08a}#journal .sys{color:#d9d9d9}
 #panel{position:fixed;right:max(8px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));width:min(400px,calc(100vw - 16px));max-height:calc(100% - 150px);display:none;flex-direction:column;background:var(--wood);border:3px solid #1a0f07;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.6)}
 #panel.open{display:flex}
@@ -244,7 +244,8 @@ for(let v=0;v<8;v++)TREES.push(treeSprites(v));
 OSPR[OB.ROCK]=[0,1,2,3].map(rockSprite);
 OSPR[OB.WALL]=[0,1,2,3].map(palisadeSprite);
 OSPR[OB.DWALL]=[wallSprite('dstone',46,false,false)];
-for(const[o,st]of[[OB.BLOG,'log'],[OB.BFALU,'falu'],[OB.BWHITE,'white'],[OB.BTAR,'tar']])OSPR[o]={p:wallSprite(st,40,false,false),w:wallSprite(st,40,true,false),wl:wallSprite(st,40,true,true),style:st};
+const BWH=66;
+for(const[o,st]of[[OB.BLOG,'log'],[OB.BFALU,'falu'],[OB.BWHITE,'white'],[OB.BTAR,'tar']])OSPR[o]={p:wallSprite(st,BWH,false,false),w:wallSprite(st,BWH,true,false),wl:wallSprite(st,BWH,true,true),style:st};
 for(const o of[OB.HAY,OB.BARREL,OB.WOODPILE,OB.TABLE,OB.FOUNT])OSPR[o]=[propSprite(o,0),propSprite(o,1)];
 for(let k=1;k<=9;k++)DECO[k]=[0,1,2].map(v=>decoSprite(k,v));
 for(const k of['turf','thatch','shingle','slate'])ROOFP[k]=roofPat(k);
@@ -279,7 +280,7 @@ function genOver(){
  const bld=(x0,y0,x1,y1,door,wall,roof,o={})=>{for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const e=x===x0||x===x1||y===y0||y===y1;set(x,y,GT.FLOOR,e?wall:0);
    if(e){const corner=(x===x0||x===x1)&&(y===y0||y===y1);m.v[y*w+x]=(!corner&&((x+y)%3===0)&&(y===y1||x===x1||y===y0||x===x0))?4+(r()*4|0):r()*4|0}}
   set(door[0],door[1],GT.FLOOR,0);
-  const b=Object.assign({x0,y0,x1,y1,roof,wall,door,ridge:(x1-x0)>=(y1-y0)?'x':'y',h:40},o);m.blds.push(b);return b};
+  const b=Object.assign({x0,y0,x1,y1,roof,wall,door,ridge:(x1-x0)>=(y1-y0)?'x':'y'},o,{h:BWH});m.blds.push(b);return b};
  const path=(pts,gt=GT.COBBLE)=>{for(const[x,y]of pts)set(x,y,gt,0)};
  const tbl=pts=>{for(const[x,y]of pts)set(x,y,null,OB.TABLE)};
  bld(27,27,35,34,[31,34],OB.BWHITE,'shingle');path([[31,35],[31,36],[31,37],[31,38]]);tbl([[28,30],[29,30],[30,30],[31,30],[32,30],[33,30],[34,30]]);
@@ -535,17 +536,17 @@ function drawHuman(g,x,y,s,look,eq,o={}){
   if(!front&&!side){g.strokeStyle='rgba(0,0,0,.18)';g.lineWidth=1;for(const xx of[-6,0,6]){g.beginPath();g.moveTo(xx*.6,-38);g.lineTo(xx,-7);g.stroke()}}};
  if(cloak&&!back)drawCloak(true);
  // arms helper
- const arm=(ax,ang,wpn)=>{g.save();g.translate(ax,-38.5);g.rotate(ang);rr(-2.7,0,5.4,9,2.4);fillO(sleeve,-2.7,2.7);
+ const arm=(ax,ang,wpn,ls=1)=>{g.save();g.translate(ax,-38.5);g.rotate(ang);g.scale(1,ls);rr(-2.7,0,5.4,9,2.4);fillO(sleeve,-2.7,2.7);
   g.translate(0,8.4);g.rotate(wpn?-.25-sw*.6:.15);rr(-2.4,0,4.8,7.6,2.2);fillO(metalC&&!robe?sleeve:(cD&&!robe&&!metalC&&!shirt?skin:sleeve),-2.4,2.4);
   g.beginPath();g.arc(0,8.8,2.9,0,7);fillO(hands,-3,3);
   if(wpn&&eq.hand){g.translate(0,8.8);g.translate(0,-15.5);weapon(g,ID[eq.hand.d].ic)}
   if(!wpn&&eq.shield){const sd=ID[eq.shield.d],c=hueOf(eq.shield);g.save();g.translate(side?-1:-2,7);if(sd.ic==='buckler'){g.beginPath();g.arc(0,0,7.4,0,7);const rg=g.createRadialGradient(-2.5,-2.5,1,0,0,8);rg.addColorStop(0,shade(c,.35));rg.addColorStop(1,shade(c,-.3));g.fillStyle=rg;g.fill();g.strokeStyle=OLc;g.lineWidth=.9;g.stroke();g.fillStyle='#d8b040';g.beginPath();g.arc(0,0,2.2,0,7);g.fill()}
    else{g.beginPath();g.moveTo(-8,-6);g.lineTo(7,-6);g.lineTo(6.5,4);g.quadraticCurveTo(3,10,-.5,13);g.quadraticCurveTo(-4,10,-7.5,4);g.closePath();const rg=g.createLinearGradient(-8,0,7,0);rg.addColorStop(0,shade(c,.3));rg.addColorStop(1,shade(c,-.35));g.fillStyle=rg;g.fill();g.strokeStyle=OLc;g.lineWidth=.9;g.stroke();g.strokeStyle='rgba(255,230,150,.6)';g.lineWidth=1.2;g.beginPath();g.moveTo(-.5,-5);g.lineTo(-.5,11);g.moveTo(-7,0);g.lineTo(6,0);g.stroke()}g.restore()}
   g.restore()};
- const swingA=-sw*2.3,walkA=mv?ph*.45:0,out=o.armsOut?-1.25:0;
+ const fb=!side&&!q3,swingA=-sw*2.3,walkA=mv?(fb?0:ph*(q3?.3:.45)):0,out=o.armsOut?-1.25:0,lsW=fb&&mv?1-ph*.16*(back?-1:1):1,lsS=fb&&mv?1+ph*.16*(back?-1:1):1;
  const wArmX=side?.5:q3?tw-1.5:10.6,sArmX=side?-.5:q3?-tw+1.5:-10.6;
  const farFirst=side||q3;
- if(farFirst)arm(sArmX,-walkA+out*.8,false);
+ if(farFirst)arm(sArmX,-walkA+out*.8,false,lsS);
  // legs
  const st=mv?ph:0;let L1,L2;if(side){L1=-2.6+st*4.8;L2=-2.6-st*4.8}else if(q3){L1=-5+st*2.6;L2=.6-st*2.6}else{L1=-6.6;L2=1.1}
  const lift1=mv?Math.max(0,ph)*2.6:0,lift2=mv?Math.max(0,-ph)*2.6:0;
@@ -567,7 +568,7 @@ function drawHuman(g,x,y,s,look,eq,o={}){
   g.strokeStyle=shade(robe,.35);g.lineWidth=1.6;g.beginPath();g.moveTo(-tw*.85,-24);g.quadraticCurveTo(0,-22,tw*.85,-24);g.stroke();if(!back){g.fillStyle='rgba(255,255,255,.14)';g.fillRect((q3?2:0)-1,-40,2,37)}}
  if(cloak&&!back&&!side){g.fillStyle=cloak;g.beginPath();g.moveTo(-tw-1,-41);g.lineTo(-tw+2,-41);g.lineTo(-tw+1,-30);g.closePath();g.fill();g.beginPath();g.moveTo(tw+1,-41);g.lineTo(tw-2,-41);g.lineTo(tw-1,-30);g.closePath();g.fill();g.fillStyle='#d8b040';g.beginPath();g.arc(-tw+2.5,-40,1.5,0,7);g.fill()}
  // arms after torso
- if(farFirst)arm(wArmX,swingA+walkA+out,true);else{arm(sArmX,-walkA+out*.8,false);arm(wArmX,swingA+walkA+out,true)}
+ if(farFirst)arm(wArmX,swingA+walkA+out,true,lsW);else{arm(sArmX,-walkA+out*.8+(fb?.06:0),false,lsS);arm(wArmX,swingA+walkA+out+(fb?-.06:0),true,lsW)}
  // head
  const hx=side?1.6:q3?1:0;g.fillStyle=skin;g.fillRect(hx-2.2-(side?1:0),-44.5,4.4,4);
  const hg=g.createRadialGradient(hx-2.5,-50,1,hx,-47,8.5);hg.addColorStop(0,shade(skin,.25));hg.addColorStop(.6,skin);hg.addColorStop(1,shade(skin,-.25));
@@ -904,7 +905,7 @@ function mobTick(e,dt){const m=MAPS[e.map];if(moveTick(e,dt)){}
 let keys={},holdMove=null,interact=null,lastRegen=0,lastMana=0,dirty=false;
 function playerTick(dt){const arrived=moveTick(P,dt);if(arrived)onArrive();if(P.dead||P.mv)return;
  if(casting&&now>=casting.until)finishCast();
- if(P.atk&&(P.atk.dead||P.atk.map!==P.map))P.atk=null;
+ if(P.atk&&(P.atk.dead||P.atk.map!==P.map||cheb(P,P.atk)>18)){P.atk=null;P.chase=false;buildQuick()}
  const t=P.atk,SPD=210;
  let kd=keyDir();
  if(kd){P.path=[];interact=null;P.mine=null;if(P.chase)P.chase=false;tryStepDir(P,kd[0],kd[1],SPD);}
@@ -973,7 +974,7 @@ function refresh(){updHUD();if(!openP)return;const T=$('#ptitle');let h='';
  else if(openP==='craft'){T.textContent='Blacksmithing';h+=`<div class="muted">Skill ${P.sk.blacksmith.toFixed(1)} · Ingots: <b>${count(P.pack,'ingot')}</b>. Failing wastes half the metal; masters sometimes make exceptional pieces.</div>`+RECIPES.map(([d,ing,min])=>{const c=craftCh(min),ok=c>0&&count(P.pack,'ingot')>=ing;return`<div class="row2"><img alt="" src="${icon({d,n:1})}"><div class="grow">${esc(ID[d].n)}<div class="muted">${ing} ingots · ${Math.round(c*100)}% success</div></div><button class="btn sm" data-a="make" data-d="${d}"${ok?'':' disabled style="opacity:.45"'}>Make</button></div>`}).join('')}
  else if(openP==='menu'){T.textContent='Menu';h+=`<h3>How to play</h3><div class="muted">Move with the joystick (lower left), by tapping the ground, or by holding your finger down. To fight, tap a monster or press the red Attack button; press it again to switch targets. If something hits you, you fight back automatically. Pinch (or scroll) to zoom. Tap a creature to attack it. Tap a shopkeeper to trade, the banker for your bank box, and a corpse to loot it. On a computer you can also use WASD or the arrow keys; 1–4 cast pinned spells, B bandage, Tab toggles war. A full day passes every 16 minutes; at night the lanterns are lit.</div>
   <h3>Sound</h3><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn sm${AUD.on?' on':''}" data-a="snd">${AUD.on?'Sound on':'Sound off'}</button><label class="muted">Effects <input type="range" id="vsfx" min="0" max="1" step="0.05" value="${AUD.sfx}"></label><label class="muted">Nature <input type="range" id="vamb" min="0" max="1" step="0.05" value="${AUD.amb}"></label></div>
-  <h3>Controller</h3><div class="muted">Connect an Xbox or other Bluetooth controller in your iPad's settings, then press any button. Left stick moves · A attack, talk or loot · B bandage or cancel · X/Y cast pinned spells 1–2 · LT spell 3 · RT heal potion · LB/RB switch target · Start menu · View map.</div><h3>Joystick</h3><button class="btn sm" data-a="joy">${joyEl.classList.contains('off')?'Show joystick':'Hide joystick'}</button>
+  <h3>Controller</h3><div class="muted">Connect an Xbox or other Bluetooth controller in your iPad's settings, then press any button. Left stick moves · A attack, talk or loot · B bandage or cancel · X/Y cast pinned spells 1–2 · LT spell 3 · RT heal potion · LB/RB switch target · Start menu · View map.</div><h3>Joystick</h3><button class="btn sm" data-a="joy">${joyEl.classList.contains('off')?'Show joystick':'Hide joystick'}</button><div class="muted" style="display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;margin-top:8px"><span>From left</span><input type="range" id="jx" min="0" max="300" value="${JOY.x}"><span>From bottom</span><input type="range" id="jy" min="0" max="500" value="${JOY.y}"><span>Size</span><input type="range" id="js" min="90" max="220" value="${JOY.size}"></div><button class="btn sm" data-a="joyreset" style="margin-top:6px">Reset joystick</button>
   <h3>Zoom</h3><div style="display:flex;gap:6px"><button class="btn sm" data-a="zoom" data-z="-1">Zoom out</button><button class="btn sm" data-a="zoom" data-z="1">Zoom in</button></div>
   <h3>Save on another device</h3><div class="muted">The game saves on this device automatically. To move your character, copy this code and paste it on the other device.</div><textarea id="exp" readonly>${esc(exportCode())}</textarea><button class="btn sm" data-a="copy">Copy code</button>
   <h3>Load a character code</h3><textarea id="imp" placeholder="Paste a character code here"></textarea><button class="btn sm" data-a="import">Load character</button><div id="impmsg" class="muted"></div>
@@ -981,7 +982,7 @@ function refresh(){updHUD();if(!openP)return;const T=$('#ptitle');let h='';
  pbody.innerHTML=h;
  if(openP==='doll'){const c=$('#doll'),g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,320,380);drawHuman(g,160,350,6,P.look,P.eq,{d8:1})}
  if(openP==='map')drawMapPanel()}
-pbody.addEventListener('input',e=>{if(e.target.id==='vsfx'){AUD.sfx=+e.target.value;audVol();saveAud();sfx('swing')}if(e.target.id==='vamb'){AUD.amb=+e.target.value;audVol();saveAud()}});
+pbody.addEventListener('input',e=>{if(e.target.id==='jx'){JOY.x=+e.target.value;joyApply()}if(e.target.id==='jy'){JOY.y=+e.target.value;joyApply()}if(e.target.id==='js'){JOY.size=+e.target.value;joyApply()}if(e.target.id==='vsfx'){AUD.sfx=+e.target.value;audVol();saveAud();sfx('swing')}if(e.target.id==='vamb'){AUD.amb=+e.target.value;audVol();saveAud()}});
 pbody.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a;
  if(a==='sel'){const src=el.dataset.src,i=+el.dataset.i;const list=src==='pack'?P.pack:src==='bank'?P.bank:panel.corpse.items;const it=list[i];if(!it)return;
   if(openP==='bank'){if(src==='bank'){P.bank.splice(i,1);addItem(P.pack,it)}else{P.pack.splice(i,1);addItem(P.bank,it)}dirty=true}
@@ -1006,7 +1007,8 @@ pbody.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)
  else if(a==='hue'){panel.hue=+el.dataset.i}
  else if(a==='dyeit'){const u=+el.dataset.u,it=[...Object.values(P.eq),...P.pack].find(x=>x.u===u);if(it){it.h=HUES[panel.hue||0][1];log('You dye the '+ID[it.d].n.toLowerCase()+' '+HUES[panel.hue||0][0]+'.','sys');dirty=true}}
  else if(a==='snd'){audioInit();AUD.on=!AUD.on;audVol();saveAud()}
- else if(a==='joy'){joyEl.classList.toggle('off');document.body.classList.toggle('joyon',!joyEl.classList.contains('off'))}
+ else if(a==='joy'){joyEl.classList.toggle('off');document.body.classList.toggle('joyon',!joyEl.classList.contains('off'));joyApply()}
+ else if(a==='joyreset'){Object.assign(JOY,{x:40,y:innerWidth<600?190:60,size:136});joyApply()}
  else if(a==='zoom'){zoomMul=clamp(zoomMul*(+el.dataset.z>0?1.15:1/1.15),.6,1.8);setZoom();return}
  else if(a==='copy'){const t=$('#exp');t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>log('Character code copied.','sys'),()=>log('Select the code and copy it.','sys'));return}
  else if(a==='import'){const ok=importCode($('#imp').value.trim());$('#impmsg').textContent=ok?'Loaded!':'That code did not work.';if(ok){closePanel()}return}
@@ -1160,6 +1162,7 @@ function vxFrame(dt,m,x0,x1,y0,y1){vxSize();VX.acc+=Math.min(.1,dt/1000);while(V
  for(const k of['b','f','lb','lf'])VX.L[k].u.fill(0);
  for(const e of VX.eff)if(e.map===P.map)e.draw(e,e.t/e.dur);
  for(const f of fx){if(f.map!==P.map||(f.k!=='proj'))continue;const p=clamp((now-f.t0)/f.dur,0,1),tx=f.e.rx,ty=f.e.ry,x=f.x0+(tx-f.x0)*p,y=f.y0+(ty-f.y0)*p;const[a,b]=proj(f.x0,f.y0),[c,d]=proj(tx,ty);vxOrb(f.st||'spark',x,y,28,c-a,d-b)}
+ for(const c of ents)if(c.kind==='corpse'&&c.map===P.map&&c.items.length){const[x,y]=vxP(c.rx,c.ry,10),t=now/600+c.id,pl=c.mine?PAL.frost:PAL.gold,lc=c.mine?LC.frost:LC.gold;for(let i=0;i<3;i++){const a=t+i*2.094,X=x+Math.cos(a)*10,Y=y-3+Math.sin(a)*4-Math.sin(t*2+i)*2,L=Math.sin(a)>0?'f':'b';px(L,X,Y,pl[0]);px(L,X+1,Y,pl[1]);px(L,X,Y+1,pl[2]);lit('f',X,Y,lc[0]*.5,lc[1]*.5,lc[2]*.5)}glow('f',x,y-3,11,lc,.6+Math.sin(now/300+c.id)*.2);if(Math.random()<.05)part({ax:c.rx,ay:c.ry,az:8,ox:(Math.random()-.5)*14,vy:-14,life:.8,pal:pl,lc,lk:.4})}
  if(casting){vxCastCircle(P,SCHOOL[casting.s.id]||'violet')}
  if(P.prot>now){const[x,y]=vxP(P.rx,P.ry,24),t=now/400;for(let i=0;i<6;i++){const a=t+i*1.047,X=x+Math.cos(a)*11,Y=y+Math.sin(a)*5;px(Math.sin(a)>0?'f':'b',X,Y,PAL.gold[1]);lit('f',X,Y,90,70,20)}for(let i=0;i<48;i++){const a=i/48*6.283,X=x+Math.cos(a)*12,Y=y+Math.sin(a)*15;if(!dith(X|0,Y|0,.82+Math.sin(now/200+i)*.08))px('f',X,Y,PAL.gold[2])}}
  for(const e of ents)if(e.kind==='mob'&&e.map===P.map&&e.weak>now&&Math.random()<.06)part({ax:e.rx,ay:e.ry,az:40,ox:(Math.random()-.5)*8,vy:10,g:40,life:.6,pal:PAL.violet.slice(2),lc:LC.violet,lk:.25});
@@ -1306,7 +1309,7 @@ function render(){
  list.sort((a,b)=>a.k-b.k);
  const[psx,psy]=proj(P.rx,P.ry),pk=P.rx+P.ry,labels=[];
  const inB=b=>P.x>=b.x0&&P.x<=b.x1&&P.y>=b.y0&&P.y<=b.y1;
- const myB=bl.find(inB);
+ const myB=bl.find(inB);let occl=false;
  const drawE=e=>{const[sx,sy]=proj(e.rx,e.ry);
   if(e.kind==='corpse'){drawCorpse(e,sx,sy);return}
   if(e.kind==='critter'){drawCritter(cx,sx,sy,Z,e);return}
@@ -1319,7 +1322,7 @@ function render(){
    continue}
   if(it.sign){drawSign(it.sign);continue}
   const o=it.o,isTree=o===OB.TREE;let a=1;
-  if((isTree||o===OB.WALL||BWALLS.has(o)||o===OB.DWALL)&&it.k>pk+.5&&it.sy>psy&&Math.abs(it.sx-psx)<(isTree?70:60)*Z&&it.sy-psy<(isTree?150:110)*Z)a=.33;
+  if(it.k>pk+.5&&it.sy>psy&&Math.abs(it.sx-psx)<(isTree?55:50)*Z&&it.sy-psy<(isTree?150:(o===OB.WALL?70:BWALLS.has(o)?110:70))*Z&&(isTree||o===OB.WALL||BWALLS.has(o)||o===OB.DWALL)){if(isTree)a=.4;else occl=true}
   if(BWALLS.has(o)&&myB&&it.x>=myB.x0&&it.x<=myB.x1&&it.y>=myB.y0&&it.y<=myB.y1&&(it.x===myB.x1||it.y===myB.y1))a=.3;
   if(isTree){drawTree(it,a);continue}
   if(o===OB.FENCE||o===OB.LAMP||o===OB.BRAZIER){drawObjDyn(o,it.sx,it.sy,it.x,it.y,m);continue}
@@ -1329,9 +1332,10 @@ function render(){
  // roofs, then redraw anything standing in front of them
  const sortedB=bl.slice().sort((a,b)=>(a.x1+a.y1)-(b.x1+b.y1));
  for(const b of sortedB){const inside=inB(b);let a=inside?0:1;
-  if(!inside){const[bx,by]=proj(b.x1,b.y1);if(P.x<=b.x1+1&&P.y<=b.y1+1&&P.x>=b.x0-3&&P.y>=b.y0-3&&!(P.x>b.x1||P.y>b.y1))a=.45}
+  if(!inside&&P.x<=b.x1+1&&P.y<=b.y1+1&&P.x>=b.x0-4&&P.y>=b.y0-4&&!(P.x>b.x1||P.y>b.y1))occl=true;
   if(a>0)drawRoof(b,a)}
  for(const e of ev){if(e.kind==='corpse'||bl.some(b=>e.x>=b.x0&&e.x<=b.x1&&e.y>=b.y0&&e.y<=b.y1))continue;for(const b of sortedB){if(e.rx>b.x1+.4||e.ry>b.y1+.4){if(e.rx>=b.x0-1&&e.ry>=b.y0-1&&e.rx<=b.x1+3&&e.ry<=b.y1+3){drawE(e);break}}}}
+ if(occl&&!P.dead){cx.save();cx.globalAlpha=.5;drawE(P);cx.restore()}
  smoke=smoke.filter(s=>{const age=(now-s.t0)/1000;if(age>5)return false;const w=wind(),pp=P3(s.x+age*.35*w,s.y-age*.15*w,s.z+age*22);cx.fillStyle=`rgba(200,200,205,${(.45*(1-age/5)).toFixed(3)})`;cx.beginPath();cx.arc(pp[0],pp[1],(3+age*4+s.s*2)*Z,0,7);cx.fill();return true});
  // effects
  fx=fx.filter(f=>{const p=(now-f.t0)/f.dur;if(p>=1){if(f.cb)f.cb();return false}return true});
@@ -1442,8 +1446,10 @@ function bird(){const p=Math.random()*1.8-.9,k=Math.random(),o={p,out:ambG};
  else if(k<.85){const f=3500+Math.random()*1500;for(let i=0;i<2;i++)tone({...o,f,f2:f*.7,dur:.09,v:.025,d:i*.14})}
  else{const f=2400+Math.random()*600;tone({...o,f,dur:.5,v:.02,vib:28,vd:300,a:.05})}}
 /* ---------- joystick & gamepad ---------- */
-const stick={x:0,y:0,m:0},joyEl=$('#joy'),knob=$('#knob');let joyId=null;const joyS={x:0,y:0};
-function joyMove(cx0,cy0){const r=joyEl.getBoundingClientRect(),ox=r.left+r.width/2,oy=r.top+r.height/2;let dx=cx0-ox,dy=cy0-oy;const d=Math.hypot(dx,dy),max=48;if(d>max){dx*=max/d;dy*=max/d}knob.style.transform=`translate(${dx}px,${dy}px)`;joyS.x=dx/max;joyS.y=dy/max}
+const stick={x:0,y:0,m:0},joyEl=$('#joy'),knob=$('#knob');
+const JOY={x:40,y:innerWidth<600?190:60,size:136};try{Object.assign(JOY,JSON.parse(localStorage.getItem('veslandia_joy')||'{}'))}catch(e){}
+function joyApply(){joyEl.style.left=`calc(${JOY.x}px + env(safe-area-inset-left))`;joyEl.style.bottom=`calc(${JOY.y}px + env(safe-area-inset-bottom))`;joyEl.style.width=joyEl.style.height=JOY.size+'px';const k=Math.round(JOY.size*.43);knob.style.width=knob.style.height=k+'px';knob.style.margin=`-${k/2}px 0 0 -${k/2}px`;$('#journal').style.bottom=document.body.classList.contains('joyon')?(JOY.y+JOY.size+14)+'px':'';try{localStorage.setItem('veslandia_joy',JSON.stringify(JOY))}catch(e){}}let joyId=null;const joyS={x:0,y:0};
+function joyMove(cx0,cy0){const r=joyEl.getBoundingClientRect(),ox=r.left+r.width/2,oy=r.top+r.height/2;let dx=cx0-ox,dy=cy0-oy;const d=Math.hypot(dx,dy),max=JOY.size*.35;if(d>max){dx*=max/d;dy*=max/d}knob.style.transform=`translate(${dx}px,${dy}px)`;joyS.x=dx/max;joyS.y=dy/max}
 joyEl.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();joyId=e.pointerId;joyEl.setPointerCapture(e.pointerId);joyMove(e.clientX,e.clientY)});
 joyEl.addEventListener('pointermove',e=>{if(e.pointerId===joyId)joyMove(e.clientX,e.clientY)});
 const joyEnd=e=>{if(e.pointerId!==joyId)return;joyId=null;joyS.x=joyS.y=0;knob.style.transform=''};joyEl.addEventListener('pointerup',joyEnd);joyEl.addEventListener('pointercancel',joyEnd);
@@ -1515,7 +1521,7 @@ function showTitle(force){$('#title').style.display='flex';let saved=null;try{sa
  if($('#cont'))$('#cont').onclick=()=>{if(load(saved))startGame(false)};
  $('#begin').onclick=()=>{const n=$('#ccn').value.trim()||rname();if(P)ents=ents.filter(e=>e!==P);
   newPlayer(n,cc.tpl,{skin:SKINS[cc.skin],hair:HAIRS[cc.hair],hs:cc.hs},{shirt:HUES[cc.shirt][1],pants:HUES[cc.pants][1]});save();startGame(true)}}
-function startGame(fresh){document.body.classList.toggle('joyon',!joyEl.classList.contains('off'));clockOff=DAYLEN*.1-performance.now();$('#title').style.display='none';$('#dead').style.display='none';buildQuick();hudKey='';updHUD();
+function startGame(fresh){document.body.classList.toggle('joyon',!joyEl.classList.contains('off'));joyApply();clockOff=DAYLEN*.1-performance.now();$('#title').style.display='none';$('#dead').style.display='none';buildQuick();hudKey='';updHUD();
  if(fresh){log('Welcome to Veslandia, '+P.name+'.','loot');log('Brightvale is safe. Beyond its walls, beware.','sys');setTimeout(()=>toast('To fight: tap a monster, or press the red Attack button. Move with the joystick, by tapping the ground, or with a controller.',7000),1200);const h=ents.find(e=>e.role==='healer');say(h,'Welcome, traveler! Visit the shops, then test your mettle outside the walls.','#ffe08a')}
  else log('Welcome back, '+P.name+'.','loot')}
 initSpawns();showTitle(false);requestAnimationFrame(loop);
