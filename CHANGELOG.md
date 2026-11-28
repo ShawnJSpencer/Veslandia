@@ -2,5 +2,6 @@
 
 Newest first. Every push adds a line (see CLAUDE.md).
 
+- **1.2.0**: Lore props in Brightvale: the Sun-Bearer statue (her Ember burns after dark) and the Hearth-Flame in the square, realm banners on all four town gates and the bank, ten Sun-Cairns along the roads, and a town notice board with the lore.js posters. Tap the statue, Hearth-Flame, a cairn or the board to read it.
 - **1.1.0**: Version number added to the game (title screen and Menu). `lore.js` loaded into the game. Lore v1.0 (`LORE.md`, `lore.js`). Agent rules in `CLAUDE.md`.
 - **1.0.0**: Veslandia v1 and everything up to the furnished town of Brightvale.
