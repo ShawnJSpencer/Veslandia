@@ -172,7 +172,7 @@ input[type=text]{font:inherit;font-size:17px;padding:8px 10px;border-radius:8px;
 {
 'use strict';
 // GAME VERSION: bump on every push (see CLAUDE.md). Format MAJOR.MINOR.PATCH
-const GAME_VERSION='1.2.0';
+const GAME_VERSION='1.2.1';
 const LORE=window.VESLANDIA_LORE||null;
 const $=s=>document.querySelector(s);
 const R=Math.random,rint=(a,b)=>a+Math.floor(R()*(b-a+1)),clamp=(v,a,b)=>v<a?a:v>b?b:v,pick=a=>a[Math.floor(R()*a.length)];
@@ -373,6 +373,12 @@ function thinWallSprite(style,mask,win,lit){const key=style+'|'+mask+'|'+(win?1:
  for(const[u0,u1,v0,v1,d]of bx){face(P(u0,v1,0),P(u1,v1,0),S[0],d==='y',win&&single&&d==='y');face(P(u1,v0,0),P(u1,v1,0),S[1],d==='x',win&&single&&d==='x');
   const tp=[P(u0,v0,h),P(u1,v0,h),P(u1,v1,h),P(u0,v1,h)];g.beginPath();tp.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();g.fillStyle=S[2];g.fill();g.strokeStyle='rgba(255,235,200,.22)';g.lineWidth=.8;g.stroke()}
  return TWALL[key]=spr(c,33,17+h,66,34+h)}
+// wall pieces (shelves, beds, hearths...) sit flush against the inner face of the thin building wall
+let FBACK=null;
+function furnWallFit(m){FBACK=FBACK||{[FK.BOOKS]:-.48,[FK.POTIONS]:-.48,[FK.CLOTH]:-.48,[FK.VAULT]:-.5,[FK.HEARTH]:-.5,[FK.RACK]:-.46,[FK.BED]:-.48,[FK.FORGE]:-.44,[FK.CHEST]:-.2,[FK.LOOM]:-.46};if(!m.wm)wallMasks(m);m.fsh=new Map();const W=(x,y,bit)=>inb(m,x,y)&&BWALLS.has(m.o[y*m.w+x])&&(m.wm[y*m.w+x]&bit);
+ for(let i=0;i<m.o.length;i++){if(m.o[i]!==OB.FURN)continue;const v=m.v[i],k=v&63;if(!(k in FBACK))continue;const x=i%m.w,y=i/m.w|0,up=W(x,y-1,4),left=W(x-1,y,1);
+  let dir=(v>>6)&1;if(dir===0&&!up&&left)dir=1;else if(dir===1&&!left&&up)dir=0;m.v[i]=k|(dir?64:0);if(!(dir?left:up))continue;
+  const d=-1.28-FBACK[k];m.fsh.set(i,dir?[d*33,d*17]:[-d*33,d*17])}}
 function wallMasks(m){m.wm=new Uint8Array(m.w*m.h);for(const b of m.blds)for(let y=b.y0;y<=b.y1;y++)for(let x=b.x0;x<=b.x1;x++){const i=y*m.w+x;if(!BWALLS.has(m.o[i]))continue;m.wm[i]=(x===b.x0?1:0)|(x===b.x1?2:0)|(y===b.y0?4:0)|(y===b.y1?8:0)}}
 
 
@@ -681,10 +687,10 @@ function genOver(){
   for(let y=24;y<=27;y++){put(55,y,F.DINE);put(57,y,F.DINE)}put(56,23,F.HEARTH,0,fire);for(const[x,y]of[[54,24],[54,26],[58,25],[58,27],[54,27],[58,24]])put(x,y,F.STOOL);put(54,34,F.KEGS);put(58,34,F.KEGS);put(54,33,F.KEGS);put(58,30,F.BENCH,1);put(54,30,F.BENCH,1);
   // homes
   put(22,22,F.BED);put(25,22,F.CHEST);put(23,24,F.DINE);put(22,24,F.STOOL);put(25,24,F.PLANT);
-  put(22,57,F.BED);put(25,58,F.CHEST);put(22,55,F.DINE);put(23,55,F.STOOL);put(25,55,F.BOOKS,1);
-  put(58,56,F.BED);put(54,57,F.CHEST);put(57,54,F.DINE);put(58,54,F.STOOL);put(57,53,F.HEARTH,0,fire);
+  put(22,57,F.BED);put(25,58,F.CHEST);put(22,55,F.DINE);put(23,55,F.STOOL);put(25,54,F.BOOKS);
+  put(54,53,F.BED);put(54,57,F.CHEST);put(57,54,F.DINE);put(58,54,F.STOOL);put(57,53,F.HEARTH,0,fire);
   put(6,26,F.BED);put(7,26,F.CHEST);put(9,28,F.DINE);put(10,28,F.STOOL);put(10,26,F.HEARTH,0,fire);
-  put(5,51,F.BED);put(6,51,F.BED);put(11,47,F.HEARTH,0,fire);put(9,50,F.DINE);put(10,50,F.DINE);put(9,51,F.STOOL);put(12,52,F.CHEST);put(12,50,F.KEGS);put(5,47,F.LOOM);
+  put(5,50,F.BED,1);put(5,51,F.BED,1);put(11,47,F.HEARTH,0,fire);put(9,50,F.DINE);put(10,50,F.DINE);put(9,51,F.STOOL);put(12,52,F.CHEST);put(12,50,F.KEGS);put(5,47,F.LOOM);
   // town square & lanes
  // lore props (lore.js): Sun-Bearer and Hearth-Flame in the square, realm banners at the gates and bank, Sun-Cairns on the roads, the town board
  {const F=FK,put=(x,y,k,light)=>{if(!inb(m,x,y)||O(x,y)||G(x,y)===GT.WATER)return false;set(x,y,null,OB.FURN);m.v[y*w+x]=k;if(light)m.lights.push(Object.assign({x,y},light));return true};
@@ -2062,7 +2068,8 @@ function render(){
   if(o===OB.FENCE||o===OB.LAMP||o===OB.BRAZIER){drawObjDyn(o,it.sx,it.sy,it.x,it.y,m);continue}
   if(o===OB.FOUNT){if(inb(m,it.x+1,it.y)&&m.o[it.y*m.w+it.x+1]===OB.FOUNT||inb(m,it.x,it.y+1)&&m.o[(it.y+1)*m.w+it.x]===OB.FOUNT)continue;const W=OSPR[o][0];cx.drawImage(W.img,it.sx-W.ax*Z*1.5,it.sy-16*Z-W.ay*Z*1.5+12*Z,W.w*Z*1.5,W.h*Z*1.5);continue}
   let s;if(BWALLS.has(o)){if(!m.wm)wallMasks(m);const wk=m.wm[it.y*m.w+it.x],S=OSPR[o];s=wk?thinWallSprite(S.style,wk,it.v>=4,night):it.v>=4?(night?S.wl:S.w):S.p}else if(o===OB.FURN)s=furnSpr(it.v|(night&&FNIGHT.has(it.v&63)?128:0));else{const A=OSPR[o];s=A[it.v%A.length]}
-  if(a<1)cx.globalAlpha=a;cx.drawImage(s.img,it.sx-s.ax*Z,it.sy-s.ay*Z,s.w*Z,s.h*Z);if(a<1)cx.globalAlpha=1}
+  let ox=0,oy=0;if(o===OB.FURN){if(!m.fsh)furnWallFit(m);const f=m.fsh.get(it.y*m.w+it.x);if(f){ox=f[0]*Z;oy=f[1]*Z}}
+  if(a<1)cx.globalAlpha=a;cx.drawImage(s.img,it.sx-s.ax*Z+ox,it.sy-s.ay*Z+oy,s.w*Z,s.h*Z);if(a<1)cx.globalAlpha=1}
  // roofs, then redraw anything standing in front of them
  const sortedB=bl.slice().sort((a,b)=>(a.x1+a.y1)-(b.x1+b.y1));
  for(const b of sortedB){const inside=inB(b);let a=inside?0:1;
