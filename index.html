@@ -42,7 +42,10 @@ button{font:inherit;cursor:pointer}
 #tgt{position:fixed;right:max(8px,env(safe-area-inset-right));top:var(--hudb,240px);display:flex;flex-direction:column;align-items:flex-end;gap:12px;z-index:4}
 #tgt .fb{min-width:0;width:max(var(--hudw),150px);font-size:13px}#tgt .fb>div:first-child,#tgt .fb .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fb{min-width:190px;padding:6px 12px 8px;background:rgba(40,25,14,.92);border:2px solid #1a0f07;border-radius:3px;color:#f3e3bd;text-align:center;font-size:14px;cursor:pointer;touch-action:manipulation}
-.fb.cur{border-color:#e04030;box-shadow:0 0 0 2px rgba(224,64,48,.4)}
+@property --ra{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes rspin{to{--ra:360deg}}
+.fb.cur{border-color:#e04030;box-shadow:0 0 12px rgba(255,50,30,.55)}
+.fb.cur::after{content:'';position:absolute;inset:-4px;border-radius:5px;padding:3px;background:conic-gradient(from var(--ra),transparent 0deg,transparent 200deg,rgba(255,60,40,.25) 250deg,#ff3b2f 315deg,#ffd2c4 345deg,#ff3b2f 358deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:rspin 1.8s linear infinite;filter:drop-shadow(0 0 5px #ff3b2f);pointer-events:none;z-index:3}
 .fb.pick{animation:pk 1s infinite}@keyframes pk{50%{border-color:#9fd0ff}}
 .fb .bar i{background:linear-gradient(#e0574d,#9e231c)}
 #hud.pick{animation:pk 1s infinite;box-shadow:0 0 0 3px #9fd0ff,0 0 18px #9fd0ff}
@@ -1427,7 +1430,7 @@ function updTarget(){const el=$('#tgt');if(!P){el.innerHTML='';return}
  for(const e of ents)if(e.kind==='mob'&&e.map===P.map&&!e.dead&&!L.includes(e)&&(e.target===P&&cheb(P,e)<=14))L.push(e);
  if(targeting&&targeting.s.tg==='foe')for(const e of foes())if(!L.includes(e))L.push(e);
  const show=L.slice(0,4),pk=targeting&&targeting.s.tg==='foe',key=show.map(e=>e.id).join(',')+'|'+(P.atk?P.atk.id:0)+'|'+pk;
- if(key!==fbKey){fbKey=key;el.innerHTML=show.map(e=>`<div class="fb orn sm${e===P.atk?' cur':''}${pk?' pick':''}" data-id="${e.id}"><div>${esc(cap(e.def.n))}${e===P.atk?' · target':''}</div><div class="bar"><i></i></div></div>`).join('')}
+ if(key!==fbKey){fbKey=key;el.innerHTML=show.map(e=>`<div class="fb orn sm${e===P.atk?' cur':''}${pk?' pick':''}" data-id="${e.id}"><div>${esc(cap(e.def.n))}</div><div class="bar"><i></i></div></div>`).join('')}
  el.querySelectorAll('.fb').forEach((d,i)=>{const e=show[i];if(e)d.querySelector('i').style.width=(100*Math.max(0,e.hp)/e.maxhp)+'%'});
  $('#hud').classList.toggle('pick',!!(targeting&&targeting.s.tg==='friend'))}
 $('#tgt').addEventListener('click',ev=>{const d=ev.target.closest('.fb');if(!d)return;const e=ents.find(x=>x.id==+d.dataset.id);if(!e||e.dead)return;if(targeting&&targeting.s.tg==='foe')targetPick(e,null);else attackEnt(e)});
