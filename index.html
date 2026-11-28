@@ -1353,7 +1353,8 @@ function drawCritter(g,x,y,s,e){const f=e.face.f,t=now/1000,ph=Math.sin(e.wp||0)
 const shc=document.createElement('canvas'),shx=shc.getContext('2d');
 function drawSign(s){const[sx,sy]=proj(s.x,s.y);cx.save();cx.translate(sx,sy);cx.scale(Z,Z);cx.fillStyle='#3a2414';cx.fillRect(-1.6,-36,3.2,36);cx.font='700 10px Cinzel,serif';const w=cx.measureText(s.t).width+14;
  cx.fillStyle='#7a4e2a';cx.beginPath();cx.moveTo(-w/2,-48);cx.lineTo(w/2,-48);cx.lineTo(w/2+4,-40.5);cx.lineTo(w/2,-33);cx.lineTo(-w/2,-33);cx.lineTo(-w/2-4,-40.5);cx.closePath();cx.fill();cx.strokeStyle='#2a1808';cx.lineWidth=1.5;cx.stroke();cx.fillStyle='#f3e3bd';cx.textAlign='center';cx.fillText(s.t,0,-37);cx.restore()}
-function drawCorpse(e,sx,sy){cx.save();cx.translate(sx,sy);cx.scale(Z,Z);cx.fillStyle=e.mine?'rgba(80,120,255,.35)':'rgba(70,20,10,.45)';cx.beginPath();cx.ellipse(0,0,15,6,0,0,7);cx.fill();
+const CORPSE_EMPTY_MS=12000;
+function drawCorpse(e,sx,sy){cx.save();if(e.emptyAt){const left=CORPSE_EMPTY_MS-(now-e.emptyAt);if(left<3000)cx.globalAlpha=Math.max(0,left/3000)}cx.translate(sx,sy);cx.scale(Z,Z);cx.fillStyle=e.mine?'rgba(80,120,255,.35)':'rgba(70,20,10,.45)';cx.beginPath();cx.ellipse(0,0,15,6,0,0,7);cx.fill();
  cx.strokeStyle='#e8e2d0';cx.lineWidth=2.2;cx.lineCap='round';cx.beginPath();cx.moveTo(-9,-1);cx.lineTo(7,-4);cx.moveTo(-4,-6);cx.lineTo(3,2);cx.stroke();cx.fillStyle='#e8e2d0';cx.beginPath();cx.arc(10,-4,3.5,0,7);cx.fill();
  if(e.items.length){cx.fillStyle='#8a6238';cx.beginPath();cx.ellipse(-8,-4,5,4,0,0,7);cx.fill();cx.fillStyle='#e9c46a';cx.fillRect(-9,-8,2,2)}cx.restore()}
 function label(sx,sy,txt,col,hp){cx.font=`700 ${Math.round(12*Math.max(.9,Z))}px 'Alegreya Sans',sans-serif`;cx.textAlign='center';cx.lineWidth=3;cx.strokeStyle='rgba(0,0,0,.85)';cx.strokeText(txt,sx,sy);cx.fillStyle=col;cx.fillText(txt,sx,sy);
@@ -1627,7 +1628,8 @@ function loop(t){if(window.__pause){last=t;requestAnimationFrame(loop);return}no
  if(P&&$('#title').style.display==='none'){
   if(down&&!down.ent&&!holdMove&&now-down.t>330&&!targeting){holdMove={sx:down.cx||down.x,sy:down.cy||down.y}}
   padTick();playerTick(dt);lootCheck();for(const e of ents){if(e.kind==='mob'){if(e.map===P.map&&cheb(e,P)<34)mobTick(e,dt)}else if(e.kind==='npc'){moveTick(e,dt);if(R()<dt/9000)e.d8=pick([1,2,3])}else if(e.kind==='critter'&&e.map===P.map)critterTick(e,dt)}
-  ents=ents.filter(e=>!(e.kind==='corpse'&&now-e.t0>e.life));
+  for(const e of ents)if(e.kind==='corpse'){if(!e.items.length){if(!e.emptyAt)e.emptyAt=now}else e.emptyAt=0}
+  ents=ents.filter(e=>!(e.kind==='corpse'&&(now-e.t0>e.life||e.emptyAt&&now-e.emptyAt>CORPSE_EMPTY_MS)));
   if(openP==='corpse'&&(!ents.includes(panel.corpse)||panel.corpse.map!==P.map||cheb(P,panel.corpse)>2))closePanel();
   regen();if(now>spawnT){spawnT=now+2000;spawnTick()}
   render();updTarget();drawMini();if(dirty){dirty=false;refresh()}else updHUD();
