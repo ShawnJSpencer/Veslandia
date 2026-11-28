@@ -13,30 +13,38 @@
    PICTURE: the living isometric world fills the screen
    COLOUR and TYPE: walnut wood, parchment, brass gold; Cinzel headings, Alegreya Sans body
    LAYOUT: world full-bleed, status top-left, actions bottom, one window at a time on the right */
-:root{--wood:#3b2516;--wood2:#5a3a22;--parch:#efe2bf;--parch2:#e2cf9f;--ink:#2a1a0e;--gold:#e9c46a;--red:#b8322a;--blue:#2f5fae;--green:#3d8a3a}
+:root{--hudw:128px;--frame:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='72'%20height='72'%20viewBox='0%200%2072%2072'%3E%3Cdefs%3E%3CradialGradient%20id='r'%20cx='.35'%20cy='.3'%20r='.8'%3E%3Cstop%20offset='0'%20stop-color='%23fff1b0'/%3E%3Cstop%20offset='.5'%20stop-color='%23d9a83e'/%3E%3Cstop%20offset='1'%20stop-color='%237a4e12'/%3E%3C/radialGradient%3E%3Cg%20id='f'%3E%3Cpath%20d='M15%206.5C17%202.5%2021.5%202.5%2022.5%205.5C23%207.5%2021%208.5%2020%207'%20fill='none'%20stroke='%232a1606'%20stroke-width='2.6'%20stroke-linecap='round'/%3E%3Cpath%20d='M15%206.5C17%202.5%2021.5%202.5%2022.5%205.5C23%207.5%2021%208.5%2020%207'%20fill='none'%20stroke='%23f6d77a'%20stroke-width='1.2'%20stroke-linecap='round'/%3E%3C/g%3E%3Cg%20id='c'%3E%3Cuse%20href='%23f'/%3E%3Cuse%20href='%23f'%20transform='matrix(0%201%201%200%200%200)'/%3E%3Cpath%20d='M12%2012Q19%2013%2021.5%2021.5Q13%2019%2012%2012Z'%20fill='%23c8952e'%20stroke='%232a1606'%20stroke-width='.8'/%3E%3Ccircle%20cx='8'%20cy='8'%20r='7'%20fill='url(%23r)'%20stroke='%232a1606'%20stroke-width='1.2'/%3E%3Ccircle%20cx='8'%20cy='8'%20r='4.6'%20fill='none'%20stroke='%237a4e12'%20stroke-width='.8'/%3E%3Ccircle%20cx='8'%20cy='8'%20r='2.6'%20fill='%238e1f16'%20stroke='%232a1606'%20stroke-width='.7'/%3E%3Ccircle%20cx='7.2'%20cy='7.1'%20r='.8'%20fill='%23ffb3a0'/%3E%3C/g%3E%3C/defs%3E%3Cg%20fill='none'%3E%3Crect%20x='.9'%20y='.9'%20width='70.2'%20height='70.2'%20stroke='%231e1004'%20stroke-width='1.8'/%3E%3Crect%20x='2.6'%20y='2.6'%20width='66.8'%20height='66.8'%20stroke='%23fbe39a'%20stroke-width='1.4'/%3E%3Crect%20x='4.6'%20y='4.6'%20width='62.8'%20height='62.8'%20stroke='%23cf9c38'%20stroke-width='2.6'/%3E%3Crect%20x='6.6'%20y='6.6'%20width='58.8'%20height='58.8'%20stroke='%237a5214'%20stroke-width='1.2'/%3E%3Crect%20x='7.8'%20y='7.8'%20width='56.4'%20height='56.4'%20stroke='%231e1004'%20stroke-width='1'/%3E%3C/g%3E%3Cuse%20href='%23c'/%3E%3Cuse%20href='%23c'%20transform='matrix(-1%200%200%201%2072%200)'/%3E%3Cuse%20href='%23c'%20transform='matrix(1%200%200%20-1%200%2072)'/%3E%3Cuse%20href='%23c'%20transform='matrix(-1%200%200%20-1%2072%2072)'/%3E%3C/svg%3E");--wood:#3b2516;--wood2:#5a3a22;--parch:#efe2bf;--parch2:#e2cf9f;--ink:#2a1a0e;--gold:#e9c46a;--red:#b8322a;--blue:#2f5fae;--green:#3d8a3a}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#111;color:var(--ink);font:16px/1.4 'Alegreya Sans',system-ui,sans-serif;-webkit-user-select:none;user-select:none}
 #cv{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
 button{font:inherit;cursor:pointer}
-.btn{min-height:44px;padding:6px 12px;border-radius:8px;border:2px solid #20130a;background:linear-gradient(#6d4a2c,#4a2f1a);color:#f6e6c0;font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 4px rgba(0,0,0,.4)}
+.btn{min-height:44px;padding:6px 12px;border-radius:6px;border:2px solid #20130a;outline:1px solid rgba(214,170,74,.55);outline-offset:-4px;background:linear-gradient(#6d4a2c,#4a2f1a);color:#f6e6c0;font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 4px rgba(0,0,0,.4)}
+.orn::before{content:'';position:absolute;inset:-8px;border:26px solid transparent;border-image:var(--frame) 24 stretch;pointer-events:none;z-index:2}
+.orn.sm::before{inset:-5px;border-width:16px}
+.fb,#title .card,.dbox{position:relative}
 .btn:active{transform:translateY(1px)}
 .btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .btn.on{background:linear-gradient(#a8322a,#6d1d17)}
 .btn.sm{min-height:36px;padding:4px 10px;font-size:14px}
 .btn.gold{background:linear-gradient(#d9a93a,#9c7322);color:#2a1a0e}
-#hud{position:fixed;left:max(8px,env(safe-area-inset-left));top:max(8px,env(safe-area-inset-top));width:min(250px,46vw);padding:8px 10px;background:rgba(40,25,14,.88);border:2px solid #1a0f07;border-radius:10px;color:#f3e3bd;box-shadow:0 3px 10px rgba(0,0,0,.5);pointer-events:none}
-#hud .nm{font:700 15px Cinzel,serif;letter-spacing:.02em;display:flex;justify-content:space-between;gap:6px}
+#hud{position:fixed;right:max(8px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));width:var(--hudw);padding:9px 12px 11px;background:rgba(40,25,14,.92);border:2px solid #1a0f07;border-radius:3px;color:#f3e3bd;box-shadow:0 3px 10px rgba(0,0,0,.5);cursor:pointer;touch-action:manipulation;z-index:3}
+#mdoll{display:block;width:100px;height:110px;margin:4px auto 0;border-radius:2px;background:radial-gradient(ellipse at 50% 80%,#c9b483,#e9dab3);box-shadow:0 0 0 1px #1a0f07,0 0 0 2px #b8913a}
+#hud .hb .bar:first-child{margin-top:6px}
+#hwar{color:#cdb98e}
+#hud .nm{font:700 13px Cinzel,serif;letter-spacing:.02em;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar{height:12px;border-radius:6px;background:#1b110a;margin-top:5px;overflow:hidden;position:relative}
 .bar i{position:absolute;inset:0;width:50%;border-radius:6px}
 .bar b{position:absolute;inset:0;font-size:10px;line-height:12px;text-align:center;color:#fff;text-shadow:0 1px 1px #000;font-weight:700}
 #hpb i{background:linear-gradient(#e0574d,#9e231c)}#mpb i{background:linear-gradient(#5f93e8,#244f9e)}
-#hud .gold{font-size:13px;margin-top:4px;color:var(--gold)}
-#tgt{position:fixed;left:50%;transform:translateX(-50%);top:max(8px,env(safe-area-inset-top));display:flex;flex-direction:column;gap:5px;z-index:4}
-.fb{min-width:190px;padding:5px 10px 7px;background:rgba(40,25,14,.9);border:2px solid #1a0f07;border-radius:10px;color:#f3e3bd;text-align:center;font-size:14px;cursor:pointer;touch-action:manipulation}
+#hud .gold{font-size:11px;margin-top:4px;color:var(--gold);display:flex;justify-content:space-between;gap:4px;white-space:nowrap}
+#bag{position:fixed;left:max(8px,env(safe-area-inset-left));top:max(8px,env(safe-area-inset-top));width:68px;height:68px;padding:4px;background:radial-gradient(circle at 50% 40%,#5a3a22,#23150a);border:2px solid #1a0f07;border-radius:3px;box-shadow:0 3px 10px rgba(0,0,0,.5);z-index:3;touch-action:manipulation}
+#bag svg{width:100%;height:100%;display:block}#bag:active{transform:translateY(1px)}#bag.on{box-shadow:0 0 0 2px #e9c46a,0 0 14px rgba(233,196,106,.7)}
+#tgt{position:fixed;left:50%;transform:translateX(-50%);top:max(10px,env(safe-area-inset-top));display:flex;flex-direction:column;gap:10px;z-index:4}
+.fb{min-width:190px;padding:6px 12px 8px;background:rgba(40,25,14,.92);border:2px solid #1a0f07;border-radius:3px;color:#f3e3bd;text-align:center;font-size:14px;cursor:pointer;touch-action:manipulation}
 .fb.cur{border-color:#e04030;box-shadow:0 0 0 2px rgba(224,64,48,.4)}
 .fb.pick{animation:pk 1s infinite}@keyframes pk{50%{border-color:#9fd0ff}}
 .fb .bar i{background:linear-gradient(#e0574d,#9e231c)}
-#hud.pick{pointer-events:auto;cursor:pointer;animation:pk 1s infinite}
+#hud.pick{animation:pk 1s infinite;box-shadow:0 0 0 3px #9fd0ff,0 0 18px #9fd0ff}
 #tgt .bar i{background:linear-gradient(#e0574d,#9e231c)}
 #cast{position:fixed;left:50%;top:22%;transform:translateX(-50%);background:rgba(20,30,60,.9);color:#dfe8ff;padding:8px 14px;border-radius:10px;border:2px solid #0b1430;display:none;font-weight:700;text-align:center}
 #cast button{margin-left:8px}
@@ -51,9 +59,9 @@ button{font:inherit;cursor:pointer}
 #journal{position:fixed;left:max(8px,env(safe-area-inset-left));bottom:max(8px,env(safe-area-inset-bottom));width:min(430px,52vw);pointer-events:none;font-size:14px;color:#fff;text-shadow:0 1px 2px #000,0 0 3px #000}
 #journal div{transition:opacity 1s;margin-top:2px}
 @media(max-width:600px){.btn{min-height:40px;padding:4px 9px;font-size:14px}.btn.atk{min-width:0;font-size:15px}#bar .row{gap:4px}}
-#pins{position:fixed;right:max(8px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px}
+#pins{position:fixed;right:calc(max(8px,env(safe-area-inset-right)) + (var(--hudw) - 62px)/2);top:max(52%,240px);transform:translateY(-50%);display:flex;flex-direction:column;gap:12px}
 #pins:empty{display:none}
-.pin{position:relative;width:62px;height:62px;padding:0;border-radius:10px;border:2px solid #2a1709;background:radial-gradient(ellipse at 40% 35%,#f4e7c4 0%,#e6d3a2 55%,#c9ad72 100%);box-shadow:inset 0 0 0 3px rgba(239,226,191,.6),inset 0 0 0 4px rgba(80,45,15,.45),inset 0 0 10px rgba(90,55,20,.45),0 3px 6px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center}
+.pin{position:relative;width:62px;height:62px;padding:0;border-radius:3px;border:2px solid #2a1709;background:radial-gradient(ellipse at 40% 35%,#f4e7c4 0%,#e6d3a2 55%,#c9ad72 100%);box-shadow:inset 0 0 0 3px rgba(239,226,191,.6),inset 0 0 0 4px rgba(80,45,15,.45),inset 0 0 10px rgba(90,55,20,.45),0 3px 6px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center}
 .pin:active{transform:translateY(1px)}
 .pin svg{width:50px;height:50px;overflow:visible}
 .pin .k{fill:none;stroke:#2b1709;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -61,11 +69,11 @@ button{font:inherit;cursor:pointer}
 .pin .i{fill:#2b1709;stroke:none}
 .pin .w{stroke:none;opacity:.32}
 .pin .n{position:absolute;left:3px;top:1px;font:700 11px Cinzel,serif;color:#5a2a10}
-@media(max-height:500px){.pin{width:48px;height:48px}.pin svg{width:40px;height:40px}#pins{top:42%;gap:6px}}
+@media(max-height:500px){.pin{width:42px;height:42px}.pin svg{width:35px;height:35px}#pins{top:calc(max(8px,env(safe-area-inset-top)) + 106px);right:max(12px,env(safe-area-inset-right));transform:none;gap:10px;flex-direction:row}}
 #journal .sk{color:#9fd0ff}#journal .bad{color:#ff9d8f}#journal .loot{color:#ffe08a}#journal .sys{color:#d9d9d9}
-#panel{position:fixed;right:max(8px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));width:min(400px,calc(100vw - 16px));max-height:calc(100% - 150px);display:none;flex-direction:column;background:var(--wood);border:3px solid #1a0f07;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.6)}
+#panel{position:fixed;right:calc(max(8px,env(safe-area-inset-right)) + var(--hudw) + 14px);top:max(8px,env(safe-area-inset-top));width:min(400px,calc(100vw - var(--hudw) - 30px));max-height:calc(100% - 150px);display:none;flex-direction:column;background:var(--wood);border:3px solid #1a0f07;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.6)}
 #panel.open{display:flex}
-#panel header{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 6px 14px;color:var(--gold);font:700 18px Cinzel,serif}
+#panel header{display:flex;align-items:center;justify-content:space-between;padding:8px 10px 6px 16px;color:var(--gold);font:700 18px Cinzel,serif}
 #panel .body{background:var(--parch);background-image:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.35),transparent 60%),radial-gradient(ellipse at 80% 90%,rgba(150,110,50,.18),transparent 60%);margin:0 6px 6px;border-radius:8px;padding:10px;overflow:auto;-webkit-overflow-scrolling:touch;user-select:text}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px}
 .slot{position:relative;aspect-ratio:1;border-radius:8px;background:rgba(90,58,34,.16);border:1px solid rgba(60,35,15,.35);display:flex;align-items:center;justify-content:center;cursor:pointer}
@@ -81,7 +89,7 @@ h3:first-child{margin-top:0}
 .row2 .pr{white-space:nowrap;font-weight:700;color:#6b4a12}
 .muted{color:#6d5a40;font-size:14px}
 .tabs{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
-.detail{margin-top:10px;padding:8px;border-radius:8px;background:rgba(255,255,255,.4);border:1px solid rgba(60,35,15,.25)}
+.detail{margin-top:10px;padding:8px;border-radius:3px;background:rgba(255,255,255,.4);border:1px solid #b8913a;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
 .detail .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .sw{width:36px;height:36px;border-radius:50%;border:2px solid #2a1a0e;cursor:pointer}
 .sw.sel{outline:3px solid #b07a1a;outline-offset:2px}
@@ -93,43 +101,56 @@ h3:first-child{margin-top:0}
 .stats b{float:right}
 textarea{width:100%;min-height:90px;font:13px/1.3 ui-monospace,monospace;border-radius:8px;border:1px solid #8a6a3a;background:#fffaf0;padding:6px;user-select:text}
 input[type=text]{font:inherit;font-size:17px;padding:8px 10px;border-radius:8px;border:2px solid #5a3a22;background:#fffaf0;width:100%}
-#title{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 30%,#3e5a2c,#141c10 70%);overflow:auto;padding:16px}
-#title .card{width:min(720px,100%);background:var(--parch);border:4px solid var(--wood);border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.6);padding:clamp(14px,3vw,26px)}
+#title{position:fixed;inset:0;z-index:20;display:flex;align-items:safe center;justify-content:center;background:radial-gradient(ellipse at 50% 30%,#3e5a2c,#141c10 70%);overflow:auto;padding:16px}
+#title .card{width:min(720px,100%);background:var(--parch);border:4px solid var(--wood);border-radius:3px;margin:10px;box-shadow:0 10px 40px rgba(0,0,0,.6);padding:clamp(14px,3vw,26px)}
 #title h1{font:700 clamp(36px,7vw,54px)/1.05 Cinzel,serif;margin:0;color:#3b2516;text-align:center;letter-spacing:.04em}
 #title .sub{text-align:center;color:#6d5a40;margin:4px 0 14px}
 .cc{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:16px}
 .tpls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.tpl{padding:8px;border-radius:10px;border:2px solid #8a6a3a;background:rgba(255,255,255,.35);cursor:pointer;font-size:14px;text-align:left;color:var(--ink)}
+.tpl{padding:8px;border-radius:3px;border:2px solid #b8913a;background:rgba(255,255,255,.35);cursor:pointer;font-size:14px;text-align:left;color:var(--ink)}
 .tpl b{display:block;font:700 15px Cinzel,serif}
 .tpl.sel{border-color:#3b2516;background:#f8eccb;box-shadow:0 0 0 2px #b07a1a}
-#prev{width:170px;height:220px;border-radius:10px;background:radial-gradient(ellipse at 50% 80%,#c9b483,#e9dab3);border:2px solid #8a6a3a}
+#prev{width:170px;height:220px;border-radius:3px;background:radial-gradient(ellipse at 50% 80%,#c9b483,#e9dab3);border:2px solid #b8913a;box-shadow:0 0 0 1px #3b2516}
 #dead{position:fixed;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;background:rgba(10,10,20,.6);color:#e8e8f0;gap:14px;text-align:center}
+.dbox{display:flex;flex-direction:column;align-items:center;gap:14px;padding:24px 30px;background:rgba(30,20,12,.94);border:2px solid #1a0f07;max-width:90vw}
 #dead h2{font:700 40px Cinzel,serif;margin:0}
 #fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .35s}
-@media(max-width:600px){.cc{grid-template-columns:1fr}#prev{margin:0 auto;display:block}.tpls{grid-template-columns:1fr}#journal{width:60vw;font-size:12px}#hud{width:min(210px,52vw)}}
+@media(max-width:600px){.cc{grid-template-columns:1fr}#prev{margin:0 auto;display:block}.tpls{grid-template-columns:1fr}#journal{width:60vw;font-size:12px}}
+@media(max-height:500px){:root{--hudw:206px}#hud{display:grid;grid-template-columns:60px 1fr;grid-template-areas:"d n" "d b";column-gap:9px;align-items:center;padding:8px 14px 9px 10px}#mdoll{grid-area:d;width:60px;height:66px;margin:0}#hud .nm{grid-area:n;text-align:left}#hud .hb{grid-area:b}#hud .hb .bar:first-child{margin-top:2px}#bag{width:56px;height:56px}}
+@media(max-width:600px){:root{--hudw:112px}#mdoll{width:80px;height:88px}#panel{right:max(8px,env(safe-area-inset-right));width:calc(100vw - 16px);z-index:8}.fb{min-width:130px}#bag{width:54px;height:54px}}
 </style>
 </head>
 <body>
 <canvas id="cv"></canvas>
-<div id="hud"><div class="nm"><span id="hnm">Adventurer</span><span id="hwar"></span></div>
-<div class="bar" id="hpb"><i></i><b></b></div><div class="bar" id="mpb"><i></i><b></b></div>
-<div class="gold" id="hgold"></div></div>
+<div id="hud" class="orn" role="button" aria-label="Paperdoll" title="Paperdoll"><div class="nm" id="hnm">Adventurer</div><canvas id="mdoll" width="200" height="220"></canvas>
+<div class="hb"><div class="bar" id="hpb"><i></i><b></b></div><div class="bar" id="mpb"><i></i><b></b></div>
+<div class="gold"><span id="hgold"></span><span id="hwar"></span></div></div></div>
+<button id="bag" class="orn sm" aria-label="Backpack" title="Backpack"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6634"/><stop offset=".6" stop-color="#6e4220"/><stop offset="1" stop-color="#4a2a12"/></linearGradient><linearGradient id="lf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a87240"/><stop offset="1" stop-color="#704422"/></linearGradient></defs>
+<path d="M20 25C20 8 44 8 44 25" fill="none" stroke="#2a1606" stroke-width="6" stroke-linecap="round"/><path d="M20 25C20 8 44 8 44 25" fill="none" stroke="#7a4a22" stroke-width="3.6" stroke-linecap="round"/><path d="M22 18C24 11 40 11 42 18" fill="none" stroke="#c08a52" stroke-width="1" stroke-dasharray="2 2" opacity=".8"/>
+<path d="M12 27C10 40 11 52 17 56.5C25 61 39 61 47 56.5C53 52 54 40 52 27Z" fill="url(#lb)" stroke="#2a1606" stroke-width="2"/>
+<path d="M17 47.5L25 46.5L26 55L18 55.5Z" fill="#5a3518" stroke="#2a1606" stroke-width="1"/><path d="M18.5 48.5L24 47.8M19 54.3L24.8 54M18.6 49L19 54M24.2 48L24.6 54" stroke="#d9b47a" stroke-width=".7" stroke-dasharray="1.4 1.2" fill="none"/>
+<path d="M15 50C17 56 26 58.5 32 58.5C38 58.5 47 56 49 50" fill="none" stroke="#d9b47a" stroke-width=".9" stroke-dasharray="2 2" opacity=".75"/>
+<path d="M11 28C16 20 48 20 53 28C52 37 45 41.5 32 42.5C19 41.5 12 37 11 28Z" fill="url(#lf)" stroke="#2a1606" stroke-width="2"/>
+<path d="M14 29C19 23 45 23 50 29C49 35.5 43 39 32 40C21 39 15 35.5 14 29Z" fill="none" stroke="#e2c08a" stroke-width=".9" stroke-dasharray="2 2" opacity=".8"/>
+<rect x="29.5" y="36" width="5" height="16" rx="1" fill="#3e2410" stroke="#1e1004" stroke-width=".8"/>
+<rect x="27.5" y="39" width="9" height="8" rx="1.2" fill="none" stroke="#2a1606" stroke-width="3"/><rect x="27.5" y="39" width="9" height="8" rx="1.2" fill="none" stroke="#e9c46a" stroke-width="1.5"/><path d="M32 39.5V46.5" stroke="#e9c46a" stroke-width="1.2"/>
+<path d="M18 27Q24 24.5 30 25M40 31Q45 30 47 28M20 35Q22 37 25 37.5" stroke="#f0d6a8" stroke-width="1" fill="none" opacity=".35" stroke-linecap="round"/><path d="M41 49Q44 51 46 50M36 53Q38 55 41 54.5" stroke="#1e1004" stroke-width=".8" fill="none" opacity=".45"/></svg></button>
 <div id="tgt"></div>
-<div id="cast"><span id="castt">Select a target</span><button class="btn sm" id="castx">Cancel</button></div>
+<div id="cast" class="orn sm"><span id="castt">Select a target</span><button class="btn sm" id="castx">Cancel</button></div>
 <div id="journal"></div>
-<div id="joy"><div id="knob"></div></div><div id="toast"></div>
+<div id="joy"><div id="knob"></div></div><div id="toast" class="orn sm"></div>
 <div id="pins"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="inkw" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter></svg>
 <div id="bar">
  <div class="row" id="quick"></div>
  <div class="row">
-  <button class="btn" data-p="pack">Pack</button><button class="btn" data-p="doll">Paperdoll</button><button class="btn" data-p="skills">Skills</button><button class="btn" data-p="book">Spells</button><button class="btn" data-p="map">Map</button><button class="btn" data-p="menu">Menu</button>
+  <button class="btn" data-p="skills">Skills</button><button class="btn" data-p="book">Spells</button><button class="btn" data-p="map">Map</button><button class="btn" data-p="menu">Menu</button>
  </div>
 </div>
-<div id="panel"><header><span id="ptitle"></span><button class="btn sm" id="pclose" aria-label="Close">Close</button></header><div class="body" id="pbody"></div></div>
-<div id="dead"><h2>You have died</h2><div>Your corpse lies where you fell, holding your pack.</div><button class="btn gold" id="revive">Return to the Healer</button></div>
+<div id="panel" class="orn"><header><span id="ptitle"></span><button class="btn sm" id="pclose" aria-label="Close">Close</button></header><div class="body" id="pbody"></div></div>
+<div id="dead"><div class="dbox orn"><h2>You have died</h2><div>Your corpse lies where you fell, holding your pack.</div><button class="btn gold" id="revive">Return to the Healer</button></div></div>
 <div id="fade"></div>
-<div id="title"><div class="card" id="tcard"></div></div>
+<div id="title"><div class="card orn" id="tcard"></div></div>
 
 <script>
 {
@@ -1022,6 +1043,7 @@ const BUYS={smith:['weapon','armor','gem','res'],tailor:['cloth','gem'],mage:['r
 const totalGold=()=>count(P.pack,'gold')+count(P.bank,'gold');
 function pay(n){if(totalGold()<n)return false;const a=Math.min(n,count(P.pack,'gold'));take(P.pack,'gold',a);if(n-a>0)take(P.bank,'gold',n-a);return true}
 const panel=$('#panel'),pbody=$('#pbody');
+function nearCorpses(c){return ents.filter(o=>o.kind==='corpse'&&o.map===c.map&&cheb(o,c)<=1&&cheb(P,o)<=2).sort((a,b)=>(b.items.length>0)-(a.items.length>0)||a.id-b.id)}
 function openPanel(k,arg){openP=k;selItem=null;if(k==='corpse')panel.corpse=arg;panel.classList.add('open');refresh()}
 function closePanel(){openP=null;panel.classList.remove('open');shopNpc=null}
 $('#pclose').onclick=closePanel;
@@ -1046,11 +1068,11 @@ function refresh(){updHUD();if(!openP)return;const T=$('#ptitle');let h='';
  else if(openP==='shop'&&shopNpc){const n=shopNpc;T.textContent=n.name+' '+n.title;h+=`<div class="tabs"><button class="btn sm${shopTab==='buy'?' on':''}" data-a="tab" data-t="buy">Buy</button><button class="btn sm${shopTab==='sell'?' on':''}" data-a="tab" data-t="sell">Sell</button><span class="muted" style="align-self:center">Your gold: <b>${totalGold()}</b></span></div>`;
   if(shopTab==='buy')h+=STOCK[n.role].map(d=>{const it={d,n:1};return`<div class="row2"><img alt="" src="${icon(it)}"><div class="grow">${esc(ID[d].n)}<div class="muted">${esc(itemDesc(it).split(' · Worth')[0])}</div></div><span class="pr">${ID[d].p}g</span><button class="btn sm" data-a="buy" data-d="${d}" data-n="1">Buy</button>${ID[d].stack?`<button class="btn sm" data-a="buy" data-d="${d}" data-n="10">×10</button>`:''}</div>`}).join('');
   else{const L=P.pack.filter(it=>BUYS[n.role].includes(ID[it.d].t)&&!ID[it.d].bless);h+=L.map(it=>`<div class="row2"><img alt="" src="${icon(it)}"><div class="grow">${esc(iname(it))}</div><span class="pr">${Math.max(1,Math.floor(ival(it)/2))*(ID[it.d].stack?1:1)}g${ID[it.d].stack?' ea':''}</span><button class="btn sm" data-a="sell" data-u="${it.u}">Sell${ID[it.d].stack&&it.n>1?' all':''}</button></div>`).join('')||'<div class="muted">You have nothing this shop wants. '+esc(n.name)+' buys '+BUYS[n.role].join(', ')+'.</div>'}}
- else if(openP==='corpse'){const c=panel.corpse;if(!c||!ents.includes(c)){closePanel();return}T.textContent=cap(c.name);h+=c.items.length?`<button class="btn sm gold" data-a="lootall">Take all</button><div class="grid" style="margin-top:8px">${c.items.map((it,i)=>slotHTML(it,'corpse',i)).join('')}</div>`:'<div class="muted">Nothing remains.</div>'}
+ else if(openP==='corpse'){const c=panel.corpse;if(!c||!ents.includes(c)){closePanel();return}T.textContent=cap(c.name);const pile=nearCorpses(c);if(pile.length>1)h+=`<div class="muted">${pile.length} bodies lie here:</div><div class="tabs" style="margin-top:4px">${pile.map(o=>`<button class="btn sm${o===c?' on':''}" data-a="corpsesw" data-id="${o.id}">${esc(cap(o.name.replace('the remains of ','')))} (${o.items.length})</button>`).join('')}</div>`;h+=c.items.length?`<button class="btn sm gold" data-a="lootall">Take all</button><div class="grid" style="margin-top:8px">${c.items.map((it,i)=>slotHTML(it,'corpse',i)).join('')}</div>`:'<div class="muted">Nothing remains.</div>'}
  else if(openP==='dye'){T.textContent='Dye Tub';const L=[...Object.values(P.eq),...P.pack].filter(it=>ID[it.d].t==='cloth');
   h+=`<div class="muted">Pick a color, then tap a piece of clothing to dye it.</div><div class="swrow" style="margin:8px 0">${HUES.map((c,i)=>`<div class="sw${(panel.hue||0)===i?' sel':''}" data-a="hue" data-i="${i}" title="${c[0]}" style="background:${c[1]}"></div>`).join('')}</div>${L.map(it=>`<div class="row2" data-a="dyeit" data-u="${it.u}" style="cursor:pointer"><img alt="" src="${icon(it)}"><div class="grow">${esc(iname(it))}</div></div>`).join('')}`}
  else if(openP==='craft'){T.textContent='Blacksmithing';h+=`<div class="muted">Skill ${P.sk.blacksmith.toFixed(1)} · Ingots: <b>${count(P.pack,'ingot')}</b>. Failing wastes half the metal; masters sometimes make exceptional pieces.</div>`+RECIPES.map(([d,ing,min])=>{const c=craftCh(min),ok=c>0&&count(P.pack,'ingot')>=ing;return`<div class="row2"><img alt="" src="${icon({d,n:1})}"><div class="grow">${esc(ID[d].n)}<div class="muted">${ing} ingots · ${Math.round(c*100)}% success</div></div><button class="btn sm" data-a="make" data-d="${d}"${ok?'':' disabled style="opacity:.45"'}>Make</button></div>`}).join('')}
- else if(openP==='menu'){T.textContent='Menu';h+=`<h3>How to play</h3><div class="muted">Move with the joystick (lower left), by tapping the ground, or by holding your finger down. To fight, tap a monster or press the red Attack button; press it again to switch targets. If something hits you, you fight back automatically. Pinch (or scroll) to zoom. Tap a creature to attack it. Tap a shopkeeper to trade, the banker for your bank box, and a corpse to loot it. On a computer you can also use WASD or the arrow keys; 1–4 cast pinned spells, B bandage, Tab toggles war. A full day passes every 16 minutes; at night the lanterns are lit.</div>
+ else if(openP==='menu'){T.textContent='Menu';h+=`<h3>How to play</h3><div class="muted">Move with the joystick (lower left), by tapping the ground, or by holding your finger down. To fight, tap a monster or press the red Attack button; press it again to switch targets. If something hits you, you fight back automatically. Pinch (or scroll) to zoom. Tap a creature to attack it. Tap the bag (top left) for your backpack and your portrait (top right) for your paperdoll; when casting Heal, tap your portrait to heal yourself. Tap a shopkeeper to trade, the banker for your bank box, and a corpse to loot it. On a computer you can also use WASD or the arrow keys; 1–4 cast pinned spells, B bandage, Tab toggles war. A full day passes every 16 minutes; at night the lanterns are lit.</div>
   <h3>Sound</h3><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn sm${AUD.on?' on':''}" data-a="snd">${AUD.on?'Sound on':'Sound off'}</button><label class="muted">Effects <input type="range" id="vsfx" min="0" max="1" step="0.05" value="${AUD.sfx}"></label><label class="muted">Nature <input type="range" id="vamb" min="0" max="1" step="0.05" value="${AUD.amb}"></label></div>
   <h3>Controller</h3><div class="muted">Connect an Xbox or other Bluetooth controller in your iPad's settings, then press any button. Left stick moves · A attack, talk or loot · B bandage or cancel · X/Y cast pinned spells 1–2 · LT spell 3 · RT heal potion · LB/RB switch target · Start menu · View map.</div><h3>Joystick</h3><button class="btn sm" data-a="joy">${joyEl.classList.contains('off')?'Show joystick':'Hide joystick'}</button><div class="muted" style="display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;margin-top:8px"><span>From left</span><input type="range" id="jx" min="0" max="300" value="${JOY.x}"><span>From bottom</span><input type="range" id="jy" min="0" max="500" value="${JOY.y}"><span>Size</span><input type="range" id="js" min="90" max="220" value="${JOY.size}"></div><button class="btn sm" data-a="joyreset" style="margin-top:6px">Reset joystick</button>
   <h3>Zoom</h3><div style="display:flex;gap:6px"><button class="btn sm" data-a="zoom" data-z="-1">Zoom out</button><button class="btn sm" data-a="zoom" data-z="1">Zoom in</button></div>
@@ -1079,7 +1101,8 @@ pbody.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)
  else if(a==='buy'){const d=el.dataset.d,n=+el.dataset.n,cost=ID[d].p*n;if(!pay(cost)){say(shopNpc,'You cannot afford that.','#ffe08a');return}
   const it=mkItem(d,n);addItem(P.pack,it);sfx('coin');log(`You buy ${iname(it)} for ${cost} gold.`,'loot');dirty=true}
  else if(a==='sell'){const it=P.pack.find(x=>x.u==+el.dataset.u);if(!it)return;const each=Math.max(1,Math.floor(ival(it)/2)),tot=each*(ID[it.d].stack?it.n:1);P.pack.splice(P.pack.indexOf(it),1);addItem(P.pack,mkItem('gold',tot));sfx('coin');log(`You sell ${iname(it)} for ${tot} gold.`,'loot');dirty=true}
- else if(a==='lootall'){const c=panel.corpse;log('You loot:','sys');for(const it of [...c.items].sort((a,b)=>rarity(b)-rarity(a))){log('  '+iname(it)+(rarity(it)>=2?'  ('+RNAME[rarity(it)]+')':''),'',rcol(it));addItem(P.pack,it)}sfx('coin');vxGold(P);c.items=[];dirty=true;closePanel();return}
+ else if(a==='lootall'){const c=panel.corpse;log('You loot:','sys');for(const it of [...c.items].sort((a,b)=>rarity(b)-rarity(a))){log('  '+iname(it)+(rarity(it)>=2?'  ('+RNAME[rarity(it)]+')':''),'',rcol(it));addItem(P.pack,it)}sfx('coin');vxGold(P);c.items=[];dirty=true;const nx=nearCorpses(c).find(o=>o!==c&&o.items.length);if(nx){panel.corpse=nx;refresh()}else closePanel();return}
+ else if(a==='corpsesw'){const o=ents.find(x=>x.id==+el.dataset.id);if(o){panel.corpse=o;selItem=null;refresh()}return}
  else if(a==='make'){const r=RECIPES.find(x=>x[0]===el.dataset.d);if(!r||!nearForge())return;const[d,ing,min]=r,c=craftCh(min);if(count(P.pack,'ingot')<ing||c<=0)return;gain('blacksmith',1.3);P.swT=now;sfx('anvil');
   if(R()<c){take(P.pack,'ingot',ing);const it=mkItem(d,1);if(R()<clamp((P.sk.blacksmith-min)/160,0,.4)){it.ex=1;it.by=P.name}addItem(P.pack,it);log(`You create ${iname(it)}.`,'loot')}else{take(P.pack,'ingot',Math.ceil(ing/2));log('You failed to create the item, and some metal was lost.','bad')}dirty=true}
  else if(a==='hue'){panel.hue=+el.dataset.i}
@@ -1102,7 +1125,7 @@ document.querySelectorAll('#bar [data-p]').forEach(b=>b.onclick=()=>{const k=b.d
 
 /* ---------- quick bar & hud ---------- */
 function buildQuick(){const q=$('#quick');q.innerHTML=`<button class="btn atk" id="qatk">${P&&P.atk?'Next target':'Attack'}</button><button class="btn${P&&P.war?' on':''}" id="qwar">${P&&P.war?'War mode':'Peace'}</button><button class="btn" id="qband">Bandage</button><button class="btn" id="qpot">Heal Potion</button>`;
- const pn=$('#pins');pn.innerHTML=P?P.pins.map((s,i)=>`<button class="pin" data-q="${s}" title="${i+1}. ${SPM[s].n}" aria-label="Cast ${SPM[s].n} (${i+1})">${spIcon(s)}<span class="n">${i+1}</span></button>`).join(''):'';
+ const pn=$('#pins');pn.innerHTML=P?P.pins.map((s,i)=>`<button class="pin orn sm" data-q="${s}" title="${i+1}. ${SPM[s].n}" aria-label="Cast ${SPM[s].n} (${i+1})">${spIcon(s)}<span class="n">${i+1}</span></button>`).join(''):'';
  $('#qwar').onclick=toggleWar;$('#qatk').onclick=()=>attackNearest(true);$('#qband').onclick=()=>{const it=P.pack.find(i=>i.d==='bandage');if(it)useItem(it);else log('You have no bandages.','bad')};
  $('#qpot').onclick=()=>{const it=P.pack.find(i=>i.d==='hpot');if(it)useItem(it);else log('You have no heal potions.','bad')};
  pn.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>cast(b.dataset.q))}
@@ -1113,8 +1136,10 @@ function attackNearest(cycle){if(!P||P.dead)return;const L=foes();if(!L.length){
  attackEnt(t)}
 function attackEnt(t){if(P.atk!==t){log('You attack '+t.def.n+'.','sys');sfx('ui')}P.atk=t;P.chase=true;interact=null;P.path=[];P.mine=null;if(!P.war)P.war=true;buildQuick()}
 let toastT=0;function toast(t,ms=3500){const el=$('#toast');el.textContent=t;el.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>el.style.display='none',ms)}
-let hudKey='';
-function updHUD(){if(!P)return;const k=[P.name,P.hp,maxHP(),P.mana,maxMana(),count(P.pack,'gold'),P.war,P.prot>now,SUN.label,P.map].join('|');if(k===hudKey)return;hudKey=k;
+let hudKey='',mdollKey='';
+function updHUD(){if(!P)return;const dk=JSON.stringify(P.eq)+JSON.stringify(P.look),k=[P.name,P.hp,maxHP(),P.mana,maxMana(),count(P.pack,'gold'),P.war,P.prot>now,SUN.label,P.map,dk,openP].join('|');if(k===hudKey)return;hudKey=k;
+ if(dk!==mdollKey){mdollKey=dk;const c=$('#mdoll'),g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,200,220);drawHuman(g,100,208,3.6,P.look,P.eq,{d8:1})}
+ $('#bag').classList.toggle('on',openP==='pack');
  $('#hnm').textContent=P.name;$('#hwar').textContent=(P.prot>now?'Shielded · ':'')+(P.map!=='over'?'Underground':SUN.label);
  $('#hpb i').style.width=(100*P.hp/maxHP())+'%';$('#hpb b').textContent=P.hp+' / '+maxHP();$('#mpb i').style.width=(100*P.mana/Math.max(1,maxMana()))+'%';$('#mpb b').textContent=P.mana+' / '+maxMana();$('#hgold').textContent=count(P.pack,'gold')+' gold'}
 let fbKey='';
@@ -1123,11 +1148,13 @@ function updTarget(){const el=$('#tgt');if(!P){el.innerHTML='';return}
  for(const e of ents)if(e.kind==='mob'&&e.map===P.map&&!e.dead&&!L.includes(e)&&(e.target===P&&cheb(P,e)<=14))L.push(e);
  if(targeting&&targeting.s.tg==='foe')for(const e of foes())if(!L.includes(e))L.push(e);
  const show=L.slice(0,4),pk=targeting&&targeting.s.tg==='foe',key=show.map(e=>e.id).join(',')+'|'+(P.atk?P.atk.id:0)+'|'+pk;
- if(key!==fbKey){fbKey=key;el.innerHTML=show.map(e=>`<div class="fb${e===P.atk?' cur':''}${pk?' pick':''}" data-id="${e.id}"><div>${esc(cap(e.def.n))}${e===P.atk?' · target':''}</div><div class="bar"><i></i></div></div>`).join('')}
+ if(key!==fbKey){fbKey=key;el.innerHTML=show.map(e=>`<div class="fb orn sm${e===P.atk?' cur':''}${pk?' pick':''}" data-id="${e.id}"><div>${esc(cap(e.def.n))}${e===P.atk?' · target':''}</div><div class="bar"><i></i></div></div>`).join('')}
  el.querySelectorAll('.fb').forEach((d,i)=>{const e=show[i];if(e)d.querySelector('i').style.width=(100*Math.max(0,e.hp)/e.maxhp)+'%'});
  $('#hud').classList.toggle('pick',!!(targeting&&targeting.s.tg==='friend'))}
 $('#tgt').addEventListener('click',ev=>{const d=ev.target.closest('.fb');if(!d)return;const e=ents.find(x=>x.id==+d.dataset.id);if(!e||e.dead)return;if(targeting&&targeting.s.tg==='foe')targetPick(e,null);else attackEnt(e)});
-$('#hud').addEventListener('click',()=>{if(targeting&&targeting.s.tg==='friend')targetPick(P,null)});
+function inCombat(){if(!P)return false;if(P.atk&&!P.atk.dead&&P.atk.map===P.map&&cheb(P,P.atk)<=10)return true;return ents.some(e=>e.kind==='mob'&&!e.dead&&e.map===P.map&&e.target===P&&cheb(P,e)<=8)}
+$('#hud').addEventListener('click',()=>{if(!P||P.dead)return;if(targeting){if(targeting.s.tg==='friend')targetPick(P,null);return}if(openP==='doll'){closePanel();return}if(inCombat()){toast('You cannot change clothes in the middle of a fight.',2000);return}openPanel('doll')});
+$('#bag').addEventListener('click',()=>{if(!P||P.dead)return;if(openP==='pack')closePanel();else openPanel('pack')});
 
 /* ---------- input ---------- */
 let down=null;
@@ -1135,7 +1162,7 @@ function proj(x,y){return[(x-y)*32*Z+OX,(x+y)*16*Z+OY]}
 function unproj(sx,sy){const a=(sx-OX)/(32*Z),b=(sy-OY)/(16*Z);return{x:Math.round((a+b)/2),y:Math.round((b-a)/2)}}
 function entAt(sx,sy){let best=null,bd=1e9;for(const e of ents){if(e.map!==P.map)continue;const[ex,ey]=proj(e.rx,e.ry);
  const big=(e.def&&e.def.big)||1,top=e.kind==='critter'?20*Z:e.kind==='corpse'?14:(e.def&&e.def.draw==='rat'?18:e.def&&e.def.draw==='slime'?24:56*big)*Z,wd=(e.kind==='corpse'?24:18*big)*Z;
- if(sx>ex-wd&&sx<ex+wd&&sy>ey-top&&sy<ey+8*Z){const d=Math.abs(sy-(ey-top/2))+(e.kind==='corpse'?30:0)+(e===P?15:0);if(d<bd){bd=d;best=e}}}return best}
+ if(sx>ex-wd&&sx<ex+wd&&sy>ey-top&&sy<ey+8*Z){const d=Math.abs(sy-(ey-top/2))+(e.kind==='corpse'?(e.items.length?30:90):0)+(e===P?15:0);if(d<bd){bd=d;best=e}}}return best}
 function tap(sx,sy){if(!P||P.dead)return;const e=entAt(sx,sy),tile=unproj(sx,sy);
  if(targeting){targetPick(e,tile);return}
  if(e&&e.kind==='mob'){attackEnt(e);return}
