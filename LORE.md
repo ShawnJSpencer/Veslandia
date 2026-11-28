@@ -1,0 +1,209 @@
+# Veslandia: Lore Bible
+
+**Lore version 1.0** (matches `LORE_VERSION` in `lore.js`; bump both together)
+
+This is the story behind the world. For now it drives **statues, banners, posters, and NPC chatter**. Later it becomes the main plot and the quests. The in-game text lives in `js/lore.js`. This document is the source of truth behind it.
+
+---
+
+## 1. The short version
+
+A thousand years ago, the **Long Night** covered the north. The sun didn't rise for a hundred winters. The frost was ruled by **Hrimgar, the Hollow King**.
+
+Then **Vesla** came over the sea carrying a burning coal of the first sun, called **the Ember**. She climbed the highest mountain, put the Ember back in the sky, broke Hrimgar's army, and sealed him under the ice. The land she saved bears her name.
+
+Vesla never died. The faithful say she **walked into the sun** and carries it across the sky every day to watch over her people. That is why the sun moves and the shadows turn. The church that worships her, **the Sunsworn**, keeps a sacred flame burning in every town.
+
+But the Hollow King only sleeps. When he dreams, monsters stir. And in the towns, a secret cult called **the Unlit** snuffs candles at night and whispers that the dark is kind.
+
+---
+
+## 1b. How this fits the game as it is now
+- **Brightvale** is one of Vesla's **Seven Hearths**, the first towns she founded. Its Hearth-Flame (and the Sun-Bearer statue) belongs in the town square beside the market stalls.
+- **Shadecrypt's Bone King** is a lesser servant of Hrimgar: a jarl who betrayed his people for the Hollow King's promise of rest and was buried beneath Brightvale's hills. His spell "Mortis Umbra" is a prayer to the Long Night.
+- **The Frostdeep** sits closer to the Rime Gate, which is why it holds draugr, frost trolls and ice wraiths. **The Draugr Jarl** commanded part of Hrimgar's army in the Frost War.
+- **The day/night sun** is Vesla carrying the Ember across the sky.
+
+---
+
+## 2. Vesla, the Everdawn (the mythical leader)
+
+**Titles:** The Everdawn · The Sun-Bearer · Hearth-Mother of Veslandia · She Who Walks the Sky
+
+**What she looks like (statues and posters):** Very tall, with braided golden-red hair and a gold circlet shaped like sun rays. She wears a white wool cloak over mail. In her raised right hand she holds **the Ember**, a glowing coal. On her hip she carries **Dawnsplitter**, a long-bearded axe. Her face is always calm and looks slightly upward.
+
+### The deeds people believe (each one more impossible than the last)
+- **The Ash-White Ship.** She sailed the Sundering Sea alone in a longship made of white ash wood. It didn't steer by wind. It sailed toward the place the sun used to rise.
+- **The Climb of Himmelfjall.** She climbed the frozen mountain barefoot over nine days, holding the Ember the whole way, and set it in the sky. That was **the First Dawn**.
+- **The Splitting of the Glacier.** With one swing of Dawnsplitter she cut the Great Glacier in two. The meltwater became the rivers of Veslandia.
+- **The Wolf-Song.** She sang the frost-wolves to sleep. Some of them woke up tame, and every farm dog in Veslandia descends from them.
+- **The First Beam.** She lifted the roof-beam of the first longhouse by herself. That longhouse became the first town.
+- **The Sealing.** She drove Hrimgar into the ice under the **Rime Gate** and sealed it with her own shadow. (Her statues therefore never cast a shadow toward the north. Sculptors angle them on purpose.)
+- **The Ascension.** As an old woman she didn't die. At dawn she walked up a ridge into the rising sun and was gone. The Sunsworn teach that she carries the sun across the sky each day and watches every hearth.
+
+### What people argue about
+- **Was she real?** Most people swear yes. Some old scholars point out that the oldest songs never mention her by name. They only call her "the woman with the coal."
+- **Sightings.** Farmers and shepherds claim to see a tall figure in gold on hilltops at dawn, and it vanishes when they look twice. The Sunsworn record every sighting.
+- **The Second Dawn.** It is prophesied that Vesla will return "when the last hearth is threatened." Every few decades someone claims it's happening.
+
+---
+
+## 3. Hrimgar, the Hollow King (the common enemy)
+
+**Titles:** The Hollow King · Lord of the Long Night · The Frost That Waits · He Who Dreams Beneath
+
+**What he looks like:** A gaunt giant in rime-crusted black armor, with a **cracked crown of blue ice** frozen to his head. His face is a hollow helm with two pale blue lights where the eyes should be. He carries no weapon. The cold he gives off kills things.
+
+### His story
+- He ruled the north during the Long Night from **Frostmaw**, a fortress carved into a glacier at the top of the world.
+- He didn't want to destroy the world. He wanted it **still**: no seasons, no hunger, no work, no change, only silent snow forever.
+- His armies were **draugr** (risen dead), frost-trolls, blue-eyed wolves, and the "hollowed," people who stayed in the dark too long and forgot their own names.
+- Vesla sealed him beneath the Rime Gate. He isn't dead. He sleeps under the ice, and **when he dreams, monsters stir.** This explains every monster in the game: skeletons rise in graveyards, wolves come down from the hills, and dungeons fill with his old servants.
+
+### How the world shows him
+- His sigil is **a cracked crown in pale blue**.
+- The phrase **"The King dreams"** is said when something goes wrong: bad weather, monsters near town, milk going sour.
+- Winter storms are called "his breath."
+
+---
+
+## 4. The Sunsworn (the faith of Vesla)
+
+The official, everywhere, slightly too zealous church.
+
+- **Leader:** the **High Kindler**, currently **High Kindler Oswin Brandt**. He is warm and fatherly in public. He is also very interested in who is *not* attending the dawn hymn.
+- **Priests:** **Kindlers**, in white robes with gold sun-thread. They tend the sacred flame.
+- **Holy knights:** **Ember Wardens**, in blue-and-gold surcoats over mail. They act as the town's watch against the Unlit.
+- **The Hearth-Flame:** every town keeps a sacred fire in a brazier near Vesla's statue, said to be lit from the original Ember. If it goes out, it's a terrible omen.
+- **Practices:**
+  - The **Dawn-Hymn** is sung at sunrise. Bells ring once.
+  - The **Ember Tithe** is one coin in ten, paid to "keep the flames fed." (Some grumble.)
+  - **Hearth-candles** sit in every window at night. A dark window is suspicious.
+- **Their quiet flaw (for later):** they're strict. They punish "doubters," keep records on families, and the High Kindler keeps the inner sanctum locked even from his own Kindlers.
+
+### The Dawn-Prayer (original, for shrines and plaques)
+> *Sun-Bearer, walk with us.
+> Keep the hearth, keep the field,
+> keep the frost beneath the Gate.
+> Where your light falls, we are home.*
+
+---
+
+## 5. The Unlit (the cult)
+
+A secret cult that serves, or thinks it serves, the Hollow King.
+
+- **Also called:** the Hushed, the Children of the Long Night.
+- **What they believe:** the sun is a **cage**. Vesla didn't save the world. She chained it to endless toil and endless change. Hrimgar offers **rest**: no hunger, no aging, no fear, only quiet. It's an oddly gentle pitch, which is why tired, grieving, and poor people fall for it.
+- **Signs of the Unlit:**
+  - a **black hollow ring** (an eclipsed sun) chalked on doors, wells, and the backs of signs
+  - **snuffed candles** left on doorsteps
+  - avoiding the Dawn-Hymn, and wearing hoods on sunny days
+- **Their greeting:** "Rest comes." The reply is "And the dark is kind."
+- **Their goal:** put out the Hearth-Flames one town at a time and open the Rime Gate.
+- **The leader (hidden for now):** known only as **the Quiet Mother**. Her identity is a later plot reveal (see Plot Seeds).
+
+---
+
+## 6. History timeline
+
+| Year | Event |
+|---|---|
+| — | **The Long Night.** A hundred winters without sun. Hrimgar rules from Frostmaw. |
+| Year 0 (**AD**, "After Dawn") | **The First Dawn.** Vesla sets the Ember in the sky. |
+| AD 1–12 | **The Frost War.** Vesla and the first jarls break Hrimgar's army. |
+| AD 12 | **The Sealing** at the Rime Gate. |
+| AD 13–60 | Vesla founds the **Seven Hearths** (the first towns) and lights each Hearth-Flame. |
+| AD 61 | **The Ascension.** Vesla walks into the sun. The Sunsworn Order is founded. |
+| AD 340 | **The Grey Winter.** A Hearth-Flame goes out, monsters overrun a town, and it's lost to this day. It's a future ruin or dungeon. |
+| AD 712 | The **Kindler Schism.** A group of priests claims the Order is hiding something about the Ember. They're exiled north. |
+| AD 1000 | **The present.** The thousandth year of Dawn. Big celebrations are planned. Winters are getting longer. |
+
+*(The current year is **AD 1000**, and the thousand-year anniversary is a perfect hook for future events.)*
+
+---
+
+## 7. Calendar and festivals
+
+- **Dawnfeast** (midsummer, the longest day): bonfires, feasting, garlands on Vesla's statues. A great future seasonal event.
+- **Longnight Vigil** (midwinter): every candle burns all night, and no one sleeps until dawn. Unlit activity peaks.
+- **Emberday** (one day a week): market day, when the tithe is collected.
+- **The Ascension** (spring): people climb the nearest hill at dawn to "see her off."
+
+---
+
+## 8. Common sayings (NPC flavor)
+
+- "By Vesla's light." (an oath)
+- "Walk in the sun." (goodbye)
+- "Keep your hearth lit." (take care)
+- "May your shadow fall behind you." (good luck, meaning "face the sun")
+- "The King dreams." (something bad is happening)
+- "Night take it!" (a mild curse)
+- "Colder than the Rime Gate." (very cold)
+- "Don't go dark on me." (don't abandon me)
+
+---
+
+## 9. Heraldry and banners
+
+| Banner | Design | Colors | Motto |
+|---|---|---|---|
+| **Veslandia (the realm)** | Golden eight-rayed sun above a white longship prow | Deep blue field, gold, white | *"Where the light falls, we are home."* |
+| **The Sunsworn** | Red-gold flame inside a gold ring | White field, gold, ember red | *"The flame does not sleep."* |
+| **Ember Wardens** | Crossed axes under a small sun | Blue and gold quartered | *"We stand where the light ends."* |
+| **The Unlit** (hidden, painted) | Hollow black ring | Black on grey or raw wood | *(none; they're the Hushed)* |
+| **The Hollow King** | Cracked crown | Pale ice-blue on black | *"All things rest."* |
+
+**Where to hang them:** realm banners on town gates and the bank. Sunsworn banners around the Hearth-Flame and shrine. Warden banners at guard posts. Unlit rings appear only as vandalism in alleys, sewers, and dungeons.
+
+---
+
+## 10. Statues and shrines
+
+1. **The Sun-Bearer** (town square centerpiece). Vesla holds the Ember high, with Dawnsplitter at her hip. A real flame burns in the stone Ember after dark.
+   *Plaque:* "VESLA EVERDAWN · SHE CARRIED THE SUN UP HIMMELFJALL · AND CARRIES IT STILL"
+   *Detail:* her stone hand is worn smooth where people touch it for luck.
+2. **Vesla at the Rime Gate** (near graveyards or the north gate). She stands with one foot on a cracked crown.
+   *Plaque:* "BENEATH HER SHADOW HE SLEEPS · WAKE HIM NOT"
+3. **Roadside Sun-Cairn** (along roads and crossroads). It's a stacked-stone cairn topped with a bronze sun disk, with candle stubs and small offerings (a coin, a flower, a carved wolf).
+   *Carved:* "WALK IN THE SUN, TRAVELER"
+4. **The Wolf-Singer** (farm or rural area). Vesla sits with a wolf resting its head on her knee.
+   *Plaque:* "SHE SANG, AND THE COLD ONES SLEPT"
+5. **Defaced statue** (for later, a story beat). A Sun-Bearer statue with a black ring painted over its face and the Hearth-Flame out.
+
+---
+
+## 11. Posters (town boards and walls)
+
+- **"VESLA WATCHES OVER YOU"** — *Keep your hearth lit.* (gold sun, smiling villagers)
+- **"HAVE YOU SUNG THE DAWN-HYMN TODAY?"** — *The Sunsworn welcome all at first bell.*
+- **"WANTED: AGENTS OF THE UNLIT"** — *Report snuffed candles, black rings, and those who shun the sun to any Ember Warden. Reward: 500 gold.*
+- **"BEWARE THE HOLLOW KING"** — *He sleeps. He dreams. Stay out of the graveyard after dark.*
+- **"JOIN THE EMBER WARDENS"** — *We stand where the light ends. Inquire at the guard post.*
+- **"LONGNIGHT VIGIL: ALL HEARTHS BURN TILL DAWN"** — *By order of High Kindler Oswin Brandt.*
+- **"THE THOUSANDTH DAWN APPROACHES"** — *AD 1000. Celebrate a thousand years of light!*
+- **Vandalized versions:** the same posters with a black ring painted over Vesla, or "REST COMES" scrawled across them.
+
+---
+
+## 12. Plot seeds (for later, nothing locked)
+
+These are possible twists to grow into quests. Pick, mix, or discard.
+
+1. **The days are getting shorter.** The game already has a moving sun. Over the story, days could literally shorten, because **the original Ember is dying** and the High Kindler is hiding it.
+2. **Vesla and Hrimgar were siblings.** They were twin children of the sky. The Long Night was his grief after something terrible happened. The Sealing wasn't a victory. It was a heartbreak.
+3. **The exiled Kindlers (AD 712) knew the truth.** Their descendants live in the north. Some joined the Unlit, and some are just trying to warn people.
+4. **Vesla's tomb.** Someone finds a tomb with her name, which contradicts the Ascension. Was she just a woman? Does it matter?
+5. **The Quiet Mother** is someone the player trusts: a kindly innkeeper, a Kindler, or even the High Kindler's own sister.
+6. **The Thousandth Dawn.** The AD 1000 celebration is the night the Unlit plan to put out every Hearth-Flame at once. It would make a great first major event.
+7. **The player as the Second Dawn?** NPCs start whispering that the stranger who arrived from the sea (the player) might be Vesla's sign.
+
+---
+
+## 13. Rules of thumb for writing more lore
+- **Nordic and grounded:** hearths, longhouses, wool, frost, dogs, chickens, hay. Avoid shiny high fantasy.
+- **Light versus stillness, not good versus evil.** The Sunsworn have flaws, and the Unlit's promise of "rest" should feel tempting.
+- **Keep it family-friendly:** spooky, not gory.
+- **Every monster traces back to the Hollow King's dreams.**
+- **New towns** were all founded by Vesla or her jarls, and each has its own Hearth-Flame.
