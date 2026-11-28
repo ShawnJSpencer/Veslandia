@@ -172,7 +172,7 @@ input[type=text]{font:inherit;font-size:17px;padding:8px 10px;border-radius:8px;
 {
 'use strict';
 // GAME VERSION: bump on every push (see CLAUDE.md). Format MAJOR.MINOR.PATCH
-const GAME_VERSION='1.3.2';
+const GAME_VERSION='1.3.3';
 const LORE=window.VESLANDIA_LORE||null;
 const $=s=>document.querySelector(s);
 const R=Math.random,rint=(a,b)=>a+Math.floor(R()*(b-a+1)),clamp=(v,a,b)=>v<a?a:v>b?b:v,pick=a=>a[Math.floor(R()*a.length)];
@@ -1371,9 +1371,10 @@ for(const e of ents)if(e.kind==='npc'&&NPC_CHAT[e.role]){e.chat=NPC_CHAT[e.role]
  for(const[x,y,r]of[[10,36,5],[16,38,4],[37,36,4],[12,41,4]]){const f=tr()<.5;add({name:nm(),title:'the Farmer',chat:'farmer',rad:r,spd:520,pause:[1500,5000],look:look(f),eq:{shirt:{d:'shirt',h:tp(['#d9c8a5','#eeeae0','#6b4a2e','#2f6b35'])},pants:f?{d:'skirt',h:tp(['#6b4a2e','#5e2a6b','#22274a'])}:{d:'pants',h:tp(['#6b4a2e','#3a2a1a','#22274a'])},head:f?{d:'bandana',h:tp(['#9e2b2b','#2c4f9e','#c9a030'])}:{d:'shat'},feet:{d:'boots'},...(f?{}:{hand:{d:'staff'}})}},x,y)}
  for(const[x,y]of[[37,42],[43,37],[36,38]]){const f=tr()<.5;add({name:nm(),title:'',chat:'child',rad:5,spd:300,pause:[800,2500],sc:.72,look:look(f),eq:{shirt:{d:'shirt',h:tp(HUES)[1]},pants:f?{d:'skirt',h:tp(HUES)[1]}:{d:'pants',h:tp(HUES)[1]},feet:{d:'shoes'}}},x,y)}}
 let chatGap=0;
-function npcTick(e,dt){moveTick(e,dt);
- if(e.walker&&!e.mv&&now>e.wander){const pz=e.pause||[2000,5000];e.wander=now+pz[0]+R()*(pz[1]-pz[0]);const[dx,dy]=pick(DIRS),nx=e.x+dx,ny=e.y+dy,m=MAPS[e.map];
-  if(Math.abs(nx-e.hx)<=(e.rad||4)&&Math.abs(ny-e.hy)<=(e.rad||4)&&inb(m,nx,ny)&&m.g[ny*m.w+nx]!==GT.FLOOR&&canStep(e,e.x,e.y,dx,dy,true)&&!(P&&P.x===nx&&P.y===ny))startStep(e,nx,ny,e.spd||500);else e.d8=pick([0,1,2,3,4,5,6,7])}
+function npcTick(e,dt){const arrived=moveTick(e,dt);
+ if(e.walker){const m=MAPS[e.map];
+  if(!e.mv&&e.path&&e.path.length){const[nx,ny]=e.path[0];if(P&&P.x===nx&&P.y===ny||occupied(e.map,nx,ny,e)){e.path=[];e.wander=now+800+R()*1200}else{e.path.shift();startStep(e,nx,ny,e.spd||500);if(!e.path.length)e.wander=now+(e.pause||[2000,5000])[0]+R()*((e.pause||[2000,5000])[1]-(e.pause||[2000,5000])[0])}}
+  else if(!e.mv&&now>e.wander){e.wander=now+1500;const r=e.rad||4;for(let t=0;t<8;t++){const tx=e.hx+rint(-r,r),ty=e.hy+rint(-r,r);if((tx===e.x&&ty===e.y)||!walkT(m,tx,ty)||m.g[ty*m.w+tx]===GT.FLOOR)continue;const pth=findPath(e,tx,ty,false,true);if(pth&&pth.length&&pth.length<=r*2+2&&pth.every(([x,y])=>m.g[y*m.w+x]!==GT.FLOOR)){e.path=pth;break}}if(!e.path||!e.path.length)e.d8=pick([0,1,2,3,4,5,6,7])}}
  else if(!e.walker&&!e.mv&&R()<dt/9000)e.d8=pick([1,2,3]);
  if(LORE&&e.chat&&P&&e.map===P.map&&now>e.chatT&&now>chatGap&&cheb(P,e)<=9){say(e,LORE.randomChatter(e.chat),e.role==='townsfolk'?'#f3e3bd':'#ffe08a');e.chatT=now+20000+R()*30000;chatGap=now+6000}}
 const HEALER={x:42,y:43},BANKSPOT={x:31,y:36};
@@ -1452,8 +1453,8 @@ function los(m,x0,y0,x1,y1){let dx=Math.abs(x1-x0),dy=Math.abs(y1-y0),sx=x0<x1?1
 
 /* ---------- movement ---------- */
 function setFace(e,dx,dy){const sdx=dx-dy,sdy=dx+dy;if(sdx||sdy)e.d8=((Math.round(Math.atan2(sdy,sdx)/(Math.PI/4))%8)+8)%8;if(sdx>0)e.face.f=1;else if(sdx<0)e.face.f=-1;if(sdy<0)e.face.back=true;else if(sdy>0)e.face.back=false}
-function startStep(e,nx,ny,spd){if(e===P)sfx('step');setFace(e,nx-e.x,ny-e.y);e.fx=e.rx;e.fy=e.ry;e.x=nx;e.y=ny;e.mt=0;e.spd=spd*((nx!==e.fx&&ny!==e.fy)?1.25:1);e.mv=true}
-function moveTick(e,dt){if(e.mt<1){e.mt=Math.min(1,e.mt+dt/e.spd);e.rx=e.fx+(e.x-e.fx)*e.mt;e.ry=e.fy+(e.y-e.fy)*e.mt;e.wp+=dt*.014;if(e.mt>=1){e.mv=false;return true}}return false}
+function startStep(e,nx,ny,spd){if(e===P)sfx('step');setFace(e,nx-e.x,ny-e.y);e.fx=e.rx;e.fy=e.ry;e.x=nx;e.y=ny;e.mt=0;e.spd0=spd;e.spd=spd*((nx!==e.fx&&ny!==e.fy)?1.25:1);e.mv=true}
+function moveTick(e,dt){if(e.mt<1){e.mt=Math.min(1,e.mt+dt/e.spd);e.rx=e.fx+(e.x-e.fx)*e.mt;e.ry=e.fy+(e.y-e.fy)*e.mt;e.wp+=dt/(e.spd0||e.spd)*3.1;if(e.mt>=1){e.mv=false;return true}}return false}
 function tryStepDir(e,dx,dy,spd){if(canStep(e,e.x,e.y,dx,dy,true)){startStep(e,e.x+dx,e.y+dy,spd);return true}
  if(dx&&dy){if(canStep(e,e.x,e.y,dx,0,true)){startStep(e,e.x+dx,e.y,spd);return true}if(canStep(e,e.x,e.y,0,dy,true)){startStep(e,e.x,e.y+dy,spd);return true}}
  else{const alts=dx?[[dx,1],[dx,-1]]:[[1,dy],[-1,dy]];for(const[a,b]of alts)if(canStep(e,e.x,e.y,a,b,true)){startStep(e,e.x+a,e.y+b,spd);return true}}
