@@ -172,7 +172,7 @@ input[type=text]{font:inherit;font-size:17px;padding:8px 10px;border-radius:8px;
 {
 'use strict';
 // GAME VERSION: bump on every push (see CLAUDE.md). Format MAJOR.MINOR.PATCH
-const GAME_VERSION='1.2.1';
+const GAME_VERSION='1.3.0';
 const LORE=window.VESLANDIA_LORE||null;
 const $=s=>document.querySelector(s);
 const R=Math.random,rint=(a,b)=>a+Math.floor(R()*(b-a+1)),clamp=(v,a,b)=>v<a?a:v>b?b:v,pick=a=>a[Math.floor(R()*a.length)];
@@ -1360,6 +1360,23 @@ const NPCS=[
  {name:'Sigrun',title:'the Alewife',role:'inn',x:56,y:32,look:{skin:'#f0d0b0',hair:'#e8d090',hs:1},eq:{robe:{d:'robe',h:'#2f6b35'},feet:{d:'shoes'}},greet:'Welcome to the Mead Hall! Bread, cheese and good mead.'},
  {name:'Ellen',title:'the Healer',role:'healer',x:43,y:42,look:{skin:'#f0d0b0',hair:'#5a3a1a',hs:1},eq:{robe:{d:'robe',h:'#eeeae0'},feet:{d:'sandals'}},greet:'Peace be with you. Bandages and potions here, friend.'}];
 for(const n of NPCS)mkEnt(Object.assign({kind:'npc',map:'over'},n));
+/* ambient chatter (LORE.chatter) + wandering townsfolk */
+const NPC_CHAT={banker:'merchant',smith:'merchant',tailor:'merchant',mage:'merchant',inn:'tavern',healer:'kindler'};
+for(const e of ents)if(e.kind==='npc'&&NPC_CHAT[e.role]){e.chat=NPC_CHAT[e.role];e.chatT=performance.now()+8000+Math.random()*25000}
+{const tr=mulberry(5150),tp=a=>a[(tr()*a.length)|0],SK=['#f0d0b0','#e8c4a0','#d8a880','#b07a50','#8a5a3a'],HR=['#1a1410','#4a2e18','#8a5a2a','#c8903a','#e8d090','#a8501a'];
+ const nm=()=>{const n=tp(['Ar','Bjor','Ei','Fre','Gun','Hal','Kar','Sig','Thor','Ul','As','Ber','Dag','Ey','Ra','Sol','Tor','Hel','Os','Run','Ing','Lif'])+tp(['vald','na','rik','dis','mund','hild','stein','rid','ulf','a','vor','gerd','leif','run','ny','geir','mar','e']);return n[0]+n.slice(1).toLowerCase()};
+ const fixPos=(x,y)=>{const m=MAPS.over;for(let r=0;r<6;r++)for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){const X=x+dx,Y=y+dy;if(walkT(m,X,Y)&&m.g[Y*m.w+X]!==GT.FLOOR)return[X,Y]}return[x,y]};
+ const add=(o,x,y)=>{const[X,Y]=fixPos(x,y);const e=mkEnt(Object.assign({kind:'npc',role:'townsfolk',walker:true,map:'over',x:X,y:Y,hx:X,hy:Y,wander:performance.now()+Math.random()*4000,chatT:performance.now()+5000+Math.random()*30000},o));e.d8=tp([1,2,3]);return e};
+ const look=(f)=>({skin:tp(SK),hair:tp(HR),hs:f?1:tp([0,0,2]),beard:!f&&tr()<.4?tp(HR):undefined});
+ for(const[x,y]of[[41,22],[57,41],[22,38],[38,57]])add({name:nm(),title:'the Ember Warden',chat:'guard',rad:3,spd:520,pause:[3000,7000],look:look(tr()<.3),eq:{chest:{d:'ctunic'},legs:{d:'clegs'},head:{d:'coif'},cloak:{d:'cloak',h:'#1d3557'},hand:{d:'longsword'},shield:{d:'heater',h:'#1d3557'},feet:{d:'boots'},gloves:{d:'lgloves'}}},x,y);
+ for(const[x,y,r]of[[10,36,5],[16,38,4],[37,36,4],[12,41,4]]){const f=tr()<.5;add({name:nm(),title:'the Farmer',chat:'farmer',rad:r,spd:520,pause:[1500,5000],look:look(f),eq:{shirt:{d:'shirt',h:tp(['#d9c8a5','#eeeae0','#6b4a2e','#2f6b35'])},pants:f?{d:'skirt',h:tp(['#6b4a2e','#5e2a6b','#22274a'])}:{d:'pants',h:tp(['#6b4a2e','#3a2a1a','#22274a'])},head:f?{d:'bandana',h:tp(['#9e2b2b','#2c4f9e','#c9a030'])}:{d:'shat'},feet:{d:'boots'},...(f?{}:{hand:{d:'staff'}})}},x,y)}
+ for(const[x,y]of[[37,42],[43,37],[36,38]]){const f=tr()<.5;add({name:nm(),title:'',chat:'child',rad:5,spd:300,pause:[800,2500],sc:.72,look:look(f),eq:{shirt:{d:'shirt',h:tp(HUES)[1]},pants:f?{d:'skirt',h:tp(HUES)[1]}:{d:'pants',h:tp(HUES)[1]},feet:{d:'shoes'}}},x,y)}}
+let chatGap=0;
+function npcTick(e,dt){moveTick(e,dt);
+ if(e.walker&&!e.mv&&now>e.wander){const pz=e.pause||[2000,5000];e.wander=now+pz[0]+R()*(pz[1]-pz[0]);const[dx,dy]=pick(DIRS),nx=e.x+dx,ny=e.y+dy,m=MAPS[e.map];
+  if(Math.abs(nx-e.hx)<=(e.rad||4)&&Math.abs(ny-e.hy)<=(e.rad||4)&&inb(m,nx,ny)&&m.g[ny*m.w+nx]!==GT.FLOOR&&canStep(e,e.x,e.y,dx,dy,true)&&!(P&&P.x===nx&&P.y===ny))startStep(e,nx,ny,e.spd||500);else e.d8=pick([0,1,2,3,4,5,6,7])}
+ else if(!e.walker&&!e.mv&&R()<dt/9000)e.d8=pick([1,2,3]);
+ if(LORE&&e.chat&&P&&e.map===P.map&&now>e.chatT&&now>chatGap&&cheb(P,e)<=9){say(e,LORE.randomChatter(e.chat),e.role==='townsfolk'?'#f3e3bd':'#ffe08a');e.chatT=now+20000+R()*30000;chatGap=now+6000}}
 const HEALER={x:42,y:43},BANKSPOT={x:31,y:36};
 
 /* ---------- player ---------- */
@@ -1398,7 +1415,8 @@ function rarity(it){if(it.un)return 4;if(it.m)return it.m.tier>=5?4:it.m.tier>=4
 const rcol=it=>it.d==='gold'?'#ffd35a':RCOL[rarity(it)];
 function log(t,c='',col){const d=document.createElement('div');d.textContent=t;if(c)d.className=c;if(col)d.style.color=col;jEl.appendChild(d);while(jEl.children.length>14)jEl.firstChild.remove();setTimeout(()=>{d.style.opacity='0';setTimeout(()=>d.remove(),1100)},9000)}
 let floaters=[],speech=[],fx=[];
-const say=(e,t,col='#fff')=>{speech=speech.filter(s=>!(s.e===e&&now-s.t0>400));speech.push({e,t,col,t0:now})};
+const say=(e,t,col='#fff')=>{speech=speech.filter(s=>s.e!==e);speech.push({e,t,col,t0:now,dur:Math.min(9000,2600+t.length*55)})};
+const wrapTxt=(t,n=34)=>{const w=t.split(' '),L=[];let c='';for(const x of w){if((c+' '+x).trim().length>n&&c){L.push(c);c=x}else c=(c+' '+x).trim()}if(c)L.push(c);return L.slice(0,4)};
 const floatTxt=(e,t,col)=>floaters.push({map:e.map,x:e.rx,y:e.ry,t,col,t0:now});
 
 /* ---------- skills ---------- */
@@ -1411,7 +1429,7 @@ function gain(sk,mult=1){if(!P)return;const v=P.sk[sk];if(v>=100)return;const to
 
 /* ---------- pathfinding ---------- */
 const DIRS=[[1,0],[0,1],[-1,0],[0,-1],[1,1],[-1,1],[-1,-1],[1,-1]];
-function occupied(map,x,y,self){for(const e of ents)if(e!==self&&e.map===map&&e.kind!=='corpse'&&e.kind!=='critter'&&!e.dead&&e.x===x&&e.y===y)return e;return null}
+function occupied(map,x,y,self){for(const e of ents)if(e!==self&&e.map===map&&e.kind!=='corpse'&&e.kind!=='critter'&&!e.walker&&!e.dead&&e.x===x&&e.y===y)return e;return null}
 function canStep(e,x,y,dx,dy,avoid){const m=MAPS[e.map];const nx=x+dx,ny=y+dy;if(!walkT(m,nx,ny))return false;
  if(dx&&dy&&(!walkT(m,x+dx,y)||!walkT(m,x,y+dy)))return false;
  if(e.kind==='mob'&&inTown(m,nx,ny))return false;
@@ -1617,7 +1635,7 @@ const nearForge=()=>P.map==='over'&&P.x>=43&&P.x<=53&&P.y>=26&&P.y<=37;
 const RECIPES=[['dagger',3,0],['buckler',6,5],['mace',6,10],['rgloves',10,20],['broadsword',10,25],['katana',8,30],['coif',10,30],['longsword',12,35],['clegs',16,40],['axe',14,45],['ctunic',20,45],['hammer',16,50],['heater',18,50],['phelm',15,60],['pgloves',12,60],['plegs',20,70],['pchest',25,75]];
 const craftCh=min=>clamp(.5+(P.sk.blacksmith-min)/40,0,.98);
 const nearBanker=()=>{const b=ents.find(e=>e.role==='banker');return b&&P.map==='over'&&cheb(P,b)<=4};
-function talk(n){say(n,n.greet,'#ffe08a');faceTo(n,P);if(n.role==='banker')openPanel('bank');else{shopNpc=n;shopTab='buy';shopInfo=null;openPanel('shop')}}
+function talk(n){faceTo(n,P);if(n.role==='townsfolk'){say(n,LORE?LORE.randomChatter(n.chat):'Walk in the sun.','#f3e3bd');n.chatT=now+15000;n.wander=now+4000;return}say(n,n.greet,'#ffe08a');if(n.role==='banker')openPanel('bank');else{shopNpc=n;shopTab='buy';shopInfo=null;openPanel('shop')}}
 const STOCK={smith:['pickaxe','smithhammer','ingot','dagger','katana','broadsword','longsword','axe','club','mace','hammer','buckler','heater','lcap','ltunic','llegs','lgloves','coif','ctunic','clegs','rgloves','phelm','pchest','plegs','pgloves'],
  tailor:['shirt','fshirt','pants','skirt','kilt','robe','cloak','boots','shoes','sandals','what','fhat','shat','bandana','dyetub'],
  mage:['book','staff',...REAGS.map(r=>r[0]),'mpot',...SP.filter(s=>s.c>1).map(s=>'scroll_'+s.id)],
@@ -2052,11 +2070,11 @@ function render(){
   if(e.kind==='corpse'){drawCorpse(e,sx,sy);return}
   if(e.kind==='critter'){drawCritter(cx,sx,sy,Z,e);return}
   if(e.kind==='mob')drawMob(cx,sx,sy,Z,e);
-  else drawHuman(cx,sx,sy,Z,e.look,e.eq,{d8:e.d8,face:e.face,walk:e.wp,moving:e.mv,ghost:e.dead,swing:swingP(e)})};
+  else drawHuman(cx,sx,sy,Z*(e.sc||1),e.look,e.eq,{d8:e.d8,face:e.face,walk:e.wp,moving:e.mv,ghost:e.dead,swing:swingP(e)})};
  for(const it of list){
   if(it.e){const e=it.e,[sx,sy]=proj(e.rx,e.ry);drawE(e);
    if(e.kind==='mob'){if(P.atk===e||now-(e.hitT||-1e9)<6000||e.target)labels.push([sx,sy-(e.def.draw==='rat'||e.def.draw==='slime'?30:e.def.draw==='bat'?44:62*(e.def.big||1))*Z,e.def.n,'#ff8a7a',e.hp/e.maxhp])}
-   else if(e.kind==='npc'&&cheb(P,e)<12)labels.push([sx,sy-62*Z,e.name+' '+e.title,'#ffe08a']);else if(e===P)labels.push([sx,sy-62*Z,P.name,'#9fc8ff',P.hp<maxHP()?P.hp/maxHP():null]);
+   else if(e.kind==='npc'&&cheb(P,e)<12)labels.push([sx,sy-62*Z*(e.sc||1),e.title?e.name+' '+e.title:e.name,e.role==='townsfolk'?'#f0e6c8':'#ffe08a']);else if(e===P)labels.push([sx,sy-62*Z,P.name,'#9fc8ff',P.hp<maxHP()?P.hp/maxHP():null]);
    continue}
   if(it.sign){drawSign(it.sign);continue}
   if(it.hang){const s=bannerSpr(it.hang),[hx,hy]=proj(it.hang.x,it.hang.y);cx.drawImage(s.img,hx-s.ax*Z,hy-s.ay*Z,s.w*Z,s.h*Z);continue}
@@ -2096,7 +2114,7 @@ function render(){
  vxFront();
  for(const l of labels)label(...l);
  floaters=floaters.filter(f=>{const p=(now-f.t0)/1100;if(p>=1)return false;if(f.map!==P.map)return true;const[sx,sy]=proj(f.x,f.y);cx.globalAlpha=1-p*p;label(sx,sy-(70+p*30)*Z,f.t,f.col);cx.globalAlpha=1;return true});
- speech=speech.filter(s=>{if(now-s.t0>4000||!ents.includes(s.e)&&s.e!==P)return false;if(s.e.map!==P.map)return true;const[sx,sy]=proj(s.e.rx,s.e.ry);const t=s.t.length>46?s.t.slice(0,44)+'…':s.t;label(sx,sy-(s.e.kind==='critter'?30:80)*Z,t,s.col);return true});
+ speech=speech.filter(s=>{if(now-s.t0>(s.dur||4000)||!ents.includes(s.e)&&s.e!==P)return false;if(s.e.map!==P.map)return true;const[sx,sy]=proj(s.e.rx,s.e.ry);const L=wrapTxt(s.t),top=sy-(s.e.kind==='critter'?30:80*(s.e.sc||1))*Z;L.forEach((ln,i)=>label(sx,top-(L.length-1-i)*15*Math.max(.9,Z),ln,s.col));return true});
  if(P.dead){cx.fillStyle='rgba(40,40,70,.25)';cx.fillRect(0,0,VW,VH)}}
 
 /* ---------- audio (all synthesized) ---------- */
@@ -2220,7 +2238,7 @@ let last=performance.now(),spawnT=0,saveT=0,frameDt=16;
 function loop(t){if(window.__pause){last=t;requestAnimationFrame(loop);return}now=t;const dt=Math.min(100,t-last);last=t;frameDt=dt;
  if(P&&$('#title').style.display==='none'){
   if(down&&!down.ent&&!holdMove&&now-down.t>330&&!targeting){holdMove={sx:down.cx||down.x,sy:down.cy||down.y}}
-  padTick();playerTick(dt);lootCheck();for(const e of ents){if(e.kind==='mob'){if(e.map===P.map&&cheb(e,P)<34)mobTick(e,dt)}else if(e.kind==='npc'){moveTick(e,dt);if(R()<dt/9000)e.d8=pick([1,2,3])}else if(e.kind==='critter'&&e.map===P.map)critterTick(e,dt)}
+  padTick();playerTick(dt);lootCheck();for(const e of ents){if(e.kind==='mob'){if(e.map===P.map&&cheb(e,P)<34)mobTick(e,dt)}else if(e.kind==='npc'){npcTick(e,dt)}else if(e.kind==='critter'&&e.map===P.map)critterTick(e,dt)}
   for(const e of ents)if(e.kind==='corpse'){if(!e.items.length){if(!e.emptyAt)e.emptyAt=now}else e.emptyAt=0}
   ents=ents.filter(e=>!(e.kind==='corpse'&&(now-e.t0>e.life||e.emptyAt&&now-e.emptyAt>CORPSE_EMPTY_MS)));
   if(openP==='corpse'&&(!ents.includes(panel.corpse)||panel.corpse.map!==P.map||cheb(P,panel.corpse)>2))closePanel();

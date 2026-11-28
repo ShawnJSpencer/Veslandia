@@ -2,6 +2,7 @@
 
 Newest first. Every push adds a line (see CLAUDE.md).
 
+- **1.3.0**: NPC ambient chatter from `LORE.chatter` (banker and shopkeepers as merchants, Sigrun as tavern, Ellen as kindler). New wandering townsfolk: four Ember Warden guards at the gates, farmers at Holt Farm and the market, and children around the square; tap them to talk. Long speech now wraps onto several lines and stays up longer. (Gameplay: NPC logic, speech bubbles.)
 - **1.2.1**: Furniture that belongs against a wall (bookcases, potion and cloth shelves, beds, hearths, the bank vault, forge, weapon racks, looms, chests) now turns to face the room and sits flush against the nearest back wall. Moved three pieces that had no wall to stand against.
 - **1.2.0**: Lore props in Brightvale: the Sun-Bearer statue (her Ember burns after dark) and the Hearth-Flame in the square, realm banners on all four town gates and the bank, ten Sun-Cairns along the roads, and a town notice board with the lore.js posters. Tap the statue, Hearth-Flame, a cairn or the board to read it.
 - **1.1.0**: Version number added to the game (title screen and Menu). `lore.js` loaded into the game. Lore v1.0 (`LORE.md`, `lore.js`). Agent rules in `CLAUDE.md`.
