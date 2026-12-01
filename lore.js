@@ -1,12 +1,67 @@
 // Veslandia lore data: statues, banners, posters, NPC chatter.
-// Lore version 1.0. Source of truth for the story: LORE.md (bump LORE_VERSION and LORE.md together)
+// Lore version 1.1. Source of truth for the story: LORE.md (bump LORE_VERSION and LORE.md together)
 // Usage: VESLANDIA_LORE.randomChatter('guard')  -> a random line
 //        VESLANDIA_LORE.posters / .banners / .statues for placing props
 
 (function (root) {
   const LORE = {
-    LORE_VERSION: '1.0',
+    LORE_VERSION: '1.1',
     year: 'AD 1000',
+
+
+    // Names and story text the game shows (index.html reads these; never write them inline there)
+    world: {
+      realm: 'Veslandia',
+      places: {
+        overworld: 'Veslandia: the Brightvale lands',
+        town: 'Brightvale',
+        farm: 'Holt Farm',
+        crypt: 'Shadecrypt',
+        frost: 'The Frostdeep',
+        bank: 'the Bank of Brightvale'
+      },
+      signs: {
+        bank: 'Bank of Brightvale', smithy: 'Smithy', tailor: 'Tailor', mage: 'Mage', hall: 'The Mead Hall',
+        town: 'Brightvale', crypt: 'Shadecrypt', farm: 'Holt Farm',
+        cryptUp: 'To the surface', frostUp: 'Up to the Shadecrypt', cryptDown: 'Deeper still'
+      },
+      npcs: {
+        banker: { name: 'Tobias', title: 'the Banker', greet: 'Welcome to the Bank of Brightvale. Your coin is safe with us.' },
+        smith: { name: 'Garrick', title: 'the Blacksmith', greet: 'Steel for the brave! Have a look.' },
+        tailor: { name: 'Mira', title: 'the Tailor', greet: 'Fine cloth in every color. Dye tubs too!' },
+        mage: { name: 'Aldous', title: 'the Mage', greet: 'Reagents, scrolls and spellbooks. Knowledge is power.' },
+        inn: { name: 'Sigrun', title: 'the Alewife', greet: 'Welcome to the Mead Hall! Bread, cheese and good mead.' },
+        healer: { name: 'Ellen', title: 'the Healer', greet: 'Peace be with you. Bandages and potions here, friend.' }
+      },
+      townsfolkTitles: { guard: 'the Ember Warden', farmer: 'the Farmer', child: '' },
+      bosses: {
+        boneking: { name: 'the Bone King', death: 'The Bone King crumbles! A great treasure awaits.' },
+        jarl: { name: 'the Draugr Jarl', death: 'The Draugr Jarl falls! The Frostdeep is quiet at last.' }
+      },
+      // words monsters shout when casting (the Bone King's is a prayer to the Long Night)
+      casterWords: { boneking: 'Mortis Umbra!', frost: 'Frigus Mordax!', shadow: 'Ignis Parva!' },
+      // words of power spoken when the player casts
+      spellWords: {
+        heal: 'Sana Lux', spark: 'Ignis Parva', weaken: 'Debil Ra', food: 'Fructa Ven', harm: 'Noce Tor',
+        protect: 'Scutum Ar', fireball: 'Ignis Magna', teleport: 'Vola Trans', gheal: 'Sana Magna',
+        lightning: 'Fulgur Ex', recall: 'Domum Ire'
+      },
+      uniques: {
+        frostbite: { name: 'Frostbite', desc: 'Legendary blade of the Draugr Jarl' }
+      },
+      messages: {
+        titleSub: 'The Brightvale lands await. Make your adventurer.',
+        welcome: 'Welcome to Veslandia, {name}.',
+        welcomeBack: 'Welcome back, {name}.',
+        townSafe: 'Brightvale is safe. Beyond its walls, beware.',
+        healerWelcome: 'Welcome, traveler! Visit the shops, then test your mettle outside the walls.',
+        revive: 'Rise, friend. Your corpse still holds your belongings.',
+        enterCrypt: 'You enter the Shadecrypt. It is cold and dark.',
+        enterFrost: 'You descend into the Frostdeep. Your breath turns to mist.',
+        surface: 'You return to the surface.',
+        mapHint: 'Brightvale is the walled town, Holt Farm lies west, and the Shadecrypt entrance is in the rocky hills to the southeast.'
+      }
+    },
 
     sayings: [
       "By Vesla's light.",

@@ -172,8 +172,11 @@ input[type=text]{font:inherit;font-size:17px;padding:8px 10px;border-radius:8px;
 {
 'use strict';
 // GAME VERSION: bump on every push (see CLAUDE.md). Format MAJOR.MINOR.PATCH
-const GAME_VERSION='1.3.3';
+const GAME_VERSION='1.3.4';
 const LORE=window.VESLANDIA_LORE||null;
+// world names/story text come from lore.js (LORE.world); fallbacks are plain words only
+const LW=(p,fb='')=>{let o=LORE&&LORE.world;for(const k of p.split('.'))o=o==null?o:o[k];return o==null?fb:o};
+const LWf=(p,v,fb='')=>String(LW(p,fb)).replace(/\{(\w+)\}/g,(_,k)=>v[k]??'');
 const $=s=>document.querySelector(s);
 const R=Math.random,rint=(a,b)=>a+Math.floor(R()*(b-a+1)),clamp=(v,a,b)=>v<a?a:v>b?b:v,pick=a=>a[Math.floor(R()*a.length)];
 const cheb=(a,b)=>Math.max(Math.abs(a.x-b.x),Math.abs(a.y-b.y));
@@ -706,7 +709,7 @@ function genOver(){
   else if(g===GT.DIRT||g===GT.ROAD){if(q<.06)k=3;else if(q<.08)k=8;else if(q<.1&&nearFarm(x,y))k=4}
   else if(g===GT.COBBLE&&inTown(m,x,y)){if(q<.03)k=4;else if(q<.05)k=1}
   m.dec[i]=k?k*4+(r()*3|0):0}
- m.signs.push({x:32,y:35,t:'Bank of Brightvale'},{x:49,y:35,t:'Smithy'},{x:31,y:44,t:'Tailor'},{x:49,y:44,t:'Mage'},{x:57,y:37,t:'The Mead Hall'},{x:42,y:18,t:'Brightvale'},{x:81,y:76,t:'Shadecrypt'},{x:11,y:38,t:'Holt Farm'});
+ m.signs.push({x:32,y:35,t:LW('signs.bank','Bank')},{x:49,y:35,t:LW('signs.smithy','Smithy')},{x:31,y:44,t:LW('signs.tailor','Tailor')},{x:49,y:44,t:LW('signs.mage','Mage')},{x:57,y:37,t:LW('signs.hall','Tavern')},{x:42,y:18,t:LW('signs.town','Town')},{x:81,y:76,t:LW('signs.crypt','Dungeon')},{x:11,y:38,t:LW('signs.farm','Farm')});
  m.arrive={x:78,y:75};
  for(let i=0;i<9;i++)CRITTERS.push({t:'chicken',map:'over',x:6+(r()*12|0),y:33+(r()*6|0)});
  for(let i=0;i<4;i++)CRITTERS.push({t:'chicken',map:'over',x:42+(r()*10|0),y:36+(r()*3|0)});
@@ -736,11 +739,11 @@ function genDung(id='dung',seed=777,lvl=1){
  for(let i=1;i<n;i++){const q=order[i],f=i/(n-1);let types,max=2+(q.w*q.h>45?1:0);
   const L2=lvl===2;
   if(i===n-1){m.spawners.push({map:id,x0:q.x,y0:q.y,x1:q.x+q.w-1,y1:q.y+q.h-1,types:[L2?'jarl':'boneking'],max:1,every:300000,live:[],next:0});types=L2?['draugr','wraith']:['skeleton','bonemage'];max=2;
-   if(!L2){const sx=q.x+q.w-2,sy=q.y+1;m.o[sy*w+sx]=0;m.g[sy*w+sx]=GT.STAIRD;m.down={x:sx,y:sy};m.signs.push({x:sx-1,y:sy,t:'Deeper still'})}}
+   if(!L2){const sx=q.x+q.w-2,sy=q.y+1;m.o[sy*w+sx]=0;m.g[sy*w+sx]=GT.STAIRD;m.down={x:sx,y:sy};m.signs.push({x:sx-1,y:sy,t:LW('signs.cryptDown','Down')})}}
   else if(L2)types=f<.4?['icespider','wraith','draugr','icespider']:['draugr','troll','wraith'];
   else if(f<.35)types=['bat','spider','rat','bat'];else if(f<.7)types=['skeleton','zombie','spider'];else types=['skeleton','bonemage','zombie'];
   m.spawners.push({map:id,x0:q.x,y0:q.y,x1:q.x+q.w-1,y1:q.y+q.h-1,types,max,every:25000,live:[],next:0})}
- m.signs.push({x:st.cx-1,y:st.cy,t:lvl===2?'Up to the Shadecrypt':'To the surface'});m.up={x:st.cx,y:st.cy};
+ m.signs.push({x:st.cx-1,y:st.cy,t:lvl===2?LW('signs.frostUp','Up'):LW('signs.cryptUp','Up')});m.up={x:st.cx,y:st.cy};
  m.hide=new Uint8Array(w*h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){let f=false;for(let dy=-1;dy<=1&&!f;dy++)for(let dx=-1;dx<=1;dx++){const X=x+dx,Y=y+dy;if(X>=0&&Y>=0&&X<w&&Y<h&&!m.o[Y*w+X]){f=true;break}}if(m.o[y*w+x]&&!f)m.hide[y*w+x]=1}
  for(let i=0;i<w*h;i++)if(!m.o[i]&&m.g[i]===GT.DFLOOR){const q=r();if(q<.04)m.dec[i]=9*4+(r()*3|0);else if(q<.07)m.dec[i]=3*4+(r()*3|0);else if(q<.08)m.dec[i]=8*4}
  m.rooms=order;return m}
@@ -748,7 +751,7 @@ MAPS.over=genOver();MAPS.dung=genDung();MAPS.dung2=genDung('dung2',31337,2);
 {const O=MAPS.over,D=MAPS.dung,F=MAPS.dung2,link=(m,x,y,to,tx,ty)=>{m.links=m.links||{};m.links[y*m.w+x]={map:to,x:tx,y:ty}};
  link(O,78,78,'dung',D.arrive.x,D.arrive.y);link(O,79,78,'dung',D.arrive.x,D.arrive.y);link(D,D.up.x,D.up.y,'over',O.arrive.x,O.arrive.y);
  const dn=D.down;let ax=dn.x-1,ay=dn.y+1;if(!walkT(D,ax,ay)){ax=dn.x;ay=dn.y+1}link(D,dn.x,dn.y,'dung2',F.arrive.x,F.arrive.y);link(F,F.up.x,F.up.y,'dung',ax,ay)}
-const MAPNAME={over:'Veslandia: the Brightvale lands',dung:'Shadecrypt',dung2:'The Frostdeep'};
+const MAPNAME={over:LW('places.overworld','World map'),dung:LW('places.crypt','Dungeon'),dung2:LW('places.frost','Deep dungeon')};
 
 /* ---------- items ---------- */
 const HUES=[['natural','#d9c8a5'],['crimson','#9e2b2b'],['royal blue','#2c4f9e'],['forest green','#2f6b35'],['midnight','#22274a'],['plum','#5e2a6b'],['gold','#c9a030'],['black','#26221f'],['white','#eeeae0'],['orange','#c8662a'],['teal','#24747a'],['rose','#c76f8f'],['brown','#6b4a2e'],['sky blue','#6fa8d8']];
@@ -819,17 +822,18 @@ def('amber',{n:'Amber',pl:'pieces of amber',t:'gem',stack:1,p:30,ic:'gem',h:'#e0
 def('diamond',{n:'Diamond',pl:'diamonds',t:'gem',stack:1,p:120,ic:'gem',h:'#e8f4ff'});
 def('book',{n:'Spellbook',t:'book',p:25,ic:'book',v:'mage',bless:1});
 const SP=[
- {id:'heal',n:'Heal',c:1,w:'Sana Lux',r:['garlic','ginseng','silk'],tg:'friend'},
- {id:'spark',n:'Spark',c:1,w:'Ignis Parva',r:['ash'],tg:'foe'},
- {id:'weaken',n:'Weaken',c:1,w:'Debil Ra',r:['garlic','shade'],tg:'foe'},
- {id:'food',n:'Create Food',c:1,w:'Fructa Ven',r:['garlic','ginseng','mandrake'],tg:null},
- {id:'harm',n:'Harm',c:2,w:'Noce Tor',r:['shade','silk'],tg:'foe'},
- {id:'protect',n:'Protection',c:2,w:'Scutum Ar',r:['garlic','ginseng','ash'],tg:null},
- {id:'fireball',n:'Fireball',c:3,w:'Ignis Magna',r:['pearl','ash'],tg:'foe'},
- {id:'teleport',n:'Teleport',c:3,w:'Vola Trans',r:['moss','mandrake'],tg:'ground'},
- {id:'gheal',n:'Greater Heal',c:3,w:'Sana Magna',r:['garlic','ginseng','mandrake','silk'],tg:'friend'},
- {id:'lightning',n:'Lightning',c:4,w:'Fulgur Ex',r:['mandrake','ash','pearl'],tg:'foe'},
- {id:'recall',n:'Recall',c:4,w:'Domum Ire',r:['pearl','moss','mandrake'],tg:null}];
+ {id:'heal',n:'Heal',c:1,w:'',r:['garlic','ginseng','silk'],tg:'friend'},
+ {id:'spark',n:'Spark',c:1,w:'',r:['ash'],tg:'foe'},
+ {id:'weaken',n:'Weaken',c:1,w:'',r:['garlic','shade'],tg:'foe'},
+ {id:'food',n:'Create Food',c:1,w:'',r:['garlic','ginseng','mandrake'],tg:null},
+ {id:'harm',n:'Harm',c:2,w:'',r:['shade','silk'],tg:'foe'},
+ {id:'protect',n:'Protection',c:2,w:'',r:['garlic','ginseng','ash'],tg:null},
+ {id:'fireball',n:'Fireball',c:3,w:'',r:['pearl','ash'],tg:'foe'},
+ {id:'teleport',n:'Teleport',c:3,w:'',r:['moss','mandrake'],tg:'ground'},
+ {id:'gheal',n:'Greater Heal',c:3,w:'',r:['garlic','ginseng','mandrake','silk'],tg:'friend'},
+ {id:'lightning',n:'Lightning',c:4,w:'',r:['mandrake','ash','pearl'],tg:'foe'},
+ {id:'recall',n:'Recall',c:4,w:'',r:['pearl','moss','mandrake'],tg:null}];
+for(const s of SP)s.w=LW('spellWords.'+s.id,s.n);
 const SPM=Object.fromEntries(SP.map(s=>[s.id,s]));
 const SPI={
  heal:`<path class="w" fill="#b8322a" d="M24 38C10 28 8 20 12 15C16 10 22 12 24 17C26 12 32 10 36 15C40 20 38 28 24 38Z"/><path class="k" d="M24 38C10 28 8 20 12 15C16 10 22 12 24 17C26 12 32 10 36 15C40 20 38 28 24 38Z"/><path class="k" d="M24 21V31M19 26H29"/><path class="t" d="M14 19l2 3M13 24l2 2M33 19l-2 3"/>`,
@@ -1348,16 +1352,17 @@ const MD={
  troll:{n:'a frost troll',hp:140,dmg:[10,20],sk:60,ar:15,spd:480,sw:2800,ag:7,tier:2,res:20,draw:'troll',big:1.5},
  wraith:{n:'an ice wraith',hp:60,dmg:[3,7],sk:50,ar:5,spd:380,sw:2400,ag:9,tier:2,res:60,draw:'skel',robe:'#8ab8e0',cast:[8,14],ct:4500,ice:1},
  icespider:{n:'a frost spider',hp:55,dmg:[6,11],sk:60,ar:10,spd:320,sw:1900,ag:7,tier:2,res:30,draw:'spider',col:'#9ab8d0'},
- jarl:{n:'the Draugr Jarl',hp:480,dmg:[15,26],sk:92,ar:34,spd:420,sw:2000,ag:11,tier:4,res:70,draw:'draugr',big:1.7,cast:[12,20],ct:5500,ice:1},
- boneking:{n:'the Bone King',hp:320,dmg:[12,22],sk:85,ar:28,spd:400,sw:2000,ag:10,tier:3,res:60,draw:'skel',big:1.6,crown:1,cast:[10,18],ct:6000}};
+ jarl:{n:LW('bosses.jarl.name','the frost boss'),hp:480,dmg:[15,26],sk:92,ar:34,spd:420,sw:2000,ag:11,tier:4,res:70,draw:'draugr',big:1.7,cast:[12,20],ct:5500,ice:1},
+ boneking:{n:LW('bosses.boneking.name','the crypt boss'),hp:320,dmg:[12,22],sk:85,ar:28,spd:400,sw:2000,ag:10,tier:3,res:60,draw:'skel',big:1.6,crown:1,cast:[10,18],ct:6000}};
 for(const k in MD)MD[k].id=k;
 const NPCS=[
- {name:'Tobias',title:'the Banker',role:'banker',x:31,y:29,look:{skin:'#e8c4a0',hair:'#6b4a2e',hs:0},eq:{shirt:{d:'fshirt',h:'#eeeae0'},pants:{d:'pants',h:'#22274a'},feet:{d:'shoes'},head:{d:'fhat',h:'#2c4f9e'}},greet:'Welcome to the Bank of Brightvale. Your coin is safe with us.'},
- {name:'Garrick',title:'the Blacksmith',role:'smith',x:48,y:29,look:{skin:'#d8a880',hair:'#2a1a10',hs:0,beard:'#2a1a10'},eq:{shirt:{d:'shirt',h:'#6b4a2e'},chest:{d:'ltunic'},pants:{d:'pants',h:'#3a2a1a'},feet:{d:'boots'},hand:{d:'hammer'}},greet:'Steel for the brave! Have a look.'},
- {name:'Mira',title:'the Tailor',role:'tailor',x:31,y:49,look:{skin:'#f0d0b0',hair:'#a8501a',hs:1},eq:{shirt:{d:'fshirt',h:'#c76f8f'},pants:{d:'skirt',h:'#5e2a6b'},feet:{d:'sandals'}},greet:'Fine cloth in every color. Dye tubs too!'},
- {name:'Aldous',title:'the Mage',role:'mage',x:48,y:50,look:{skin:'#e8c4a0',hair:'#d8d8d8',hs:1,beard:'#e8e8e8'},eq:{robe:{d:'robe',h:'#2c4f9e'},head:{d:'what',h:'#2c4f9e'},feet:{d:'sandals'}},greet:'Reagents, scrolls and spellbooks. Knowledge is power.'},
- {name:'Sigrun',title:'the Alewife',role:'inn',x:56,y:32,look:{skin:'#f0d0b0',hair:'#e8d090',hs:1},eq:{robe:{d:'robe',h:'#2f6b35'},feet:{d:'shoes'}},greet:'Welcome to the Mead Hall! Bread, cheese and good mead.'},
- {name:'Ellen',title:'the Healer',role:'healer',x:43,y:42,look:{skin:'#f0d0b0',hair:'#5a3a1a',hs:1},eq:{robe:{d:'robe',h:'#eeeae0'},feet:{d:'sandals'}},greet:'Peace be with you. Bandages and potions here, friend.'}];
+ {name:LW('npcs.banker.name','Banker'),title:LW('npcs.banker.title',''),role:'banker',x:31,y:29,look:{skin:'#e8c4a0',hair:'#6b4a2e',hs:0},eq:{shirt:{d:'fshirt',h:'#eeeae0'},pants:{d:'pants',h:'#22274a'},feet:{d:'shoes'},head:{d:'fhat',h:'#2c4f9e'}},greet:''},
+ {name:LW('npcs.smith.name','Smith'),title:LW('npcs.smith.title',''),role:'smith',x:48,y:29,look:{skin:'#d8a880',hair:'#2a1a10',hs:0,beard:'#2a1a10'},eq:{shirt:{d:'shirt',h:'#6b4a2e'},chest:{d:'ltunic'},pants:{d:'pants',h:'#3a2a1a'},feet:{d:'boots'},hand:{d:'hammer'}},greet:''},
+ {name:LW('npcs.tailor.name','Tailor'),title:LW('npcs.tailor.title',''),role:'tailor',x:31,y:49,look:{skin:'#f0d0b0',hair:'#a8501a',hs:1},eq:{shirt:{d:'fshirt',h:'#c76f8f'},pants:{d:'skirt',h:'#5e2a6b'},feet:{d:'sandals'}},greet:''},
+ {name:LW('npcs.mage.name','Mage'),title:LW('npcs.mage.title',''),role:'mage',x:48,y:50,look:{skin:'#e8c4a0',hair:'#d8d8d8',hs:1,beard:'#e8e8e8'},eq:{robe:{d:'robe',h:'#2c4f9e'},head:{d:'what',h:'#2c4f9e'},feet:{d:'sandals'}},greet:''},
+ {name:LW('npcs.inn.name','Inn'),title:LW('npcs.inn.title',''),role:'inn',x:56,y:32,look:{skin:'#f0d0b0',hair:'#e8d090',hs:1},eq:{robe:{d:'robe',h:'#2f6b35'},feet:{d:'shoes'}},greet:''},
+ {name:LW('npcs.healer.name','Healer'),title:LW('npcs.healer.title',''),role:'healer',x:43,y:42,look:{skin:'#f0d0b0',hair:'#5a3a1a',hs:1},eq:{robe:{d:'robe',h:'#eeeae0'},feet:{d:'sandals'}},greet:''}];
+for(const n of NPCS)n.greet=LW('npcs.'+n.role+'.greet','Welcome.');
 for(const n of NPCS)mkEnt(Object.assign({kind:'npc',map:'over'},n));
 /* ambient chatter (LORE.chatter) + wandering townsfolk */
 const NPC_CHAT={banker:'merchant',smith:'merchant',tailor:'merchant',mage:'merchant',inn:'tavern',healer:'kindler'};
@@ -1367,8 +1372,8 @@ for(const e of ents)if(e.kind==='npc'&&NPC_CHAT[e.role]){e.chat=NPC_CHAT[e.role]
  const fixPos=(x,y)=>{const m=MAPS.over;for(let r=0;r<6;r++)for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){const X=x+dx,Y=y+dy;if(walkT(m,X,Y)&&m.g[Y*m.w+X]!==GT.FLOOR)return[X,Y]}return[x,y]};
  const add=(o,x,y)=>{const[X,Y]=fixPos(x,y);const e=mkEnt(Object.assign({kind:'npc',role:'townsfolk',walker:true,map:'over',x:X,y:Y,hx:X,hy:Y,wander:performance.now()+Math.random()*4000,chatT:performance.now()+5000+Math.random()*30000},o));e.d8=tp([1,2,3]);return e};
  const look=(f)=>({skin:tp(SK),hair:tp(HR),hs:f?1:tp([0,0,2]),beard:!f&&tr()<.4?tp(HR):undefined});
- for(const[x,y]of[[41,22],[57,41],[22,38],[38,57]])add({name:nm(),title:'the Ember Warden',chat:'guard',rad:3,spd:520,pause:[3000,7000],look:look(tr()<.3),eq:{chest:{d:'ctunic'},legs:{d:'clegs'},head:{d:'coif'},cloak:{d:'cloak',h:'#1d3557'},hand:{d:'longsword'},shield:{d:'heater',h:'#1d3557'},feet:{d:'boots'},gloves:{d:'lgloves'}}},x,y);
- for(const[x,y,r]of[[10,36,5],[16,38,4],[37,36,4],[12,41,4]]){const f=tr()<.5;add({name:nm(),title:'the Farmer',chat:'farmer',rad:r,spd:520,pause:[1500,5000],look:look(f),eq:{shirt:{d:'shirt',h:tp(['#d9c8a5','#eeeae0','#6b4a2e','#2f6b35'])},pants:f?{d:'skirt',h:tp(['#6b4a2e','#5e2a6b','#22274a'])}:{d:'pants',h:tp(['#6b4a2e','#3a2a1a','#22274a'])},head:f?{d:'bandana',h:tp(['#9e2b2b','#2c4f9e','#c9a030'])}:{d:'shat'},feet:{d:'boots'},...(f?{}:{hand:{d:'staff'}})}},x,y)}
+ for(const[x,y]of[[41,22],[57,41],[22,38],[38,57]])add({name:nm(),title:LW('townsfolkTitles.guard','the Guard'),chat:'guard',rad:3,spd:520,pause:[3000,7000],look:look(tr()<.3),eq:{chest:{d:'ctunic'},legs:{d:'clegs'},head:{d:'coif'},cloak:{d:'cloak',h:'#1d3557'},hand:{d:'longsword'},shield:{d:'heater',h:'#1d3557'},feet:{d:'boots'},gloves:{d:'lgloves'}}},x,y);
+ for(const[x,y,r]of[[10,36,5],[16,38,4],[37,36,4],[12,41,4]]){const f=tr()<.5;add({name:nm(),title:LW('townsfolkTitles.farmer','the Farmer'),chat:'farmer',rad:r,spd:520,pause:[1500,5000],look:look(f),eq:{shirt:{d:'shirt',h:tp(['#d9c8a5','#eeeae0','#6b4a2e','#2f6b35'])},pants:f?{d:'skirt',h:tp(['#6b4a2e','#5e2a6b','#22274a'])}:{d:'pants',h:tp(['#6b4a2e','#3a2a1a','#22274a'])},head:f?{d:'bandana',h:tp(['#9e2b2b','#2c4f9e','#c9a030'])}:{d:'shat'},feet:{d:'boots'},...(f?{}:{hand:{d:'staff'}})}},x,y)}
  for(const[x,y]of[[37,42],[43,37],[36,38]]){const f=tr()<.5;add({name:nm(),title:'',chat:'child',rad:5,spd:300,pause:[800,2500],sc:.72,look:look(f),eq:{shirt:{d:'shirt',h:tp(HUES)[1]},pants:f?{d:'skirt',h:tp(HUES)[1]}:{d:'pants',h:tp(HUES)[1]},feet:{d:'shoes'}}},x,y)}}
 let chatGap=0;
 function npcTick(e,dt){const arrived=moveTick(e,dt);
@@ -1488,7 +1493,7 @@ function die(e){
  log(`${cap(e.def.n)} has been slain.`,'sys');
  mkEnt({kind:'corpse',map:e.map,x:e.x,y:e.y,name:'the remains of '+e.def.n,items:genLoot(e.def.tier),t0:now,life:240000,mt:e.t,face:{...e.face}});
  if(e.spawner)e.spawner.live=e.spawner.live.filter(x=>x!==e);
- if(e.t==='boneking')log('The Bone King crumbles! A great treasure awaits.','loot');if(e.t==='jarl')log('The Draugr Jarl falls! The Frostdeep is quiet at last.','loot')}
+ if((e.t==='boneking'||e.t==='jarl')&&LW('bosses.'+e.t+'.death'))log(LW('bosses.'+e.t+'.death'),'loot')}
 const cap=s=>s[0].toUpperCase()+s.slice(1);
 const EQPOOL=['dagger','katana','broadsword','longsword','axe','club','mace','hammer','buckler','heater','lcap','ltunic','llegs','lgloves','coif','ctunic','clegs','rgloves','phelm','pchest','plegs','pgloves'];
 function genLoot(tier){const L=[];const g=[[2,8],[10,40],[30,90],[300,600],[700,1100]][tier];L.push(mkItem('gold',rint(g[0],g[1])));
@@ -1499,7 +1504,7 @@ function genLoot(tier){const L=[];const g=[[2,8],[10,40],[30,90],[300,600],[700,
  for(let i=0;i<nItems;i++){const d=pick(EQPOOL),it=mkItem(d,1);const mc=[0,.3,.5,1,1][tier];
   if(R()<mc){const mt=tier===4?rint(3,5):tier===3?rint(2,5):rint(1,tier+1);it.m={tier:Math.min(5,mt)};if(ID[d].t==='weapon'&&R()<.5)it.m.hit=rint(1,mt)*5}L.push(it)}
  if(R()<[0,.06,.2,1,1][tier])for(let k=0;k<(tier>=3?3:1);k++)L.push(mkItem(pick(['ruby','sapphire','emerald','amber','diamond']),rint(1,tier)));
- if(tier===4&&R()<.6)L.push(mkItem('katana',1,{m:{tier:5,hit:25},un:'Frostbite',ex:1}));
+ if(tier===4&&R()<.6)L.push(mkItem('katana',1,{m:{tier:5,hit:25},un:LW('uniques.frostbite.name','Legendary Katana'),ex:1}));
  if(R()<[0,.1,.2,.7,.8][tier])L.push(mkItem(pick(['hpot','mpot']),rint(1,2)));
  if(tier>=2&&R()<(tier>=3?.6:.07)){const s=pick(SP.filter(x=>x.c>1));L.push(mkItem('scroll_'+s.id))}
  if(tier>=1&&R()<.12)L.push(mkItem('bandage',rint(2,6)));
@@ -1557,7 +1562,7 @@ function useItem(it){const d=ID[it.d];
  dirty=true;refresh()}
 
 /* ---------- maps & spawns ---------- */
-function changeMap(id,x,y){sfx('stairs');const f=$('#fade');f.style.opacity='1';setTimeout(()=>{P.map=id;P.x=P.fx=P.rx=x;P.y=P.fy=P.ry=y;P.mt=1;P.mv=false;P.path=[];P.atk=null;for(const e of ents)if(e.kind==='mob'&&e.target===P)e.target=null;f.style.opacity='0';log(id==='dung'?'You enter the Shadecrypt. It is cold and dark.':id==='dung2'?'You descend into the Frostdeep. Your breath turns to mist.':'You return to the surface.','sys');save()},350)}
+function changeMap(id,x,y){sfx('stairs');const f=$('#fade');f.style.opacity='1';setTimeout(()=>{P.map=id;P.x=P.fx=P.rx=x;P.y=P.fy=P.ry=y;P.mt=1;P.mv=false;P.path=[];P.atk=null;for(const e of ents)if(e.kind==='mob'&&e.target===P)e.target=null;f.style.opacity='0';log(id==='dung'?LW('messages.enterCrypt','You go underground.'):id==='dung2'?LW('messages.enterFrost','You go deeper.'):LW('messages.surface','You return to the surface.'),'sys');save()},350)}
 function spawnTick(){for(const id in MAPS){const m=MAPS[id];for(const s of m.spawners){if(s.live.length>=s.max||now<s.next)continue;s.next=now+s.every*(.5+R());
  for(let tries=0;tries<30;tries++){const x=rint(s.x0,s.x1),y=rint(s.y0,s.y1);if(!walkT(m,x,y)||inTown(m,x,y))continue;if(s.excl&&x>=s.excl[0]&&x<=s.excl[2]&&y>=s.excl[1]&&y<=s.excl[3])continue;
   if(P&&P.map===id&&cheb(P,{x,y})<9)continue;if(occupied(id,x,y,null))continue;
@@ -1571,7 +1576,7 @@ function mobTick(e,dt){const m=MAPS[e.map];if(moveTick(e,dt)){}
  if(!tp&&P&&!P.dead&&P.map===e.map&&cheb(e,P)<=d.ag&&!inTown(m,P.x,P.y)&&los(m,e.x,e.y,P.x,P.y)){e.target=P;voice(e,'aggro')}
  if(e.target&&(P.dead||P.map!==e.map||cheb(e,P)>20||inTown(m,P.x,P.y))){e.target=null;e.path=findPath(e,e.hx,e.hy,false,false)||[]}
  if(e.target){const dist=cheb(e,P);
-  if(d.cast&&now>e.cT&&dist<=9&&dist>=2&&los(m,e.x,e.y,P.x,P.y)){e.cT=now+d.ct*(.8+R()*.4);sfx(d.ice?'frost':'spark',e);say(e,d.id==='boneking'?'Mortis Umbra!':d.ice?'Frigus Mordax!':'Ignis Parva!','#d0a0ff');faceTo(e,P);
+  if(d.cast&&now>e.cT&&dist<=9&&dist>=2&&los(m,e.x,e.y,P.x,P.y)){e.cT=now+d.ct*(.8+R()*.4);sfx(d.ice?'frost':'spark',e);say(e,LW('casterWords.'+(d.id==='boneking'?'boneking':d.ice?'frost':'shadow'),'!'),'#d0a0ff');faceTo(e,P);
    fx.push({k:'proj',st:d.ice?'frost':'shadow',map:e.map,x0:e.rx,y0:e.ry,e:P,col:d.ice?'#9fe0ff':'#b060ff',t0:now,dur:Math.max(250,dist*70),cb:()=>{if(P.dead)return;vxImpact(d.ice?'frost':'shadow',P.rx,P.ry);const rs=P.sk.resist;gain('resist');let dm=rint(d.cast[0],d.cast[1])*(1-rs/220);damage(P,Math.max(1,Math.round(dm)),e)}});return}
   if(dist<=1){e.path=[];if(now>=e.nextSw){e.nextSw=now+d.sw;swing(e,P)}else faceTo(e,P);return}
   if(now>e.rp||!e.path.length){e.rp=now+450;e.path=findPath(e,P.x,P.y,true,true)||[]}
@@ -1621,7 +1626,7 @@ const SPDESC={heal:['Mend your wounds','Restores some of your own health: about 
  teleport:['Blink to a spot','Instantly moves you to any open spot you can see, up to 11 steps away. Handy for escaping.','A spot on the ground'],
  gheal:['Big heal','Restores a large amount of your health: about 15–25 points, plus more with Magery.','Yourself'],
  lightning:['Lightning strike','Calls a lightning bolt down on a creature for heavy damage (about 12–20, more with Magery).','A creature'],
- recall:['Return to town','Takes you straight back to the Bank of Brightvale from anywhere, even deep in a dungeon.','None']};
+ recall:['Return to town','Takes you straight back to '+LW('places.bank','the bank')+' from anywhere, even deep in a dungeon.','None']};
 const spellChance=sp=>{const lo=sp.c*15-35;return clamp((P.sk.magery-lo)/40,0,1)};
 function spellInfo(id){const sp=SPM[id],D=SPDESC[id],known=P.spells.includes(id),ch=spellChance(sp),full=sp.c*15+5;
  return`<div class="detail" style="margin:4px 0 8px"><b>${esc(sp.n)}</b> <span class="muted">· Circle ${sp.c} · ${MANA[sp.c]} mana · words <i>${esc(sp.w)}</i></span><div style="margin:4px 0">${esc(D[1])}</div><div class="muted">Target: ${esc(D[2])}</div><div class="muted">Reagents each cast: ${sp.r.map(r=>`<span style="color:${count(P.pack,r)?'inherit':'#b8322a'}">${esc(ID[r].n)} (you have ${count(P.pack,r)})</span>`).join(', ')}</div><div class="muted">Your Magery ${P.sk.magery.toFixed(1)}: ${Math.round(ch*100)}% chance to cast${ch<1?` (100% at ${full})`:''}${ch<=0?'. You need more Magery before this will work.':''}</div>${known?'<div class="muted"><b>You already know this spell.</b></div>':hasBook()?'':'<div class="muted" style="color:#b8322a">You need a spellbook to learn it.</div>'}</div>`}
@@ -1650,7 +1655,7 @@ function closePanel(){openP=null;panel.classList.remove('open');shopNpc=null}
 $('#pclose').onclick=closePanel;
 const slotHTML=(it,src,i)=>`<div class="slot${selItem&&selItem.it===it?' sel':''}" data-a="sel" data-src="${src}" data-i="${i}" title="${esc(iname(it))}"${rarity(it)?` style="box-shadow:inset 0 0 0 2px ${RCOL[rarity(it)]};background:${RCOL[rarity(it)]}22"`:''}><img alt="" src="${icon(it)}">${ID[it.d].stack&&it.n>1?`<span class="q">${it.n}</span>`:''}</div>`;
 function itemDesc(it){const d=ID[it.d];let s=[];if(d.dmg){const b=(it.m?it.m.tier*2+(it.m.tier>3?2:0):0)+(it.ex?2:0);s.push(`Damage ${d.dmg[0]+b}–${d.dmg[1]+b}`,`Speed ${(d.spd/1000).toFixed(1)}s`,SKN[d.sk]);if(it.m&&it.m.hit)s.push(`+${it.m.hit}% to hit`);if(d.two)s.push('Two-handed')}
- if(d.ar)s.push(`Armor ${d.ar+(it.m?it.m.tier:0)+(it.ex?2:0)}`);if(it.d==='ore')s.push('Smelt it at the smithy forge');if(it.d==='ingot')s.push("Use a smith's hammer at the smithy to craft");if(it.d==='pickaxe')s.push('Tap a rock to mine ore');if(d.metal)s.push('Metal: blocks meditation');if(d.t==='cloth')s.push('Color: '+hueName(hueOf(it)));if(d.t==='reag')s.push('Spell reagent');if(d.t==='scroll')s.push('Teaches '+SPM[d.sp].n+' (circle '+SPM[d.sp].c+'): '+SPDESC[d.sp][1]);if(d.bless)s.push('Blessed: kept on death');if(it.un)s.push('Legendary blade of the Draugr Jarl');
+ if(d.ar)s.push(`Armor ${d.ar+(it.m?it.m.tier:0)+(it.ex?2:0)}`);if(it.d==='ore')s.push('Smelt it at the smithy forge');if(it.d==='ingot')s.push("Use a smith's hammer at the smithy to craft");if(it.d==='pickaxe')s.push('Tap a rock to mine ore');if(d.metal)s.push('Metal: blocks meditation');if(d.t==='cloth')s.push('Color: '+hueName(hueOf(it)));if(d.t==='reag')s.push('Spell reagent');if(d.t==='scroll')s.push('Teaches '+SPM[d.sp].n+' (circle '+SPM[d.sp].c+'): '+SPDESC[d.sp][1]);if(d.bless)s.push('Blessed: kept on death');if(it.un)s.push(LW('uniques.frostbite.desc','A legendary blade'));
  s.push('Worth about '+ival(it)+' gold');return s.join(' · ')}
 function refresh(){updHUD();if(!openP)return;const T=$('#ptitle');let h='';
  if(openP==='pack'){T.textContent='Backpack';const g=count(P.pack,'gold');h+=`<div class="muted">Gold in pack: <b>${g}</b> · Bank: <b>${count(P.bank,'gold')}</b> · ${P.pack.length} items</div><div class="grid" style="margin-top:8px">${P.pack.map((it,i)=>slotHTML(it,'pack',i)).join('')||'<div class="muted">Empty</div>'}</div>`;
@@ -1660,10 +1665,10 @@ function refresh(){updHUD();if(!openP)return;const T=$('#ptitle');let h='';
   <h3>Equipped (tap to remove)</h3>${['head','chest','shirt','robe','cloak','gloves','legs','pants','feet','hand','shield'].filter(s=>P.eq[s]).map(s=>`<div class="row2" data-a="uneq" data-s="${s}" style="cursor:pointer"><img alt="" src="${icon(P.eq[s])}"><div class="grow">${esc(iname(P.eq[s]))}</div><span class="muted">${s}</span></div>`).join('')}`}
  else if(openP==='skills'){T.textContent='Skills';const tot=SK.reduce((s,k)=>s+P.sk[k],0);h+=`<div class="muted" style="margin-bottom:8px">Skills rise as you use them. Total ${tot.toFixed(1)} / 700</div><div class="skl">${SK.map(k=>`<div>${SKN[k]}</div><b>${P.sk[k].toFixed(1)}</b><div class="pb"><i style="width:${P.sk[k]}%"></i></div>`).join('')}</div>
   <div class="muted" style="margin-top:6px">Meditation regains mana faster, but not while wearing metal armor. Healing works with bandages. Resisting Spells softens magic attacks.</div>`}
- else if(openP==='book'){T.textContent='Spellbook';if(!hasBook())h='<div class="muted">You have no spellbook. Aldous the Mage sells them.</div>';else{
+ else if(openP==='book'){T.textContent='Spellbook';if(!hasBook())h='<div class="muted">You have no spellbook. '+esc(LW('npcs.mage.name','The mage'))+' '+esc(LW('npcs.mage.title',''))+' sells them.</div>';else{
   for(let c=1;c<=4;c++){h+=`<h3>Circle ${c} · ${MANA[c]} mana</h3>`;for(const s of SP.filter(s=>s.c===c)){const known=P.spells.includes(s.id);
    h+=`<div class="row2"><div class="grow"><b>${s.n}</b> <span class="muted"><i>${s.w}</i></span><div style="font-size:14px">${esc(SPDESC[s.id][1])}</div><div class="muted">${known?s.r.map(r=>`<span style="color:${count(P.pack,r)?'inherit':'#b8322a'}">${ID[r].n} (${count(P.pack,r)})</span>`).join(', '):'Not yet learned. Buy the scroll from a mage.'}</div></div>${known?`<button class="btn sm" data-a="cast" data-s="${s.id}">Cast</button><button class="btn sm${P.pins.includes(s.id)?' on':''}" data-a="pin" data-s="${s.id}">${P.pins.includes(s.id)?'Pinned':'Pin'}</button>`:''}</div>`}}}}
- else if(openP==='map'){T.textContent=MAPNAME[P.map];const mi=mapImg(MAPS[P.map]),mh=Math.round(600*mi.height/mi.width);h=`<canvas id="mapc" width="600" height="${mh}" style="width:100%;aspect-ratio:600/${mh};border-radius:3px;display:block;background:#1b140c;box-shadow:0 0 0 1px #1a0f07,0 0 0 2px #b8913a"></canvas><div style="margin-top:8px"><button class="btn sm${MM.on?' on':''}" data-a="mmap">${MM.on?'Hide map on screen':'Show map on screen'}</button></div>`+'<div class="muted" style="margin-top:6px">Red dot: you. Brightvale is the walled town, Holt Farm lies west, and the Shadecrypt entrance is in the rocky hills to the southeast. North is toward the upper left, as in the game view.</div>'}
+ else if(openP==='map'){T.textContent=MAPNAME[P.map];const mi=mapImg(MAPS[P.map]),mh=Math.round(600*mi.height/mi.width);h=`<canvas id="mapc" width="600" height="${mh}" style="width:100%;aspect-ratio:600/${mh};border-radius:3px;display:block;background:#1b140c;box-shadow:0 0 0 1px #1a0f07,0 0 0 2px #b8913a"></canvas><div style="margin-top:8px"><button class="btn sm${MM.on?' on':''}" data-a="mmap">${MM.on?'Hide map on screen':'Show map on screen'}</button></div>`+'<div class="muted" style="margin-top:6px">Red dot: you. '+esc(LW('messages.mapHint',''))+' North is toward the upper left, as in the game view.</div>'}
  else if(openP==='bank'){T.textContent='Bank Box';h+=`<div class="muted">Bank gold: <b>${count(P.bank,'gold')}</b> · Pack gold: <b>${count(P.pack,'gold')}</b></div><div class="acts" style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0"><button class="btn sm" data-a="depg">Deposit all gold</button><button class="btn sm" data-a="wd" data-n="100">Withdraw 100</button><button class="btn sm" data-a="wd" data-n="all">Withdraw all</button></div>
   <h3>Bank box (tap to take)</h3><div class="grid">${P.bank.filter(i=>i.d!=='gold').map(it=>slotHTML(it,'bank',P.bank.indexOf(it))).join('')||'<div class="muted">Empty</div>'}</div><h3>Backpack (tap to store)</h3><div class="grid">${P.pack.filter(i=>i.d!=='gold').map(it=>slotHTML(it,'pack',P.pack.indexOf(it))).join('')}</div>`}
  else if(openP==='shop'&&shopNpc){const n=shopNpc;T.textContent=n.name+' '+n.title;h+=`<div class="tabs"><button class="btn sm${shopTab==='buy'?' on':''}" data-a="tab" data-t="buy">Buy</button><button class="btn sm${shopTab==='sell'?' on':''}" data-a="tab" data-t="sell">Sell</button><span class="muted" style="align-self:center">Your gold: <b>${totalGold()}</b></span></div>`;
@@ -1733,7 +1738,7 @@ function drawMapPanel(){const c=$('#mapc');if(!c)return;const g=c.getContext('2d
  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);
  const f=(x,y)=>{const q=mapPt(m,x,y);return[q[0]*s,q[1]*s]};
  g.fillStyle='#fff';g.font='bold 24px Cinzel,serif';g.textAlign='center';g.shadowColor='#000';g.shadowBlur=4;
- if(m.id==='over'){for(const[t,x,y]of[['Brightvale',40,18],['Shadecrypt',79,86],['Holt Farm',10,22]]){const q=f(x,y);g.fillText(t,q[0],q[1])}}
+ if(m.id==='over'){for(const[t,x,y]of[[LW('places.town','Town'),40,18],[LW('places.crypt','Dungeon'),79,86],[LW('places.farm','Farm'),10,22]]){const q=f(x,y);g.fillText(t,q[0],q[1])}}
  g.shadowBlur=0;mapDots(g,m,f)}
 function drawMini(){if(!MM.on||!P)return;const t=performance.now();if(t-MM.t<120)return;MM.t=t;
  const c=$('#mmc'),g=c.getContext('2d'),m=MAPS[P.map],img=mapImg(m),z=2.4,[px,py]=mapPt(m,(P.rx??P.x)+.5,(P.ry??P.y)+.5);
@@ -2270,7 +2275,7 @@ function load(d){if(!d||d.v!==1||!d.name)return false;ents=ents.filter(e=>e.kind
  return true}
 function exportCode(){try{return btoa(unescape(encodeURIComponent(JSON.stringify(serialize()))))}catch(e){return''}}
 function importCode(s){try{const d=JSON.parse(decodeURIComponent(escape(atob(s))));if(load(d)){save();startGame(false);return true}}catch(e){}return false}
-$('#revive').onclick=()=>{P.dead=false;P.hp=Math.ceil(maxHP()/2);$('#dead').style.display='none';if(P.map!=='over'||cheb(P,HEALER)>0)changeMap('over',HEALER.x,HEALER.y);const h=ents.find(e=>e.role==='healer');setTimeout(()=>say(h,'Rise, friend. Your corpse still holds your belongings.','#ffe08a'),500)};
+$('#revive').onclick=()=>{P.dead=false;P.hp=Math.ceil(maxHP()/2);$('#dead').style.display='none';if(P.map!=='over'||cheb(P,HEALER)>0)changeMap('over',HEALER.x,HEALER.y);const h=ents.find(e=>e.role==='healer');setTimeout(()=>say(h,LW('messages.revive','Your corpse still holds your belongings.'),'#ffe08a'),500)};
 
 /* ---------- title ---------- */
 const SKINS=['#f0d0b0','#e8c4a0','#d8a880','#b07a50','#8a5a3a','#5e3a24'],HAIRS=['#1a1410','#4a2e18','#8a5a2a','#c8903a','#e8d090','#a8501a','#d8d8d8'];
@@ -2281,7 +2286,7 @@ const OUTER=new Set(['chest','legs','head','robe','cloak','gloves']);
 function showTitle(force){$('#title').style.display='flex';let saved=null;try{saved=JSON.parse(localStorage.getItem(SKEY)||'null')}catch(e){}
  const card=$('#tcard');
  const sw=(arr,key)=>`<div class="swrow">${arr.map((c,i)=>`<div class="sw${cc[key]===i?' sel':''}" data-cc="${key}" data-i="${i}" style="background:${Array.isArray(c)?c[1]:c}" title="${Array.isArray(c)?c[0]:''}"></div>`).join('')}</div>`;
- card.innerHTML=`<h1>Veslandia</h1><div class="sub">The Brightvale lands await. Make your adventurer.<br><small>v${GAME_VERSION}</small></div>
+ card.innerHTML=`<h1>Veslandia</h1><div class="sub">${esc(LW('messages.titleSub','Make your adventurer.'))}<br><small>v${GAME_VERSION}</small></div>
  ${saved&&!force?`<div style="text-align:center;margin-bottom:14px"><button class="btn gold" id="cont">Continue as ${esc(saved.name)}</button></div><h3>Or start a new character</h3>`:''}
  <div class="cc"><div><h3>Name</h3><div class="namerow"><input type="text" id="ccn" maxlength="16" placeholder="Type a name" value="${esc(cc.name)}"><button class="btn sm" id="rnd">Random</button><button class="btn sm" id="clr">Clear</button></div>
  <h3>Path</h3><div class="tpls">${Object.entries(TPL).map(([k,t])=>`<button class="tpl${cc.tpl===k?' sel':''}" data-tpl="${k}"><b>${t.n}</b>${t.d}</button>`).join('')}</div>
@@ -2297,8 +2302,8 @@ function showTitle(force){$('#title').style.display='flex';let saved=null;try{sa
  $('#begin').onclick=()=>{const n=$('#ccn').value.trim()||rname();if(P)ents=ents.filter(e=>e!==P);
   newPlayer(n,cc.tpl,{skin:SKINS[cc.skin],hair:HAIRS[cc.hair],hs:cc.hs},{shirt:HUES[cc.shirt][1],pants:HUES[cc.pants][1],outer:cc.outer>=0?HUES[cc.outer][1]:null});save();startGame(true)}}
 function startGame(fresh){document.body.classList.toggle('mmon',MM.on);document.body.classList.toggle('joyon',!joyEl.classList.contains('off'));joyApply();clockOff=DAYLEN*.1-performance.now();$('#title').style.display='none';$('#dead').style.display='none';buildQuick();hudKey='';updHUD();
- if(fresh){log('Welcome to Veslandia, '+P.name+'.','loot');log('Brightvale is safe. Beyond its walls, beware.','sys');setTimeout(()=>toast('To fight: tap a monster, or press the red Attack button. Move with the joystick, by tapping the ground, or with a controller.',7000),1200);const h=ents.find(e=>e.role==='healer');say(h,'Welcome, traveler! Visit the shops, then test your mettle outside the walls.','#ffe08a')}
- else log('Welcome back, '+P.name+'.','loot')}
+ if(fresh){log(LWf('messages.welcome',{name:P.name},'Welcome, {name}.'),'loot');if(LW('messages.townSafe'))log(LW('messages.townSafe'),'sys');setTimeout(()=>toast('To fight: tap a monster, or press the red Attack button. Move with the joystick, by tapping the ground, or with a controller.',7000),1200);const h=ents.find(e=>e.role==='healer');if(LW('messages.healerWelcome'))say(h,LW('messages.healerWelcome'),'#ffe08a')}
+ else log(LWf('messages.welcomeBack',{name:P.name},'Welcome back, {name}.'),'loot')}
 initSpawns();showTitle(false);requestAnimationFrame(loop);
 window.__V={talk:n=>talk(n),attackEnt:e=>attackEnt(e),now:()=>now,step:ms=>{now+=ms;frameDt=ms;for(const f of fx)0;render()},fxPush:o=>fx.push(o),vx:{vxImpact,vxHit,vxBolt,vxHeal,vxRune,vxBeam,vxDeath,vxBlock,vxPuff,VX},get stick(){return stick},drawHuman,drawMob,MD,zoom:z=>{zoomMul=z;setZoom()},proj:(x,y)=>proj(x,y),useItem:it=>useItem(it),setTod:f=>{clockOff=f*DAYLEN-performance.now()},get P(){return P},ents:()=>ents,MAPS,tap,openPanel,cast,ID,genLoot};
 }

@@ -1,6 +1,6 @@
 # Veslandia: Lore Bible
 
-**Lore version 1.0** (matches `LORE_VERSION` in `lore.js`; bump both together)
+**Lore version 1.1** (matches `LORE_VERSION` in `lore.js`; bump both together)
 
 This is the story behind the world. For now it drives **statues, banners, posters, and NPC chatter**. Later it becomes the main plot and the quests. The in-game text lives in `js/lore.js`. This document is the source of truth behind it.
 
@@ -207,3 +207,9 @@ These are possible twists to grow into quests. Pick, mix, or discard.
 - **Keep it family-friendly:** spooky, not gory.
 - **Every monster traces back to the Hollow King's dreams.**
 - **New towns** were all founded by Vesla or her jarls, and each has its own Hearth-Flame.
+
+---
+
+## 14. Where in-game names live (v1.1)
+
+Every name and line of story text the game shows lives in `lore.js` under `LORE.world`: place names and signs, the six shopkeepers (names, titles, greetings), townsfolk titles (Ember Warden, Farmer), boss names and death lines, monster casting words (the Bone King's "Mortis Umbra!" is a prayer to the Long Night), the player's spell words of power, unique items (Frostbite), and the welcome, revive and travel messages. `index.html` only reads them.
