@@ -33,6 +33,17 @@ If your role wasn't stated at the start of the session, ask before doing anythin
 5. Comment on each issue with the version it shipped in; close rejected ones with a short reason.
 6. "Later" ideas go into ROADMAP.md (Builder only).
 
-## Lore
+## Lore (critical: protect it)
 Story and world details live in LORE.md / the Veslandia Project docs. Proposals that add
 statues, banners, posters or NPC chatter should stay consistent with it.
+
+- **No lore is written in `index.html`.** All in-game story text (names, inscriptions, posters,
+  chatter, sayings, boss lines, place descriptions) lives in `lore.js`. The game only reads it.
+- `index.html` loads `lore.js`; inside the main script it is `LORE` (or `window.VESLANDIA_LORE`).
+- Need new lines? Add them to `lore.js` (and to LORE.md if they change the story), never inline.
+- Available data: `LORE.statues`, `LORE.banners` (with colors), `LORE.posters`, `LORE.chatter[role]`,
+  `LORE.randomChatter(role)`, `LORE.sayings`, `LORE.randomSaying()`.
+- Items marked `hidden: true` are reserved for later story events. Don't place them in the world yet.
+- Always guard for `LORE` being null so the game still runs if `lore.js` fails to load.
+- Lore has its own version: `LORE_VERSION` in `lore.js` and the header of LORE.md. Bump both together
+  whenever the story changes (Builder only).
