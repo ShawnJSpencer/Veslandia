@@ -2,6 +2,7 @@
 
 Newest first. Every push adds a line (see CLAUDE.md).
 
+- **1.4.0**: Proposals #1–#5. The mage sells circle-1 spell scrolls (20g) so any class can learn Heal, Spark, Weaken and Create Food (#1). You fight back when an enemy swings at you, hit or miss, and turn to the next attacker when one falls; Stop pauses this for 2.5 s (#2). Zooming out no longer collapses the frame rate: bigger terrain-edge cache, half-res edge sprites when small, max 32 new per frame (#3). Night overlay at half resolution and effects pixels stay chunky when zoomed out (#4). Spell-reagent filter wheel in the mage's shop (#5).
 - **1.3.4** (lore 1.1): All story text moved out of `index.html` into `lore.js` (`LORE.world`): place names and signs, shopkeepers, townsfolk titles, boss names and death lines, casting words, spell words of power, Frostbite, and welcome/travel/revive messages. No change in what players see.
 - **1.3.3**: Walking looks natural: leg swing now follows distance covered, so slow walkers step slowly instead of shuffling in place. Townsfolk walk to a chosen spot along a path without stopping between tiles, then pause. (Gameplay: moveTick/startStep stride timing, NPC wander logic.)
 - **1.3.2**: Graphics fixes: embers rise from the actual flame of hearths, the forge and the Hearth-Flame (they followed the tile, not the fire); the mage's cauldron gives off green bubbles and lost its wavy steam lines; people and monsters now cast a body-shaped shadow from their feet instead of a floating blob.

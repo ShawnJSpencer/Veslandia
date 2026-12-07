@@ -82,6 +82,22 @@ button{font:inherit;cursor:pointer}
 #panel{position:fixed;right:calc(max(8px,env(safe-area-inset-right)) + var(--hudw) + 14px);top:max(8px,env(safe-area-inset-top));width:min(400px,calc(100vw - var(--hudw) - 30px));max-height:calc(100% - 150px);display:none;flex-direction:column;background:var(--wood);border:3px solid #1a0f07;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.6)}
 #panel.open{display:flex}
 #panel.wide{width:min(660px,calc(100vw - var(--hudw) - 30px))}
+/* spell filter (mage shop) */
+#sfb{--s:44px;position:fixed;left:0;top:0;width:0;height:0;z-index:9;display:none}#sfb.on{display:block}
+#sfbtn{position:absolute;left:-31px;top:-31px;width:62px;height:62px;padding:7px;border-radius:50%;border:3px solid #1a0f07;background:radial-gradient(circle at 50% 40%,#5a3a22,#23150a);box-shadow:0 0 0 2px rgba(233,196,106,.75),0 4px 12px rgba(0,0,0,.6);touch-action:manipulation;cursor:pointer}
+#sfbtn img{width:100%;height:100%;pointer-events:none}
+#sfx{display:none;position:absolute;left:18px;top:-38px;width:30px;height:30px;border-radius:50%;background:#b8322a;color:#fff;font:700 18px/26px sans-serif;text-align:center;border:2px solid #1a0f07;box-shadow:0 2px 6px rgba(0,0,0,.5);cursor:pointer;touch-action:manipulation}
+#sfb.filt #sfx{display:block}#sfb.open #sfx{display:none}
+#sfwheel{position:absolute;left:0;top:0;pointer-events:none}#sfb.open #sfwheel{pointer-events:auto}
+.sfband{position:absolute;left:calc(var(--r)*-1);top:calc(var(--r)*-1);width:calc(var(--r)*2);height:var(--r);box-sizing:border-box;border:2px solid rgba(233,196,106,.55);border-bottom:0;border-radius:var(--r) var(--r) 0 0;background:rgba(35,21,10,.28);transform:scale(.05);transform-origin:50% 100%;opacity:0;pointer-events:none;transition:transform .3s cubic-bezier(.2,1.25,.4,1) var(--d),opacity .2s var(--d)}
+.sfband b{position:absolute;left:3px;bottom:2px;font:700 11px Cinzel,serif;color:#f3e3bd;background:#23150a;border:1px solid rgba(233,196,106,.7);border-radius:8px;padding:0 5px}
+.sfsp{position:absolute;left:calc(var(--s)/-2);top:calc(var(--s)/-2);width:var(--s);height:var(--s);padding:3px;border-radius:50%;background:var(--parch);border:2px solid #1a0f07;box-shadow:0 2px 6px rgba(0,0,0,.5);transform:scale(.2);opacity:0;cursor:pointer;touch-action:manipulation;transition:transform .32s cubic-bezier(.2,1.25,.4,1) var(--d),opacity .2s var(--d)}
+.sfsp svg{width:100%;height:100%;overflow:visible}.sfsp .k{fill:none;stroke:#2b1709;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.sfsp .t{fill:none;stroke:#2b1709;stroke-width:1;stroke-linecap:round;opacity:.7}.sfsp .i{fill:#2b1709;stroke:none}.sfsp .w{stroke:none;opacity:.32}
+#sfb.open .sfband{transform:scale(1);opacity:1}#sfb.open .sfsp{transform:translate(var(--x),var(--y));opacity:1}#sfb.open .sfsp.unk{opacity:.6;filter:grayscale(.8)}
+#sfb.snap .sfband,#sfb.snap .sfsp{transition:none!important}
+#panel.sfpad .body{padding-bottom:76px}
+.sfsec{border:2px solid #b07a1a;border-radius:8px;padding:4px 6px;margin-bottom:8px;background:rgba(233,196,106,.18)}.sfhd{display:flex;align-items:center;gap:6px;font-size:15px}.sfhd svg{width:30px;height:30px;overflow:visible}.sfhd .k{fill:none;stroke:#2b1709;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.sfhd .t{fill:none;stroke:#2b1709;stroke-width:1;opacity:.7}.sfhd .i{fill:#2b1709}.sfhd .w{stroke:none;opacity:.32}
+@media(max-width:600px){#sfb{--s:34px}}
 #panel.left{left:max(8px,env(safe-area-inset-left));right:auto;top:calc(max(8px,env(safe-area-inset-top)) + var(--bagsz) + 16px);max-height:max(170px,calc(100% - var(--bagsz) - 190px));z-index:6}
 #mm{position:fixed;left:calc(max(8px,env(safe-area-inset-left)) + var(--bagsz) + 16px);top:max(8px,env(safe-area-inset-top));width:var(--mmw);height:var(--mmh);background:#1b140c;border:2px solid #1a0f07;border-radius:3px;box-shadow:0 3px 10px rgba(0,0,0,.5);z-index:3;cursor:pointer;display:none}
 body.mmon #mm{display:block}
@@ -172,7 +188,7 @@ input[type=text]{font:inherit;font-size:17px;padding:8px 10px;border-radius:8px;
 {
 'use strict';
 // GAME VERSION: bump on every push (see CLAUDE.md). Format MAJOR.MINOR.PATCH
-const GAME_VERSION='1.3.4';
+const GAME_VERSION='1.4.0';
 const LORE=window.VESLANDIA_LORE||null;
 // world names/story text come from lore.js (LORE.world); fallbacks are plain words only
 const LW=(p,fb='')=>{let o=LORE&&LORE.world;for(const k of p.split('.'))o=o==null?o:o[k];return o==null?fb:o};
@@ -189,8 +205,8 @@ function shade(hex,f){let r,g,b;if(hex[0]==='#'){const n=parseInt(hex.slice(1),1
 const cv=$('#cv'),cx=cv.getContext('2d');
 let VW=0,VH=0,DPR=1,Z=1,zoomMul=1,OX=0,OY=0;
 function setZoom(){Z=clamp(Math.min(VW,VH)/720,.72,1.3)*zoomMul}
-function resize(){DPR=Math.min(2,window.devicePixelRatio||1);VW=innerWidth;VH=innerHeight;cv.width=Math.round(VW*DPR);cv.height=Math.round(VH*DPR);setZoom();dk.width=cv.width;dk.height=cv.height}
-const dk=document.createElement('canvas'),dkx=dk.getContext('2d');
+function resize(){DPR=Math.min(2,window.devicePixelRatio||1);VW=innerWidth;VH=innerHeight;cv.width=Math.round(VW*DPR);cv.height=Math.round(VH*DPR);setZoom();dk.width=Math.ceil(cv.width*LDS);dk.height=Math.ceil(cv.height*LDS)}
+const dk=document.createElement('canvas'),dkx=dk.getContext('2d'),LDS=.5; // night/darkness layer renders at half resolution (it is all soft gradients)
 addEventListener('resize',resize);resize();
 
 /* ---------- tiles & sprites ---------- */
@@ -308,13 +324,14 @@ for(let t=0;t<GCOL.length;t++){GSPR[t]=[];for(let tn=0;tn<3;tn++)for(let v=0;v<4
 /* ---------- smooth terrain edges ---------- */
 // priority: higher terrains spill over lower ones with soft, rounded, wobbly borders (-1 = never blends)
 const BPRI=[0,4,5,6,2,-1,-1,0,-1,-1,3,1];
-const BCACHE=new Map();
+const BCACHE=new Map(),BCAP=1500;let bBudget=1e9;const BRIM=document.createElement('canvas'),BRIMX=BRIM.getContext('2d');
 function blendNoise(wx,wy){const P=Math.PI;return(.5*Math.sin(P*(2*wx+wy)+1.3)+.35*Math.sin(P*(wx-3*wy)+.4)+.3*Math.sin(P*(3*wx+2*wy)+2.1))/1.15}
-function blendSpr(T,q,tn,par,fr){const key=T+'|'+q.join(',')+'|'+tn+'|'+par+'|'+fr;let c=BCACHE.get(key);if(c){BCACHE.delete(key);BCACHE.set(key,c);return c}
- const W=66*RES,H=34*RES;c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+function blendSpr(T,q,tn,par,fr,res=RES){const key=T+'|'+q.join(',')+'|'+tn+'|'+par+'|'+fr+'|'+res;let c=BCACHE.get(key);if(c){BCACHE.delete(key);BCACHE.set(key,c);return c}
+ if(bBudget<=0)return null;bBudget--;
+ const W=66*res,H=34*res;c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
  const id=g.createImageData(W,H),d=id.data,rim=g.createImageData(W,H),rd=rim.data,cell=k=>q[k]/32;
  const isW=T===GT.WATER,isP=T===GT.ROAD||T===GT.DIRT||T===GT.COBBLE,px0=par&1,py0=par>>1;
- for(let py=0;py<H;py++)for(let px=0;px<W;px++){const dx=((px+.5)/RES-33)/33,dy=((py+.5)/RES-17)/17,u=(dx+dy)/2,v=(dy-dx)/2;
+ for(let py=0;py<H;py++)for(let px=0;px<W;px++){const dx=((px+.5)/res-33)/33,dy=((py+.5)/res-17)/17,u=(dx+dy)/2,v=(dy-dx)/2;
   if(Math.abs(u)>.51||Math.abs(v)>.51)continue;
   const sx=u>=0?1:-1,sy=v>=0?1:-1,a=Math.min(1,Math.abs(u)),b=Math.min(1,Math.abs(v));
   let f=(1-a)*(1-b)*cell(4)+a*(1-b)*cell(4+sx)+(1-a)*b*cell(4+sy*3)+a*b*cell(4+sx+sy*3);
@@ -324,8 +341,8 @@ function blendSpr(T,q,tn,par,fr){const key=T+'|'+q.join(',')+'|'+tn+'|'+par+'|'+
    else if(f<.5&&f>.45){const k=(f-.45)/.05;rd[o]=40;rd[o+1]=32;rd[o+2]=18;rd[o+3]=k*70|0}}
   else if(isP&&f>.47&&f<.53){const k=1-Math.abs(f-.5)/.03;rd[o]=45;rd[o+1]=32;rd[o+2]=18;rd[o+3]=Math.max(0,k)*50|0}}
  g.putImageData(id,0,0);g.globalCompositeOperation='source-in';g.drawImage(GSPR[T][tn*4+fr],-W*.05,-H*.05,W*1.1,H*1.1);
- g.globalCompositeOperation='source-over';if(isW||isP){const rc=document.createElement('canvas');rc.width=W;rc.height=H;rc.getContext('2d').putImageData(rim,0,0);g.drawImage(rc,0,0)}
- BCACHE.set(key,c);if(BCACHE.size>600)BCACHE.delete(BCACHE.keys().next().value);return c}
+ g.globalCompositeOperation='source-over';if(isW||isP){if(BRIM.width!==W||BRIM.height!==H){BRIM.width=W;BRIM.height=H}BRIMX.putImageData(rim,0,0);g.drawImage(BRIM,0,0)}
+ BCACHE.set(key,c);while(BCACHE.size>BCAP)BCACHE.delete(BCACHE.keys().next().value);return c}
 // smoothed coverage field per priority level: wide kernel turns tile staircases into curves; clamped so every tile keeps its own terrain at its center
 function blendField(m,p){const w=m.w,h=m.h,F=new Float32Array(w*h),R=2,K=[];for(let dy=-R;dy<=R;dy++)for(let dx=-R;dx<=R;dx++)K.push([dx,dy,Math.exp(-(dx*dx+dy*dy)/2.2)]);
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;if(BPRI[m.g[i]]<0)continue;let sw=0,sv=0;
@@ -849,7 +866,7 @@ const SPI={
  recall:`<path class="w" fill="#8a6a3a" d="M15 22V36H33V22L24 14Z"/><path class="k" d="M12 24L24 13L36 24M15 22V36H33V22M21 36V29H27V36M30 18V14H33V21"/><path class="k" d="M8 30C4 18 12 6 24 5C30 5 35 7 38 10M38 10l-1-5M38 10l-5 1"/><path class="t" d="M17 25h3M28 25h3M10 39H38"/>`};
 const spIcon=id=>`<svg viewBox="0 0 48 48" aria-hidden="true"><g filter="url(#inkw)">${SPI[id]||`<circle class="k" cx="24" cy="24" r="12"/>`}</g></svg>`;
 const MANA=[0,4,6,9,11];
-for(const s of SP)if(s.c>1)def('scroll_'+s.id,{n:'Scroll: '+s.n,t:'scroll',p:[0,0,40,80,150][s.c],ic:'scroll',v:'mage',sp:s.id});
+for(const s of SP)def('scroll_'+s.id,{n:'Scroll: '+s.n,t:'scroll',p:[0,20,40,80,150][s.c],ic:'scroll',v:'mage',sp:s.id});
 const WT=['Sharp','Fierce','Brutal','Mighty','Legendary'],AT=['Sturdy','Reinforced','Hardened','Fortified','Invulnerable'];
 let iid=1;
 const mkItem=(d,n=1,o={})=>Object.assign({u:iid++,d,n},o);
@@ -1477,11 +1494,20 @@ function swing(a,d){a.swT=now;faceTo(a,d);
  let hit=(as+20)/((ds+20)*2)+(isP?w.bh/100:0);hit=clamp(hit,.12,.95);
  if(isP){gain(w.sk);gain('tactics',.6)}if(d===P)gain(weap().sk,.5);
  sfx('swing',a);if(!isP&&R()<.35)voice(a,'attack');
+ if(d===P&&!isP)retaliate(a);
  if(R()>=hit)return;
  let dmg;if(isP){dmg=rint(w.dmg[0],w.dmg[1])*(1+P.sk.tactics/200+P.str/300)+w.bd}else{dmg=rint(a.def.dmg[0],a.def.dmg[1]);if(a.weak>now)dmg*=.65}
  if(d===P&&P.eq.shield){const pc=P.sk.parrying/400+.03;gain('parrying',.7);if(R()<pc){floatTxt(P,'blocked','#bcd');sfx('block',P);vxBlock(P);return}}
  const ar=d===P?armor():d.def.ar;dmg=Math.max(1,Math.round(dmg-R()*ar*.4));const bl=isP&&w.sk==='swords';if(d!==P&&d.def.ar>=15&&R()<.4)sfx('block',d);vxHit(d,bl);sfx('hit',d,{blade:bl||(!isP&&a.def&&['orc','orccap','draugr','jarl','skeleton','boneking'].includes(a.def.id))});damage(d,dmg,a)}
-function damage(e,n,src){if(e.dead)return;if(e===P&&src&&src.kind==='mob'&&!src.dead&&(!P.atk||P.atk.dead)){P.atk=src;P.war=true;buildQuick()}e.hp-=n;e.hitT=now;floatTxt(e,String(n),e===P?'#ff7a6a':'#ffe9a0');if(e===P)sfx('hurt');else if(e.hp>0&&R()<.35)voice(e,'hurt');
+// Fight back at whatever is swinging at you (hit or miss). Keeps a target you chose on purpose,
+// and keeps hitting someone already next to you; otherwise turns on the attacker.
+function retaliate(a){if(!P||P.dead||!a||a.dead||a.kind!=='mob'||a.map!==P.map||P.peaceT>now)return;
+ const cur=P.atk&&!P.atk.dead&&P.atk.map===P.map?P.atk:null;
+ if(cur===a||cur&&(cheb(P,cur)<=1||P.chase))return;
+ P.atk=a;P.war=true;log(cap(a.def.n)+' attacks you. You fight back.','sys');buildQuick()}
+// Next foe standing next to you that is attacking you (the one that swung most recently first).
+function adjacentAttacker(){let best=null;for(const e of ents)if(e.kind==='mob'&&!e.dead&&e.map===P.map&&e.target===P&&cheb(P,e)<=1&&(!best||(e.swT||0)>(best.swT||0)))best=e;return best}
+function damage(e,n,src){if(e.dead)return;if(e===P&&src)retaliate(src);e.hp-=n;e.hitT=now;floatTxt(e,String(n),e===P?'#ff7a6a':'#ffe9a0');if(e===P)sfx('hurt');else if(e.hp>0&&R()<.35)voice(e,'hurt');
  if(e.kind==='mob'&&src===P&&!e.target){e.target=P;voice(e,'aggro')}
  if(e.hp<=0)die(e,src);if(e===P)dirty=true}
 function die(e){
@@ -1591,6 +1617,7 @@ let keys={},holdMove=null,interact=null,lastRegen=0,lastMana=0,dirty=false;
 function playerTick(dt){const arrived=moveTick(P,dt);if(arrived)onArrive();if(P.dead||P.mv)return;
  if(casting&&now>=casting.until)finishCast();
  if(P.atk&&(P.atk.dead||P.atk.map!==P.map||cheb(P,P.atk)>18)){P.atk=null;P.chase=false;buildQuick()}
+ if(!P.atk&&!(P.peaceT>now)){const nx=adjacentAttacker();if(nx){P.atk=nx;P.chase=false;P.war=true;log('You turn to fight '+nx.def.n+'.','sys');buildQuick()}}
  const t=P.atk,SPD=210;
  let kd=keyDir();
  if(kd){P.path=[];interact=null;P.mine=null;if(P.chase)P.chase=false;tryStepDir(P,kd[0],kd[1],SPD);}
@@ -1615,7 +1642,7 @@ function regen(){if(P.dead)return;if(P.hp>maxHP())P.hp=maxHP();if(P.mana>maxMana
  const med=metalWorn()?0:P.sk.meditation;const mEvery=Math.max(500,4000-med*30);if(now-lastMana>mEvery){lastMana=now;if(P.mana<maxMana()){P.mana++;if(!metalWorn())gain('meditation',.35);dirty=true}}}
 
 /* ---------- NPC talk & panels ---------- */
-let openP=null,shopNpc=null,selItem=null,shopTab='buy',dollCv=null,shopInfo=null;
+let openP=null,shopNpc=null,selItem=null,shopTab='buy',dollCv=null,shopInfo=null,shopFilter=null;
 const SPDESC={heal:['Mend your wounds','Restores some of your own health: about 4–8 points, more as your Magery rises.','Yourself'],
  spark:['Small magic bolt','Shoots a crackling bolt at a creature for light damage (about 4–8, more with Magery). Cheap and quick: a great first attack spell.','A creature'],
  weaken:['Make an enemy hit softer','Saps a creature’s strength. For 30 seconds its attacks do about a third less damage.','A creature'],
@@ -1643,7 +1670,7 @@ const nearBanker=()=>{const b=ents.find(e=>e.role==='banker');return b&&P.map===
 function talk(n){faceTo(n,P);if(n.role==='townsfolk'){say(n,LORE?LORE.randomChatter(n.chat):'Walk in the sun.','#f3e3bd');n.chatT=now+15000;n.wander=now+4000;return}say(n,n.greet,'#ffe08a');if(n.role==='banker')openPanel('bank');else{shopNpc=n;shopTab='buy';shopInfo=null;openPanel('shop')}}
 const STOCK={smith:['pickaxe','smithhammer','ingot','dagger','katana','broadsword','longsword','axe','club','mace','hammer','buckler','heater','lcap','ltunic','llegs','lgloves','coif','ctunic','clegs','rgloves','phelm','pchest','plegs','pgloves'],
  tailor:['shirt','fshirt','pants','skirt','kilt','robe','cloak','boots','shoes','sandals','what','fhat','shat','bandana','dyetub'],
- mage:['book','staff',...REAGS.map(r=>r[0]),'mpot',...SP.filter(s=>s.c>1).map(s=>'scroll_'+s.id)],
+ mage:['book','staff',...REAGS.map(r=>r[0]),'mpot',...SP.map(s=>'scroll_'+s.id)],
  healer:['bandage','hpot'],inn:['bread','apple','cheese','mead']};
 const BUYS={smith:['weapon','armor','gem','res'],tailor:['cloth','gem'],mage:['reag','scroll','potion','gem','book'],healer:['potion','bandage','gem'],inn:['food','gem']};
 const totalGold=()=>count(P.pack,'gold')+count(P.bank,'gold');
@@ -1651,13 +1678,13 @@ function pay(n){if(totalGold()<n)return false;const a=Math.min(n,count(P.pack,'g
 const panel=$('#panel'),pbody=$('#pbody');
 function nearCorpses(c){return ents.filter(o=>o.kind==='corpse'&&o.map===c.map&&cheb(o,c)<=1&&cheb(P,o)<=2).sort((a,b)=>(b.items.length>0)-(a.items.length>0)||a.id-b.id)}
 function openPanel(k,arg){openP=k;selItem=null;if(k==='corpse')panel.corpse=arg;panel.classList.toggle('left',k==='pack');panel.classList.toggle('wide',k==='map');panel.classList.add('open');refresh()}
-function closePanel(){openP=null;panel.classList.remove('open');shopNpc=null}
+function closePanel(){openP=null;panel.classList.remove('open');shopNpc=null;shopFilter=null;sfSync()}
 $('#pclose').onclick=closePanel;
 const slotHTML=(it,src,i)=>`<div class="slot${selItem&&selItem.it===it?' sel':''}" data-a="sel" data-src="${src}" data-i="${i}" title="${esc(iname(it))}"${rarity(it)?` style="box-shadow:inset 0 0 0 2px ${RCOL[rarity(it)]};background:${RCOL[rarity(it)]}22"`:''}><img alt="" src="${icon(it)}">${ID[it.d].stack&&it.n>1?`<span class="q">${it.n}</span>`:''}</div>`;
 function itemDesc(it){const d=ID[it.d];let s=[];if(d.dmg){const b=(it.m?it.m.tier*2+(it.m.tier>3?2:0):0)+(it.ex?2:0);s.push(`Damage ${d.dmg[0]+b}–${d.dmg[1]+b}`,`Speed ${(d.spd/1000).toFixed(1)}s`,SKN[d.sk]);if(it.m&&it.m.hit)s.push(`+${it.m.hit}% to hit`);if(d.two)s.push('Two-handed')}
  if(d.ar)s.push(`Armor ${d.ar+(it.m?it.m.tier:0)+(it.ex?2:0)}`);if(it.d==='ore')s.push('Smelt it at the smithy forge');if(it.d==='ingot')s.push("Use a smith's hammer at the smithy to craft");if(it.d==='pickaxe')s.push('Tap a rock to mine ore');if(d.metal)s.push('Metal: blocks meditation');if(d.t==='cloth')s.push('Color: '+hueName(hueOf(it)));if(d.t==='reag')s.push('Spell reagent');if(d.t==='scroll')s.push('Teaches '+SPM[d.sp].n+' (circle '+SPM[d.sp].c+'): '+SPDESC[d.sp][1]);if(d.bless)s.push('Blessed: kept on death');if(it.un)s.push(LW('uniques.frostbite.desc','A legendary blade'));
  s.push('Worth about '+ival(it)+' gold');return s.join(' · ')}
-function refresh(){updHUD();if(!openP)return;const T=$('#ptitle');let h='';
+function refresh(){updHUD();sfSync();if(!openP)return;const T=$('#ptitle');let h='';
  if(openP==='pack'){T.textContent='Backpack';const g=count(P.pack,'gold');h+=`<div class="muted">Gold in pack: <b>${g}</b> · Bank: <b>${count(P.bank,'gold')}</b> · ${P.pack.length} items</div><div class="grid" style="margin-top:8px">${P.pack.map((it,i)=>slotHTML(it,'pack',i)).join('')||'<div class="muted">Empty</div>'}</div>`;
   if(selItem&&selItem.src==='pack'){const it=selItem.it,d=ID[it.d];h+=`<div class="detail"><b style="color:${rarity(it)?shade(RCOL[rarity(it)],-.35):'inherit'}">${esc(iname(it))}</b>${rarity(it)?` <span class="muted">${RNAME[rarity(it)]}</span>`:''}<div class="muted">${esc(itemDesc(it))}</div><div class="acts">${d.slot?'<button class="btn sm" data-a="equip">Equip</button>':''}${(['potion','bandage','food','scroll','tool'].includes(d.t)||it.d==='ore')?'<button class="btn sm" data-a="use">Use</button>':''}${nearBanker()?'<button class="btn sm" data-a="dep">Deposit</button>':''}<button class="btn sm" data-a="drop">Discard</button></div></div>`}}
  else if(openP==='doll'){T.textContent=P.name;h+=`<canvas id="doll" width="320" height="380" style="width:160px;height:190px;display:block;margin:0 auto;border-radius:10px;background:radial-gradient(ellipse at 50% 80%,#c9b483,#e9dab3)"></canvas>
@@ -1672,13 +1699,16 @@ function refresh(){updHUD();if(!openP)return;const T=$('#ptitle');let h='';
  else if(openP==='bank'){T.textContent='Bank Box';h+=`<div class="muted">Bank gold: <b>${count(P.bank,'gold')}</b> · Pack gold: <b>${count(P.pack,'gold')}</b></div><div class="acts" style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0"><button class="btn sm" data-a="depg">Deposit all gold</button><button class="btn sm" data-a="wd" data-n="100">Withdraw 100</button><button class="btn sm" data-a="wd" data-n="all">Withdraw all</button></div>
   <h3>Bank box (tap to take)</h3><div class="grid">${P.bank.filter(i=>i.d!=='gold').map(it=>slotHTML(it,'bank',P.bank.indexOf(it))).join('')||'<div class="muted">Empty</div>'}</div><h3>Backpack (tap to store)</h3><div class="grid">${P.pack.filter(i=>i.d!=='gold').map(it=>slotHTML(it,'pack',P.pack.indexOf(it))).join('')}</div>`}
  else if(openP==='shop'&&shopNpc){const n=shopNpc;T.textContent=n.name+' '+n.title;h+=`<div class="tabs"><button class="btn sm${shopTab==='buy'?' on':''}" data-a="tab" data-t="buy">Buy</button><button class="btn sm${shopTab==='sell'?' on':''}" data-a="tab" data-t="sell">Sell</button><span class="muted" style="align-self:center">Your gold: <b>${totalGold()}</b></span></div>`;
-  if(shopTab==='buy')h+='<div class="muted" style="margin-bottom:4px">Tap any item to see what it does.</div>'+STOCK[n.role].map(d=>{const it={d,n:1},df=ID[d];return`<div class="row2" data-a="info" data-d="${d}" style="cursor:pointer${shopInfo===d?';background:rgba(176,122,26,.15)':''}"><img alt="" src="${icon(it)}"><div class="grow">${esc(df.n)}${df.t==='scroll'&&P.spells.includes(df.sp)?' <span class="muted">(known)</span>':''}<div class="muted">${esc(df.t==='scroll'?SPDESC[df.sp][0]+' · circle '+SPM[df.sp].c:itemDesc(it).split(' · Worth')[0])}</div></div><span class="pr">${ID[d].p}g</span><button class="btn sm" data-a="buy" data-d="${d}" data-n="1">Buy</button>${ID[d].stack?`<button class="btn sm" data-a="buy" data-d="${d}" data-n="10">×10</button>`:''}</div>${shopInfo===d?itemInfo(d):''}`}).join('');
+  if(shopTab==='buy'){const F=shopFilter&&n.role==='mage'?SPM[shopFilter]:null;
+   const row=(d,have)=>{const it={d,n:1},df=ID[d];return`<div class="row2" data-a="info" data-d="${d}" style="cursor:pointer${shopInfo===d?';background:rgba(176,122,26,.15)':''}"><img alt="" src="${icon(it)}"><div class="grow">${esc(df.n)}${df.t==='scroll'&&P.spells.includes(df.sp)?' <span class="muted">(known)</span>':''}<div class="muted">${have?`You have ${count(P.pack,d)}`:esc(df.t==='scroll'?SPDESC[df.sp][0]+' · circle '+SPM[df.sp].c:itemDesc(it).split(' · Worth')[0])}</div></div><span class="pr">${ID[d].p}g</span><button class="btn sm" data-a="buy" data-d="${d}" data-n="1">Buy</button>${ID[d].stack?`<button class="btn sm" data-a="buy" data-d="${d}" data-n="10">×10</button>`:''}</div>${shopInfo===d?itemInfo(d):''}`};
+   if(F)h+=`<div class="sfsec"><div class="sfhd">${spIcon(F.id)}<b>${esc(F.n)}</b><span class="muted">· circle ${F.c} · one of each per cast</span></div>${F.r.map(d=>row(d,true)).join('')}</div>`;
+   h+='<div class="muted" style="margin-bottom:4px">'+(F?'Everything else. ':'')+'Tap any item to see what it does.</div>'+STOCK[n.role].filter(d=>!F||!F.r.includes(d)).map(d=>row(d,false)).join('')}
   else{const L=P.pack.filter(it=>BUYS[n.role].includes(ID[it.d].t)&&!ID[it.d].bless);h+=L.map(it=>`<div class="row2"><img alt="" src="${icon(it)}"><div class="grow">${esc(iname(it))}</div><span class="pr">${Math.max(1,Math.floor(ival(it)/2))*(ID[it.d].stack?1:1)}g${ID[it.d].stack?' ea':''}</span><button class="btn sm" data-a="sell" data-u="${it.u}">Sell${ID[it.d].stack&&it.n>1?' all':''}</button></div>`).join('')||'<div class="muted">You have nothing this shop wants. '+esc(n.name)+' buys '+BUYS[n.role].join(', ')+'.</div>'}}
  else if(openP==='corpse'){const c=panel.corpse;if(!c||!ents.includes(c)){closePanel();return}T.textContent=cap(c.name);const pile=nearCorpses(c);if(pile.length>1)h+=`<div class="muted">${pile.length} bodies lie here:</div><div class="tabs" style="margin-top:4px">${pile.map(o=>`<button class="btn sm${o===c?' on':''}" data-a="corpsesw" data-id="${o.id}">${esc(cap(o.name.replace('the remains of ','')))} (${o.items.length})</button>`).join('')}</div>`;h+=c.items.length?`<button class="btn sm gold" data-a="lootall">Take all</button><div class="grid" style="margin-top:8px">${c.items.map((it,i)=>slotHTML(it,'corpse',i)).join('')}</div>`:'<div class="muted">Nothing remains.</div>'}
  else if(openP==='dye'){T.textContent='Dye Tub';const L=[...Object.values(P.eq),...P.pack].filter(it=>ID[it.d].t==='cloth');
   h+=`<div class="muted">Pick a color, then tap a piece of clothing to dye it.</div><div class="swrow" style="margin:8px 0">${HUES.map((c,i)=>`<div class="sw${(panel.hue||0)===i?' sel':''}" data-a="hue" data-i="${i}" title="${c[0]}" style="background:${c[1]}"></div>`).join('')}</div>${L.map(it=>`<div class="row2" data-a="dyeit" data-u="${it.u}" style="cursor:pointer"><img alt="" src="${icon(it)}"><div class="grow">${esc(iname(it))}</div></div>`).join('')}`}
  else if(openP==='craft'){T.textContent='Blacksmithing';h+=`<div class="muted">Skill ${P.sk.blacksmith.toFixed(1)} · Ingots: <b>${count(P.pack,'ingot')}</b>. Failing wastes half the metal; masters sometimes make exceptional pieces.</div>`+RECIPES.map(([d,ing,min])=>{const c=craftCh(min),ok=c>0&&count(P.pack,'ingot')>=ing;return`<div class="row2"><img alt="" src="${icon({d,n:1})}"><div class="grow">${esc(ID[d].n)}<div class="muted">${ing} ingots · ${Math.round(c*100)}% success</div></div><button class="btn sm" data-a="make" data-d="${d}"${ok?'':' disabled style="opacity:.45"'}>Make</button></div>`}).join('')}
- else if(openP==='menu'){T.textContent='Menu';h+=`<div class="muted" style="text-align:right;font-size:12px">Veslandia v${GAME_VERSION}${LORE?' · Lore v'+LORE.LORE_VERSION:''}</div><h3>How to play</h3><div class="muted">Move with the joystick (lower left), by tapping the ground, or by holding your finger down. To fight, tap a monster or press the red Attack button; press it again to switch targets. If something hits you, you fight back automatically. Pinch (or scroll) to zoom. Tap a creature to attack it. Tap the bag (top left) for your backpack, the small map beside it for the full map, and your portrait (top right) for your paperdoll; when casting Heal, tap your portrait to heal yourself. Tap a shopkeeper to trade, the banker for your bank box, and a corpse to loot it. On a computer you can also use WASD or the arrow keys; 1–4 cast pinned spells, B bandage, Tab or Escape stops fighting. Stand next to a corpse and press Loot (or tap anywhere near it) to search it. A full day passes every 16 minutes; at night the lanterns are lit.</div>
+ else if(openP==='menu'){T.textContent='Menu';h+=`<div class="muted" style="text-align:right;font-size:12px">Veslandia v${GAME_VERSION}${LORE?' · Lore v'+LORE.LORE_VERSION:''}</div><h3>How to play</h3><div class="muted">Move with the joystick (lower left), by tapping the ground, or by holding your finger down. To fight, tap a monster or press the red Attack button; press it again to switch targets. If something swings at you, you fight back automatically, and turn to the next attacker when one falls. Pinch (or scroll) to zoom. Tap a creature to attack it. Tap the bag (top left) for your backpack, the small map beside it for the full map, and your portrait (top right) for your paperdoll; when casting Heal, tap your portrait to heal yourself. Tap a shopkeeper to trade, the banker for your bank box, and a corpse to loot it. On a computer you can also use WASD or the arrow keys; 1–4 cast pinned spells, B bandage, Tab or Escape stops fighting. Stand next to a corpse and press Loot (or tap anywhere near it) to search it. A full day passes every 16 minutes; at night the lanterns are lit.</div>
   <h3>Sound</h3><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn sm${AUD.on?' on':''}" data-a="snd">${AUD.on?'Sound on':'Sound off'}</button><label class="muted">Effects <input type="range" id="vsfx" min="0" max="1" step="0.05" value="${AUD.sfx}"></label><label class="muted">Nature <input type="range" id="vamb" min="0" max="1" step="0.05" value="${AUD.amb}"></label></div>
   <h3>Controller</h3><div class="muted">Connect an Xbox or other Bluetooth controller in your iPad's settings, then press any button. Left stick moves · A attack, talk or loot · B bandage or cancel · X/Y cast pinned spells 1–2 · LT spell 3 · RT heal potion · LB/RB switch target · Start menu · View map.</div><h3>Map on screen</h3><button class="btn sm${MM.on?' on':''}" data-a="mmap">${MM.on?'Hide map on screen':'Show map on screen'}</button><h3>Joystick</h3><button class="btn sm" data-a="joy">${joyEl.classList.contains('off')?'Show joystick':'Hide joystick'}</button><div class="muted" style="display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;margin-top:8px"><span>From left</span><input type="range" id="jx" min="0" max="300" value="${JOY.x}"><span>From bottom</span><input type="range" id="jy" min="0" max="500" value="${JOY.y}"><span>Size</span><input type="range" id="js" min="90" max="220" value="${JOY.size}"></div><button class="btn sm" data-a="joyreset" style="margin-top:6px">Reset joystick</button>
   <h3>Zoom</h3><div style="display:flex;gap:6px"><button class="btn sm" data-a="zoom" data-z="-1">Zoom out</button><button class="btn sm" data-a="zoom" data-z="1">Zoom in</button></div>
@@ -1756,7 +1786,7 @@ function buildQuick(){const q=$('#quick');q.innerHTML=`${lootNear?'<button class
  if($('#qstop'))$('#qstop').onclick=stopFight;if($('#qloot'))$('#qloot').onclick=()=>{if(lootNear)openPanel('corpse',lootNear)};$('#qatk').onclick=()=>attackNearest(true);$('#qband').onclick=()=>{const it=P.pack.find(i=>i.d==='bandage');if(it)useItem(it);else log('You have no bandages.','bad')};
  $('#qpot').onclick=()=>{const it=P.pack.find(i=>i.d==='hpot');if(it)useItem(it);else log('You have no heal potions.','bad')};
  pn.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>cast(b.dataset.q))}
-function stopFight(){if(!P)return;P.atk=null;P.chase=false;P.path=[];log('You stop fighting.','sys');buildQuick()}
+function stopFight(){if(!P)return;P.atk=null;P.chase=false;P.path=[];P.peaceT=now+2500;log('You stop fighting.','sys');buildQuick()}
 const toggleWar=stopFight;let lootNear=null;
 function lootCheck(){if(!P)return;let best=null,bd=9;for(const e of ents)if(e.kind==='corpse'&&e.map===P.map&&e.items.length){const d=cheb(P,e);if(d<=1&&d<bd){bd=d;best=e}}if(best!==lootNear){lootNear=best;buildQuick()}}
 function cloudAt(sx,sy){let best=null,bd=1e9;for(const e of ents){if(e.kind!=='corpse'||e.map!==P.map||!e.items.length)continue;const[ex,ey]=proj(e.rx,e.ry),cy=ey-10*Z-3*VX.s,d=Math.hypot((sx-ex)*.8,sy-cy);if(d<Math.max(40,14*VX.s)&&d<bd){bd=d;best=e}}return best}
@@ -1766,6 +1796,27 @@ function attackNearest(cycle){if(!P||P.dead)return;const L=foes();if(!L.length){
  let t=L[0];if(cycle&&P.atk&&L.length>1){const i=L.indexOf(P.atk);if(i>=0)t=L[(i+1)%L.length]}
  attackEnt(t)}
 function attackEnt(t){if(P.atk!==t){log('You attack '+t.def.n+'.','sys');sfx('ui')}P.atk=t;P.chase=true;interact=null;P.path=[];P.mine=null;if(!P.war)P.war=true;buildQuick()}
+/* ---------- spell filter for the mage's shop ---------- */
+const SFB=document.createElement('div');SFB.id='sfb';SFB.innerHTML='<div id="sfwheel"></div><button id="sfbtn" aria-label="Show reagents for a spell"><img alt=""></button><div id="sfx" role="button" aria-label="Clear spell filter">×</div>';document.body.appendChild(SFB);
+function sfSync(){const on=!!P&&!P.dead&&openP==='shop'&&!!shopNpc&&shopNpc.role==='mage'&&shopTab==='buy';
+ SFB.classList.toggle('on',on);SFB.classList.toggle('filt',on&&!!shopFilter);if(!on){SFB.classList.remove('open');panel.classList.remove('sfpad');return}
+ const im=SFB.querySelector('img');if(!im.src)im.src=icon({d:'book',n:1});
+ const phone=innerWidth<=600&&innerHeight>innerWidth;SFB.classList.toggle('phone',phone);panel.classList.toggle('sfpad',!phone);
+ requestAnimationFrame(sfPlace)}
+// Phone held upright: bottom-centre of the screen, just above the action buttons. Otherwise: bottom-centre of the shop window.
+function sfPlace(){if(!SFB.classList.contains('on'))return;let x,y;if(SFB.classList.contains('phone')){const b=$('#bar').getBoundingClientRect();x=innerWidth/2;y=b.top-40}else{const r=panel.getBoundingClientRect();x=r.left+r.width/2;y=r.bottom-44}SFB.style.left=x+'px';SFB.style.top=y+'px'}
+function sfOpen(){sfPlace();const W=SFB.querySelector('#sfwheel'),s=innerWidth<=600?34:44,maxR=Math.max(120,Math.min(210,innerWidth/2-s/2-4,parseFloat(SFB.style.top)-s/2-6)),R0=Math.max(s*1.75,Math.min(70,maxR*.36)),DR=(maxR-R0)/3;let h='';
+ for(let c=1;c<=4;c++){const L=SP.filter(x=>x.c===c),r=R0+(c-1)*DR,band=r+s*.62,d=(c-1)*70;
+  h+=`<div class="sfband" style="--r:${band.toFixed(1)}px;--d:${d}ms;z-index:${5-c}"><b>${['I','II','III','IV'][c-1]}</b></div>`;
+  L.forEach((x,i)=>{const a=Math.PI*(1+(i+1)/(L.length+1));h+=`<button class="sfsp${P.spells.includes(x.id)?'':' unk'}" data-sp="${x.id}" title="${esc(x.n)}" aria-label="${esc(x.n)}" style="--x:${(Math.cos(a)*r).toFixed(1)}px;--y:${(Math.sin(a)*r).toFixed(1)}px;--d:${d+i*25}ms;z-index:${10+c}">${spIcon(x.id)}</button>`})}
+ W.innerHTML=h;SFB.classList.remove('snap');void W.offsetWidth;SFB.classList.add('open');sfx('ui')}
+function sfClose(snap){if(!SFB.classList.contains('open'))return;if(snap){SFB.classList.add('snap');SFB.classList.remove('open');requestAnimationFrame(()=>requestAnimationFrame(()=>SFB.classList.remove('snap')))}else SFB.classList.remove('open')}
+SFB.addEventListener('click',e=>{const sp=e.target.closest('.sfsp');
+ if(sp){sfClose(true);shopFilter=sp.dataset.sp;shopInfo=null;sfx('ui');refresh();pbody.scrollTop=0;return}
+ if(e.target.closest('#sfx')){shopFilter=null;sfx('ui');refresh();return}
+ if(e.target.closest('#sfbtn'))SFB.classList.contains('open')?sfClose(false):sfOpen()});
+addEventListener('pointerdown',e=>{if(SFB.classList.contains('open')&&!SFB.contains(e.target))sfClose(false)},true);
+addEventListener('resize',()=>{sfClose(true);sfSync()});
 let toastT=0;function toast(t,ms=3500){const el=$('#toast');el.textContent=t;el.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>el.style.display='none',ms)}
 let hudKey='',mdollKey='';
 function updHUD(){if(!P)return;if(pinCaster!==(hasBook()||P.spells.length>0))buildQuick();const dk=JSON.stringify(P.eq)+JSON.stringify(P.look),k=[P.name,P.hp,maxHP(),P.mana,maxMana(),count(P.pack,'gold'),P.war,P.prot>now,SUN.label,P.map,dk,openP].join('|');if(k===hudKey)return;hudKey=k;
@@ -1823,7 +1874,7 @@ cv.addEventListener('pointerup',endPtr);cv.addEventListener('pointercancel',e=>{
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;const k=e.key.length===1?e.key.toLowerCase():e.key;keys[k]=true;
  if(!P||$('#title').style.display!=='none')return;
- if(k==='Tab'){e.preventDefault();stopFight()}else if(k==='Escape'){if(targeting){targeting=null;updCast()}else if(openP)closePanel();else if(P.atk)stopFight()}
+ if(k==='Escape'&&SFB.classList.contains('open')){sfClose(false);return}if(k==='Tab'){e.preventDefault();stopFight()}else if(k==='Escape'){if(targeting){targeting=null;updCast()}else if(openP)closePanel();else if(P.atk)stopFight()}
  else if(k==='i')openP==='pack'?closePanel():openPanel('pack');else if(k==='p')openP==='doll'?closePanel():openPanel('doll');else if(k==='k')openP==='skills'?closePanel():openPanel('skills');else if(k==='m')openP==='map'?closePanel():openPanel('map');
  else if(k==='b'){const it=P.pack.find(i=>i.d==='bandage');if(it)useItem(it)}else if(/^[1-4]$/.test(k)&&P.pins[+k-1])cast(P.pins[+k-1]);
  if(k.startsWith('Arrow'))e.preventDefault()});
@@ -1854,7 +1905,7 @@ const LC={spark:[255,190,60],fire:[255,120,30],frost:[90,180,255],shadow:[170,70
 const SCHOOL={heal:'heal',gheal:'gold',spark:'spark',fireball:'fire',lightning:'bolt',harm:'frost',weaken:'violet',food:'gold',protect:'gold',teleport:'violet',recall:'violet'};
 const VX={s:3,w:0,h:0,L:null,parts:[],eff:[],acc:0,trees:[],flash:0,snow:0};
 function vxLayer(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');const id=g.createImageData(w,h);return{c,g,id,u:new Uint32Array(id.data.buffer)}}
-function vxSize(){const s=Math.max(2,Math.round(2.4*Z)),w=Math.ceil(VW/s)+2,h=Math.ceil(VH/s)+2;if(VX.L&&VX.s===s&&VX.w===w&&VX.h===h)return;VX.s=s;VX.w=w;VX.h=h;VX.L={b:vxLayer(w,h),f:vxLayer(w,h),lb:vxLayer(w,h),lf:vxLayer(w,h)}}
+function vxSize(){const s=Math.max(2,Math.round(2.4*Z/zoomMul),Math.round(2.4*Z)),w=Math.ceil(VW/s)+2,h=Math.ceil(VH/s)+2;if(VX.L&&VX.s===s&&VX.w===w&&VX.h===h)return;VX.s=s;VX.w=w;VX.h=h;VX.L={b:vxLayer(w,h),f:vxLayer(w,h),lb:vxLayer(w,h),lf:vxLayer(w,h)}}
 const vxP=(wx,wy,z=0)=>{const[sx,sy]=proj(wx,wy);return[Math.round(sx/VX.s),Math.round((sy-z*Z)/VX.s)]};
 const vzz=z=>z*Z/VX.s;
 function px(L,x,y,c){x=Math.round(x);y=Math.round(y);if(x<0||y<0||x>=VX.w||y>=VX.h)return;VX.L[L].u[y*VX.w+x]=c}
@@ -2053,13 +2104,13 @@ function render(){
  const cs=[unproj(0,0),unproj(VW,0),unproj(0,VH),unproj(VW,VH)];
  const x0=Math.max(0,Math.min(...cs.map(c=>c.x))-2),x1=Math.min(m.w-1,Math.max(...cs.map(c=>c.x))+5),y0=Math.max(0,Math.min(...cs.map(c=>c.y))-2),y1=Math.min(m.h-1,Math.max(...cs.map(c=>c.y))+5);
  const wf=(now/420|0)%4,TWZ=66*Z,THZ=34*Z,gw=32*Z,gh=16*Z,night=SUN.amb>.3&&!m.dark;
- const list=[],decs=[],vis=[],ovs=[];
+ const list=[],decs=[],vis=[],ovs=[],bres=TWZ*DPR>90?2:1;bBudget=32;
  if(!m.bb)buildBlend(m);
  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const sx=(x-y)*gw+OX,sy=(x+y)*gh+OY;if(sx<-90||sx>VW+90||sy<-60||sy>VH+160)continue;const i=y*m.w+x,t=m.g[i];
   if(m.hide&&m.hide[i])continue;
-  if(sy<VH+30){const bt=m.bb[i],tn=m.tn[i],wfr=(wf+x+y)%4;if(bt===255)cx.drawImage(GSPR[t][tn*4+(t===GT.WATER?wfr:m.v[i]&3)],sx-33*Z,sy-17*Z,TWZ,THZ);else{cx.drawImage(GSPR[bt][tn*4+(bt===GT.WATER?wfr:m.v[i]&3)],sx-33*Z,sy-17*Z,TWZ,THZ);const L=m.bl[i];for(let k=0;k<L.length;k+=2){const T=L[k];ovs.push(blendSpr(T,L[k+1],tn,0,T===GT.WATER?wfr:0),sx-33*Z,sy-17*Z)}}if(m.dec[i])decs.push([m.dec[i],sx,sy])}
+  if(sy<VH+30){const bt=m.bb[i],tn=m.tn[i],wfr=(wf+x+y)%4;if(bt===255)cx.drawImage(GSPR[t][tn*4+(t===GT.WATER?wfr:m.v[i]&3)],sx-33*Z,sy-17*Z,TWZ,THZ);else{cx.drawImage(GSPR[bt][tn*4+(bt===GT.WATER?wfr:m.v[i]&3)],sx-33*Z,sy-17*Z,TWZ,THZ);const L=m.bl[i];for(let k=0;k<L.length;k+=2){const T=L[k];ovs.push(blendSpr(T,L[k+1],tn,0,T===GT.WATER?wfr:0,bres),sx-33*Z,sy-17*Z)}}if(m.dec[i])decs.push([m.dec[i],sx,sy])}
   if(m.o[i])list.push({k:x+y,x,y,o:m.o[i],v:m.v[i],sx,sy})}
- for(let k=0;k<ovs.length;k+=3)cx.drawImage(ovs[k],ovs[k+1],ovs[k+2],TWZ,THZ);
+ for(let k=0;k<ovs.length;k+=3)if(ovs[k])cx.drawImage(ovs[k],ovs[k+1],ovs[k+2],TWZ,THZ);
  for(const[d,sx,sy]of decs){const s=DECO[d>>2][d&3];cx.drawImage(s.img,sx-s.ax*Z,sy-s.ay*Z,s.w*Z,s.h*Z)}
  for(const f of fx)if(f.k==='ring'&&f.map===P.map){const[sx,sy]=proj(f.x,f.y),p=(now-f.t0)/f.dur;cx.strokeStyle=`rgba(255,230,140,${1-p})`;cx.lineWidth=2;cx.beginPath();cx.ellipse(sx,sy,(8+p*12)*Z,(4+p*6)*Z,0,0,7);cx.stroke()}
  const bl=m.blds.filter(b=>b.x1>=x0-3&&b.x0<=x1+3&&b.y1>=y0-3&&b.y0<=y1+3);
@@ -2121,11 +2172,11 @@ function render(){
  if(!m.dark&&SUN.warm>.02){cx.fillStyle=`rgba(255,140,60,${(SUN.warm*.16).toFixed(3)})`;cx.fillRect(0,0,VW,VH)}
  const amb=m.dark?.9:SUN.amb;
  if(amb>.02){dkx.setTransform(1,0,0,1,0,0);dkx.globalCompositeOperation='source-over';dkx.clearRect(0,0,dk.width,dk.height);dkx.fillStyle=m.dark?`rgba(0,0,0,${amb})`:`rgba(10,16,42,${amb})`;dkx.fillRect(0,0,dk.width,dk.height);dkx.globalCompositeOperation='destination-out';
-  const lr=(rx,ry,r,s=1)=>{const g=dkx.createRadialGradient(rx*DPR,ry*DPR,0,rx*DPR,ry*DPR,r*DPR);g.addColorStop(0,`rgba(0,0,0,${s})`);g.addColorStop(.5,`rgba(0,0,0,${s*.8})`);g.addColorStop(1,'rgba(0,0,0,0)');dkx.fillStyle=g;dkx.beginPath();dkx.arc(rx*DPR,ry*DPR,r*DPR,0,7);dkx.fill()};
+  const DS=DPR*LDS,lr=(rx,ry,r,s=1)=>{const g=dkx.createRadialGradient(rx*DS,ry*DS,0,rx*DS,ry*DS,r*DS);g.addColorStop(0,`rgba(0,0,0,${s})`);g.addColorStop(.5,`rgba(0,0,0,${s*.8})`);g.addColorStop(1,'rgba(0,0,0,0)');dkx.fillStyle=g;dkx.beginPath();dkx.arc(rx*DS,ry*DS,r*DS,0,7);dkx.fill()};
   const warmL=[];lr(psx,psy-20*Z,(m.dark?300:240)*Z);
   for(const L of m.lights){if(L.x<x0-4||L.x>x1+4||L.y<y0-4||L.y>y1+4)continue;const[sx,sy]=proj(L.x,L.y);const fl=L.fire?1+Math.sin(now/110+L.x)*.05+Math.sin(now/47+L.y)*.03:1;const r=L.r*Z*fl;const yy=sy-(L.lamp?38:L.fire?20:20)*Z;lr(sx,yy,r,L.win?.75:1);warmL.push([sx,yy,r])}
   for(const f of fx)if(f.k==='proj'&&f.map===P.map){const p=(now-f.t0)/f.dur,[sx,sy]=proj(f.x0+(f.e.rx-f.x0)*p,f.y0+(f.e.ry-f.y0)*p);lr(sx,sy-28*Z,90*Z)}
-  cx.save();cx.setTransform(1,0,0,1,0,0);cx.drawImage(dk,0,0);cx.restore();
+  cx.save();cx.setTransform(1,0,0,1,0,0);cx.drawImage(dk,0,0,cv.width,cv.height);cx.restore();
   cx.save();cx.globalCompositeOperation='lighter';for(const[sx,sy,r]of warmL){const g=cx.createRadialGradient(sx,sy,0,sx,sy,r*.7);g.addColorStop(0,`rgba(255,150,60,${(.16*Math.min(1,amb*1.6)).toFixed(3)})`);g.addColorStop(1,'rgba(255,150,60,0)');cx.fillStyle=g;cx.beginPath();cx.arc(sx,sy,r*.7,0,7);cx.fill()}cx.restore()}
  vxFront();
  for(const l of labels)label(...l);
@@ -2305,7 +2356,7 @@ function startGame(fresh){document.body.classList.toggle('mmon',MM.on);document.
  if(fresh){log(LWf('messages.welcome',{name:P.name},'Welcome, {name}.'),'loot');if(LW('messages.townSafe'))log(LW('messages.townSafe'),'sys');setTimeout(()=>toast('To fight: tap a monster, or press the red Attack button. Move with the joystick, by tapping the ground, or with a controller.',7000),1200);const h=ents.find(e=>e.role==='healer');if(LW('messages.healerWelcome'))say(h,LW('messages.healerWelcome'),'#ffe08a')}
  else log(LWf('messages.welcomeBack',{name:P.name},'Welcome back, {name}.'),'loot')}
 initSpawns();showTitle(false);requestAnimationFrame(loop);
-window.__V={talk:n=>talk(n),attackEnt:e=>attackEnt(e),now:()=>now,step:ms=>{now+=ms;frameDt=ms;for(const f of fx)0;render()},fxPush:o=>fx.push(o),vx:{vxImpact,vxHit,vxBolt,vxHeal,vxRune,vxBeam,vxDeath,vxBlock,vxPuff,VX},get stick(){return stick},drawHuman,drawMob,MD,zoom:z=>{zoomMul=z;setZoom()},proj:(x,y)=>proj(x,y),useItem:it=>useItem(it),setTod:f=>{clockOff=f*DAYLEN-performance.now()},get P(){return P},ents:()=>ents,MAPS,tap,openPanel,cast,ID,genLoot};
+window.__V={hurtE:(e,n,s)=>damage(e,n,s),talk:n=>talk(n),attackEnt:e=>attackEnt(e),now:()=>now,step:ms=>{now+=ms;frameDt=ms;for(const f of fx)0;render()},fxPush:o=>fx.push(o),vx:{vxImpact,vxHit,vxBolt,vxHeal,vxRune,vxBeam,vxDeath,vxBlock,vxPuff,VX},get stick(){return stick},drawHuman,drawMob,MD,zoom:z=>{zoomMul=z;setZoom()},proj:(x,y)=>proj(x,y),useItem:it=>useItem(it),setTod:f=>{clockOff=f*DAYLEN-performance.now()},get P(){return P},ents:()=>ents,MAPS,tap,openPanel,cast,ID,genLoot};
 }
 </script>
 </body>
