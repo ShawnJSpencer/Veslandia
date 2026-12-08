@@ -42,7 +42,9 @@ statues, banners, posters or NPC chatter should stay consistent with it.
 - `index.html` loads `lore.js`; inside the main script it is `LORE` (or `window.VESLANDIA_LORE`).
 - Need new lines? Add them to `lore.js` (and to LORE.md if they change the story), never inline.
 - Available data: `LORE.statues`, `LORE.banners` (with colors), `LORE.posters`, `LORE.chatter[role]`,
-  `LORE.randomChatter(role)`, `LORE.sayings`, `LORE.randomSaying()`.
+  `LORE.randomChatter(role)`, `LORE.sayings`, `LORE.randomSaying()`,
+  `LORE.names` + `LORE.randomName(body, rnd)` (body `'f'`/`'m'`), `LORE.world.roleTitles`.
+- **Any role can be held by anyone** (LORE.md section 15). Never tie a job to a gender in new towns.
 - Items marked `hidden: true` are reserved for later story events. Don't place them in the world yet.
 - Always guard for `LORE` being null so the game still runs if `lore.js` fails to load.
 - Lore has its own version: `LORE_VERSION` in `lore.js` and the header of LORE.md. Bump both together

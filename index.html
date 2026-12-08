@@ -132,8 +132,84 @@ h3:first-child{margin-top:0}
 textarea{width:100%;min-height:90px;font:13px/1.3 ui-monospace,monospace;border-radius:8px;border:1px solid #8a6a3a;background:#fffaf0;padding:6px;user-select:text}
 input[type=text]{font:inherit;font-size:17px;padding:8px 10px;border-radius:8px;border:2px solid #5a3a22;background:#fffaf0;width:100%}
 #title{position:fixed;inset:0;z-index:20;display:flex;align-items:safe center;justify-content:center;background:radial-gradient(ellipse at 50% 30%,#3e5a2c,#141c10 70%);overflow:auto;padding:16px}
+#title.welcome{background:radial-gradient(ellipse at 50% 45%,transparent 35%,rgba(10,8,4,.55) 100%);backdrop-filter:blur(1.5px)}
+body.welcomeon #hud,body.welcomeon #bag,body.welcomeon #mm,body.welcomeon #bar,body.welcomeon #joy,body.welcomeon #journal,body.welcomeon #tgt,body.welcomeon #cast,body.welcomeon #toast{display:none!important}
+#wfx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;mix-blend-mode:screen}
+#title.welcome .card{z-index:1}
+#title.leaving .card{animation:wOut .65s cubic-bezier(.6,0,.8,.4) forwards}
+#title.leaving::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:3;background:radial-gradient(circle at 50% 45%,rgba(255,246,210,.95),rgba(255,200,90,.6) 30%,rgba(255,150,40,0) 70%);animation:wBurst .65s ease-in forwards}
+@keyframes wOut{to{opacity:0;transform:scale(1.04);filter:blur(4px) brightness(1.6)}}
+@keyframes wBurst{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1.6)}}
+.wflash{position:fixed;inset:0;z-index:30;pointer-events:none;background:radial-gradient(circle at 50% 45%,#fff6d8,#ffd27a 45%,#c98a2a);animation:wFlash .9s ease-out forwards}
+@keyframes wFlash{from{opacity:1}to{opacity:0}}
 #title .card{width:min(720px,100%);background:var(--parch);border:4px solid var(--wood);border-radius:3px;margin:10px;box-shadow:0 10px 40px rgba(0,0,0,.6);padding:clamp(14px,3vw,26px)}
 #title h1{font:700 clamp(36px,7vw,54px)/1.05 Cinzel,serif;margin:0;color:#3b2516;text-align:center;letter-spacing:.04em}
+#title.welcome .card{width:min(760px,100%)}
+#title .wt{font:700 clamp(46px,10vw,84px)/1 Cinzel,serif;letter-spacing:.06em;background:linear-gradient(#fff3b0,#e2b34a 45%,#9a6a1c 55%,#f0cf6a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #3b2516) drop-shadow(0 4px 8px rgba(0,0,0,.45));margin:4px 0 2px}
+#title .accs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0 4px}
+#title .wh{font:700 15px Cinzel,serif;color:#3b2516;margin:12px 2px 8px}
+#title .lnk{background:none;border:0;padding:0;font:600 12px 'Alegreya Sans',sans-serif;color:#7a4a22;text-decoration:underline;cursor:pointer}
+#title .chars{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+#title .ch{position:relative;display:flex;gap:8px;align-items:center;padding:8px 10px 8px 6px;border:2px solid #b8913a;border-radius:3px;background:linear-gradient(#f6ebcd,#e9d6a8);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 2px 4px rgba(0,0,0,.2);cursor:pointer;min-height:92px}
+#title .ch:hover,#title .ch:focus{outline:none;box-shadow:0 0 0 2px #e9c46a,0 0 14px rgba(233,196,106,.7)}
+#title .ch.last{border-color:#8e1f16}
+#title .ch canvas{width:60px;height:75px;flex:none;border-radius:2px;background:radial-gradient(ellipse at 50% 80%,#c9b483,#e9dab3);box-shadow:0 0 0 1px #8a6a3a}
+#title .ci{display:flex;flex-direction:column;gap:1px;min-width:0;font-size:13px;color:#3b2516}
+#title .ci span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#title .ci b{font:700 16px Cinzel,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#title .ch .rib{position:absolute;top:-9px;left:8px;background:#8e1f16;color:#f6e3b0;font:700 10px Cinzel,serif;padding:2px 7px;border-radius:2px;letter-spacing:.04em}
+#title .ch .del{position:absolute;right:6px;bottom:4px;font-size:11px;opacity:.6}
+#title .ch.new{border-style:dashed;background:rgba(255,255,255,.25)}
+#title .ch.new .plus{width:60px;height:75px;display:grid;place-items:center;font:700 38px Cinzel,serif;color:#9a6a1c}
+#title .syncbtn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;font:700 12px 'Alegreya Sans',sans-serif;padding:5px 12px;margin:0 0 8px;border-radius:99px;background:rgba(20,14,8,.55);border:1px solid rgba(201,160,58,.6);color:#e9d6a6}
+#title .syncbtn::before{content:'';width:8px;height:8px;border-radius:50%;background:#7ac46a}#title .syncbtn.off::before{background:#8a7a5a}#title .syncbtn.busy::before{background:#e9c46a}#title .syncbtn.warn::before{background:#d0562a}
+#title .syncbtn:focus-visible{outline:2px solid #f3d98a}
+#syncSheet{position:fixed;inset:0;z-index:40;background:rgba(6,4,2,.7);display:flex;align-items:center;justify-content:center;padding:16px}#syncSheet[hidden]{display:none}
+#syncSheet .sbox{background:var(--parch);border:4px solid var(--wood);border-radius:3px;padding:16px;max-width:520px;width:100%;max-height:100%;overflow:auto;color:#3b2516;display:flex;flex-direction:column;gap:8px}
+#syncSheet h2{font:700 20px Cinzel,serif;margin:0}#syncSheet ol{margin:0;padding-left:20px;line-height:1.45;font-size:14px}
+#syncSheet input{font:16px 'Alegreya Sans',sans-serif;padding:8px;border:2px solid #8a6a3a;border-radius:3px;background:#fffaf0}
+#syncSheet .row{display:flex;flex-wrap:wrap;gap:8px}#syncSheet .tokmsg{min-height:1.2em;font-size:14px}#syncSheet .tokmsg.bad{color:#9a2a1a}#syncSheet .tokmsg.good{color:#2a6a2a}
+#title .wf{text-align:center;color:#6d5a40;margin-top:14px}
+/* ---- enchanted welcome: no panel; title floats over the glide, heroes stand as lit archways ---- */
+#title.welcome{align-items:stretch;padding:0}
+#title.welcome .card{width:100%;max-width:none;min-height:100%;margin:0;background:none;border:0;box-shadow:none;padding:max(18px,env(safe-area-inset-top)) 16px max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;color:#efe0bb;z-index:1}
+#title.welcome .card.orn::before{display:none}
+#title.welcome .crest{position:relative;width:118px;height:118px;margin:0 auto -14px;animation:wFade 1.2s .1s both}
+#title.welcome .crest canvas{width:118px;height:118px;display:block}
+#title .wt{font:700 clamp(46px,10vw,92px)/1 Cinzel,serif;letter-spacing:.08em;text-align:center;margin:4px 0 0;filter:drop-shadow(0 2px 0 #2a180a) drop-shadow(0 4px 10px rgba(0,0,0,.85)) drop-shadow(0 0 28px rgba(0,0,0,.6))}
+#title .wt span{display:inline-block;background:linear-gradient(#fff6c8 8%,#f0c75a 40%,#a8731e 58%,#f6d77a 78%,#fff1b8);-webkit-background-clip:text;background-clip:text;color:transparent;animation:wRise .8s cubic-bezier(.2,.8,.2,1) both,wGlint 7s ease-in-out infinite;animation-delay:calc(.25s + var(--i)*70ms),calc(2.2s + var(--i)*90ms)}
+@keyframes wRise{from{opacity:0;transform:translateY(22px) scale(.9);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes wGlint{0%,84%,100%{filter:brightness(1)}90%{filter:brightness(1.75) drop-shadow(0 0 8px rgba(255,220,140,.9))}}
+#title .rule{display:flex;align-items:center;gap:10px;width:min(440px,80%);margin:6px auto 0;color:#e9c46a;animation:wFade 1s 1s both}
+#title .rule i{flex:1;height:1px;background:linear-gradient(90deg,transparent,#c9a03a 30%,#f3d98a 50%,#c9a03a 70%,transparent)}
+#title .rule b{font-size:15px;text-shadow:0 0 10px rgba(255,214,120,.9);animation:wPulse 3s ease-in-out infinite}
+@keyframes wPulse{50%{opacity:.55;transform:scale(.85)}}
+@keyframes wFade{from{opacity:0}to{opacity:1}}
+#title.welcome .sub{color:#e6d3a2;font-style:italic;min-height:1.2em;margin:4px 0 0;text-shadow:0 1px 4px #000,0 0 12px #000;animation:wFade 1s 1.2s both}
+#title.welcome .wspace{flex:1;min-height:12px}
+#title.welcome .accs{margin:0 0 4px;animation:wFade 1s 1.1s both}
+#title.welcome .accs .btn{background:rgba(20,14,8,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);color:#e9d6a6;border:1px solid rgba(201,160,58,.6);box-shadow:none;border-radius:20px;padding:5px 14px}
+#title.welcome .accs .btn.on{background:linear-gradient(#e2b94e,#a8761e);color:#24160a;border-color:#ffe7a0;box-shadow:0 0 14px rgba(233,185,73,.55)}
+#title.welcome .wh{color:#e9c46a;text-align:center;letter-spacing:.05em;margin:2px 0 14px;text-shadow:0 1px 3px #000,0 0 10px #000;animation:wFade 1s 1.2s both}
+#title.welcome .lnk{color:#d8bd7a;text-shadow:0 1px 2px #000}
+#title.welcome .chars{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(10px,2vw,22px);width:100%}
+#title.welcome .ch{flex-direction:column;justify-content:flex-start;gap:6px;width:clamp(124px,15vw,168px);min-height:0;padding:10px 10px 22px;border-radius:84px 84px 8px 8px;text-align:center;background:linear-gradient(rgba(36,25,13,.55),rgba(12,8,5,.78));-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);border:1px solid rgba(201,160,58,.75);color:#efe0bb;box-shadow:inset 0 1px 0 rgba(255,230,170,.18),0 10px 24px rgba(0,0,0,.55);transition:transform .25s,box-shadow .25s;animation:wRise .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(1s + var(--n)*110ms)}
+#title.welcome .ch:hover,#title.welcome .ch:focus{transform:translateY(-6px);box-shadow:0 0 0 1px #f3d98a,0 0 28px rgba(233,185,73,.6),0 16px 28px rgba(0,0,0,.6)}
+#title.welcome .ch.last{border-color:#f3d98a;box-shadow:0 0 18px rgba(233,185,73,.35),0 10px 24px rgba(0,0,0,.55)}
+#title.welcome .ch canvas{width:100%;height:auto;aspect-ratio:4/5;border-radius:74px 74px 4px 4px;background:radial-gradient(ellipse at 50% 88%,rgba(255,170,70,.8),rgba(120,60,20,.35) 45%,rgba(16,10,5,.9) 78%);box-shadow:0 0 0 1px #c9a03a,inset 0 0 14px rgba(0,0,0,.6);animation:wTorch 2.6s ease-in-out infinite;animation-delay:calc(var(--n)*-.7s)}
+#title.welcome .ch:hover canvas,#title.welcome .ch:focus canvas{animation-duration:1.1s}
+@keyframes wTorch{0%,100%{filter:brightness(1)}35%{filter:brightness(1.14)}60%{filter:brightness(.93)}80%{filter:brightness(1.08)}}
+#title.welcome .ci{align-items:center;color:#efe0bb;font-size:12px;width:100%}#title.welcome .ci b{color:#f6dc8e;font-size:15px}#title.welcome .ci span{max-width:100%}#title.welcome .muted{color:#b8a47a}
+#title.welcome .ch .rib{top:-10px;left:50%;transform:translateX(-50%);background:linear-gradient(#a3281b,#6e140c);color:#ffe7a0;box-shadow:0 2px 6px rgba(0,0,0,.5);white-space:nowrap;z-index:1}
+#title.welcome .ch .del{left:0;right:0;bottom:4px;text-align:center}
+#title.welcome .ch.new{background:rgba(20,14,8,.35);border:1px dashed rgba(243,217,138,.8)}
+#title.welcome .ch.new .plus{width:100%;height:auto;aspect-ratio:4/5;border-radius:74px 74px 4px 4px;color:#f3d98a;text-shadow:0 0 14px rgba(255,214,120,.95);background:radial-gradient(ellipse at 50% 60%,rgba(233,185,73,.28),transparent 70%);animation:wPulse 2.4s ease-in-out infinite}
+#title.welcome .wf{color:#a8946a;margin-top:12px;text-shadow:0 1px 3px #000}
+#title.welcome .saying{display:block;font:italic 500 15px 'Alegreya Sans',sans-serif;color:#e6cf96;margin-bottom:2px;transition:opacity .8s;min-height:1.3em;text-shadow:0 1px 4px #000,0 0 10px #000}
+#title.welcome .chars{flex:none}#title.welcome .ci span.muted{white-space:normal;font-size:11px;line-height:1.2}
+@media (max-height:500px){#title.welcome .card{padding-top:8px;padding-bottom:6px}#title.welcome .rule{margin-top:2px}#title.welcome .syncbtn{margin-bottom:4px}#title.welcome .crest,#title.welcome .sub,#title.welcome .ch .ci span{display:none}#title .wt{font-size:40px}#title.welcome .wh{margin-bottom:8px}#title.welcome .chars{flex-wrap:nowrap;overflow-x:auto;justify-content:center;padding:10px 4px 4px}#title.welcome .ch{flex:none;width:100px;padding-bottom:18px}#title.welcome .wf{margin-top:4px}}
+@media (prefers-reduced-motion:reduce){#title.welcome *,#title.welcome .card{animation:none!important;transition:none!important}}
+#title.welcome{background:linear-gradient(rgba(6,4,2,.55),rgba(6,4,2,0) 34%,rgba(6,4,2,0) 55%,rgba(6,4,2,.7)),radial-gradient(ellipse at 50% 45%,transparent 40%,rgba(10,8,4,.5) 100%)}
 #title .sub{text-align:center;color:#6d5a40;margin:4px 0 14px}
 .cc{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:16px}
 .tpls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -184,11 +260,13 @@ input[type=text]{font:inherit;font-size:17px;padding:8px 10px;border-radius:8px;
 <div id="title"><div class="card orn" id="tcard"></div></div>
 
 <script src="lore.js"></script>
+<script src="pxsprites.js"></script>
+<script src="pxhero.js"></script>
 <script>
 {
 'use strict';
 // GAME VERSION: bump on every push (see CLAUDE.md). Format MAJOR.MINOR.PATCH
-const GAME_VERSION='1.4.0';
+const GAME_VERSION='1.5.0';
 const LORE=window.VESLANDIA_LORE||null;
 // world names/story text come from lore.js (LORE.world); fallbacks are plain words only
 const LW=(p,fb='')=>{let o=LORE&&LORE.world;for(const k of p.split('.'))o=o==null?o:o[k];return o==null?fb:o};
@@ -1344,7 +1422,35 @@ const OEQ={orc:{chest:{d:'ltunic',h:'#5a3a20'},legs:{d:'llegs',h:'#3a2a1a'},hand
  draugr:{chest:{d:'ctunic',h:'#5a6068'},legs:{d:'clegs',h:'#4a5058'},hand:{d:'axe'},head:{d:'coif',h:'#6a7078'},shield:{d:'buckler',h:'#4a4038'},cloak:{d:'cloak',h:'#3a3f4a'}},
  jarl:{chest:{d:'pchest',h:'#7a8898'},legs:{d:'plegs',h:'#5a6878'},hand:{d:'katana'},head:{d:'phelm',h:'#c9a030'},shield:{d:'heater',h:'#3a5a8a'},cloak:{d:'cloak',h:'#2a3a6a'}},
  troll:{pants:{d:'kilt',h:'#4a3a2a'},hand:{d:'club'}}};
+/* ---------- pixel-art mobs (style C, pxsprites.js): orc + orc captain ---------- */
+// One cached canvas per kind/view/walk-frame/swing-step; colours come from PXS.PAL, so tints are free.
+const PXC={};
+/* ---------- pixel heroes (pxhero.js): player, NPCs, paperdoll, creator ---------- */
+const PXHERO_ON=true; // set false to go back to drawHuman everywhere
+function pxView(o){const d8=o.d8!=null?o.d8:(o.face&&o.face.back?6:2),back=d8>=5&&d8<=7,flip=(D8[d8][1]===-1)!==back;
+ const fr=o.moving?Math.floor((((o.walk||0)%(2*Math.PI))+2*Math.PI)%(2*Math.PI)/(Math.PI/2))%4:0;
+ const sp=o.swing||0;let ang=0;if(sp>0){if(sp<.3)ang=-.3*(sp/.3);else if(sp<.55)ang=-.3+2.2*((sp-.3)/.25);else ang=1.9*(1-(sp-.55)/.45)}
+ return{back,flip,fr,ang:Math.round(ang*4)/4}}
+const PXH={};let PXHn=0;
+function pxHero(g,x,y,s,look,eq,o){if(typeof PXS==='undefined'||!PXS.hero||!look||!PXS.heroKnown(eq))return false;const v=pxView(o);
+ const key=JSON.stringify([look,eq,v.back,v.fr,v.ang]);let c=PXH[key];
+ if(!c){if(++PXHn>600){for(const k in PXH)delete PXH[k];PXHn=0}try{c=PXH[key]=PXS.hero(v.fr,look,eq||{},{back:v.back,ang:v.ang}).toCanvas(PXS.heroPal(look,eq||{},hueOf))}catch(err){console.warn(err);return false}}
+ g.save();g.translate(x,y);if(o.ghost)g.globalAlpha=.45;
+ g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(0,0,10*s,3.8*s,0,0,7);g.fill();
+ g.scale(v.flip?-s:s,s);g.imageSmoothingEnabled=false;g.drawImage(c,-c.width/2,-(c.height-3));g.restore();return true}
+function drawHero(g,x,y,s,look,eq,o={}){if(!(PXHERO_ON&&pxHero(g,x,y,s,look,eq,o)))drawHuman(g,x,y,s,look,eq,o)}
+function pxMob(g,x,y,s,e,o){if(typeof PXS==='undefined')return false;const kind=e.t==='orccap'?'orccap':'orc';
+ const d8=o.d8!=null?o.d8:(o.face&&o.face.back?6:2),fl=D8[d8][1],back=d8>=5&&d8<=7;
+ const fr=o.moving?Math.floor((((o.walk||0)%(2*Math.PI))+2*Math.PI)%(2*Math.PI)/(Math.PI/2))%4:0;
+ const sp=o.swing||0;let ang=0;if(sp>0){if(sp<.3)ang=-.3*(sp/.3);else if(sp<.55)ang=-.3+2.2*((sp-.3)/.25);else ang=1.9*(1-(sp-.55)/.45)}
+ ang=Math.round(ang*4)/4;const key=kind+'|'+(back?1:0)+'|'+fr+'|'+ang;
+ let c=PXC[key];if(!c){try{c=PXC[key]=PXS.orc(fr,kind==='orccap',{back,ang}).toCanvas(PXS.PAL[kind])}catch(err){console.warn(err);return false}}
+ const flip=(fl===-1)!==back,H=c.height,W=c.width;
+ g.save();g.translate(x,y);if(o.ghost)g.globalAlpha=.45;
+ g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(0,0,11*s*(kind==='orccap'?1.15:1),4.2*s,0,0,7);g.fill();
+ g.scale(flip?-s:s,s);g.imageSmoothingEnabled=false;g.drawImage(c,-W/2,-(H-3),W,H);g.restore();return true}
 function drawMob(g,x,y,s,e){const o={d8:e.d8,face:e.face,walk:e.wp,moving:e.mv,swing:swingP(e)};const k=e.def.draw;
+ if(k==='orc'&&typeof PXS!=='undefined'&&pxMob(g,x,y,s*(e.def.big||1)/(e.t==='orccap'?1.15:1),e,{...o,ghost:e.dead}))return;
  if(k==='skel')drawSkel(g,x,y,s,e,o);
  else if(k==='orc'||k==='zombie'||k==='draugr'||k==='troll'){const sc=s*(e.def.big||1);drawHuman(g,x,y,sc,OLOOK[k],OEQ[e.t]||OEQ[k],{...o,armsOut:k==='zombie',eyes:k==='orc'?'#e03020':k==='draugr'?'#7fd0ff':k==='troll'?'#ffd040':null})}
  else drawBeast(g,x,y,s,e,o)}
@@ -1379,19 +1485,19 @@ const NPCS=[
  {name:LW('npcs.mage.name','Mage'),title:LW('npcs.mage.title',''),role:'mage',x:48,y:50,look:{skin:'#e8c4a0',hair:'#d8d8d8',hs:1,beard:'#e8e8e8'},eq:{robe:{d:'robe',h:'#2c4f9e'},head:{d:'what',h:'#2c4f9e'},feet:{d:'sandals'}},greet:''},
  {name:LW('npcs.inn.name','Inn'),title:LW('npcs.inn.title',''),role:'inn',x:56,y:32,look:{skin:'#f0d0b0',hair:'#e8d090',hs:1},eq:{robe:{d:'robe',h:'#2f6b35'},feet:{d:'shoes'}},greet:''},
  {name:LW('npcs.healer.name','Healer'),title:LW('npcs.healer.title',''),role:'healer',x:43,y:42,look:{skin:'#f0d0b0',hair:'#5a3a1a',hs:1},eq:{robe:{d:'robe',h:'#eeeae0'},feet:{d:'sandals'}},greet:''}];
-for(const n of NPCS)n.greet=LW('npcs.'+n.role+'.greet','Welcome.');
+for(const n of NPCS){n.greet=LW('npcs.'+n.role+'.greet','Welcome.');if(LW('npcs.'+n.role+'.body','')==='f')n.look.body='f'}
 for(const n of NPCS)mkEnt(Object.assign({kind:'npc',map:'over'},n));
 /* ambient chatter (LORE.chatter) + wandering townsfolk */
 const NPC_CHAT={banker:'merchant',smith:'merchant',tailor:'merchant',mage:'merchant',inn:'tavern',healer:'kindler'};
 for(const e of ents)if(e.kind==='npc'&&NPC_CHAT[e.role]){e.chat=NPC_CHAT[e.role];e.chatT=performance.now()+8000+Math.random()*25000}
 {const tr=mulberry(5150),tp=a=>a[(tr()*a.length)|0],SK=['#f0d0b0','#e8c4a0','#d8a880','#b07a50','#8a5a3a'],HR=['#1a1410','#4a2e18','#8a5a2a','#c8903a','#e8d090','#a8501a'];
- const nm=()=>{const n=tp(['Ar','Bjor','Ei','Fre','Gun','Hal','Kar','Sig','Thor','Ul','As','Ber','Dag','Ey','Ra','Sol','Tor','Hel','Os','Run','Ing','Lif'])+tp(['vald','na','rik','dis','mund','hild','stein','rid','ulf','a','vor','gerd','leif','run','ny','geir','mar','e']);return n[0]+n.slice(1).toLowerCase()};
+ const nm=(f)=>{if(LORE&&LORE.randomName)return LORE.randomName(f?'f':'m',tr);const n=tp(['Ar','Bjor','Ei','Fre','Gun','Hal','Kar','Sig','Thor','Ul','As','Ber','Dag','Ey','Ra','Sol','Tor','Hel','Os','Run','Ing','Lif'])+tp(['vald','na','rik','dis','mund','hild','stein','rid','ulf','a','vor','gerd','leif','run','ny','geir','mar','e']);return n[0]+n.slice(1).toLowerCase()};
  const fixPos=(x,y)=>{const m=MAPS.over;for(let r=0;r<6;r++)for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){const X=x+dx,Y=y+dy;if(walkT(m,X,Y)&&m.g[Y*m.w+X]!==GT.FLOOR)return[X,Y]}return[x,y]};
  const add=(o,x,y)=>{const[X,Y]=fixPos(x,y);const e=mkEnt(Object.assign({kind:'npc',role:'townsfolk',walker:true,map:'over',x:X,y:Y,hx:X,hy:Y,wander:performance.now()+Math.random()*4000,chatT:performance.now()+5000+Math.random()*30000},o));e.d8=tp([1,2,3]);return e};
- const look=(f)=>({skin:tp(SK),hair:tp(HR),hs:f?1:tp([0,0,2]),beard:!f&&tr()<.4?tp(HR):undefined});
- for(const[x,y]of[[41,22],[57,41],[22,38],[38,57]])add({name:nm(),title:LW('townsfolkTitles.guard','the Guard'),chat:'guard',rad:3,spd:520,pause:[3000,7000],look:look(tr()<.3),eq:{chest:{d:'ctunic'},legs:{d:'clegs'},head:{d:'coif'},cloak:{d:'cloak',h:'#1d3557'},hand:{d:'longsword'},shield:{d:'heater',h:'#1d3557'},feet:{d:'boots'},gloves:{d:'lgloves'}}},x,y);
- for(const[x,y,r]of[[10,36,5],[16,38,4],[37,36,4],[12,41,4]]){const f=tr()<.5;add({name:nm(),title:LW('townsfolkTitles.farmer','the Farmer'),chat:'farmer',rad:r,spd:520,pause:[1500,5000],look:look(f),eq:{shirt:{d:'shirt',h:tp(['#d9c8a5','#eeeae0','#6b4a2e','#2f6b35'])},pants:f?{d:'skirt',h:tp(['#6b4a2e','#5e2a6b','#22274a'])}:{d:'pants',h:tp(['#6b4a2e','#3a2a1a','#22274a'])},head:f?{d:'bandana',h:tp(['#9e2b2b','#2c4f9e','#c9a030'])}:{d:'shat'},feet:{d:'boots'},...(f?{}:{hand:{d:'staff'}})}},x,y)}
- for(const[x,y]of[[37,42],[43,37],[36,38]]){const f=tr()<.5;add({name:nm(),title:'',chat:'child',rad:5,spd:300,pause:[800,2500],sc:.72,look:look(f),eq:{shirt:{d:'shirt',h:tp(HUES)[1]},pants:f?{d:'skirt',h:tp(HUES)[1]}:{d:'pants',h:tp(HUES)[1]},feet:{d:'shoes'}}},x,y)}}
+ const look=(f)=>({skin:tp(SK),hair:tp(HR),hs:f?tp([1,1,0]):tp([0,0,2]),beard:!f&&tr()<.4?tp(HR):undefined,...(f?{body:'f'}:{})});
+ for(const[x,y]of[[41,22],[57,41],[22,38],[38,57]]){const f=tr()<.5;add({name:nm(f),title:LW('townsfolkTitles.guard','the Guard'),chat:'guard',rad:3,spd:520,pause:[3000,7000],look:look(f),eq:{chest:{d:'ctunic'},legs:{d:'clegs'},head:{d:'coif'},cloak:{d:'cloak',h:'#1d3557'},hand:{d:'longsword'},shield:{d:'heater',h:'#1d3557'},feet:{d:'boots'},gloves:{d:'lgloves'}}},x,y)}
+ for(const[x,y,r]of[[10,36,5],[16,38,4],[37,36,4],[12,41,4]]){const f=tr()<.5;add({name:nm(f),title:LW('townsfolkTitles.farmer','the Farmer'),chat:'farmer',rad:r,spd:520,pause:[1500,5000],look:look(f),eq:{shirt:{d:'shirt',h:tp(['#d9c8a5','#eeeae0','#6b4a2e','#2f6b35'])},pants:f?{d:'skirt',h:tp(['#6b4a2e','#5e2a6b','#22274a'])}:{d:'pants',h:tp(['#6b4a2e','#3a2a1a','#22274a'])},head:f?{d:'bandana',h:tp(['#9e2b2b','#2c4f9e','#c9a030'])}:{d:'shat'},feet:{d:'boots'},...(f?{}:{hand:{d:'staff'}})}},x,y)}
+ for(const[x,y]of[[37,42],[43,37],[36,38]]){const f=tr()<.5;add({name:nm(f),title:'',chat:'child',rad:5,spd:300,pause:[800,2500],sc:.72,look:look(f),eq:{shirt:{d:'shirt',h:tp(HUES)[1]},pants:f?{d:'skirt',h:tp(HUES)[1]}:{d:'pants',h:tp(HUES)[1]},feet:{d:'shoes'}}},x,y)}}
 let chatGap=0;
 function npcTick(e,dt){const arrived=moveTick(e,dt);
  if(e.walker){const m=MAPS[e.map];
@@ -1714,9 +1820,9 @@ function refresh(){updHUD();sfSync();if(!openP)return;const T=$('#ptitle');let h
   <h3>Zoom</h3><div style="display:flex;gap:6px"><button class="btn sm" data-a="zoom" data-z="-1">Zoom out</button><button class="btn sm" data-a="zoom" data-z="1">Zoom in</button></div>
   <h3>Save on another device</h3><div class="muted">The game saves on this device automatically. To move your character, copy this code and paste it on the other device.</div><textarea id="exp" readonly>${esc(exportCode())}</textarea><button class="btn sm" data-a="copy">Copy code</button>
   <h3>Load a character code</h3><textarea id="imp" placeholder="Paste a character code here"></textarea><button class="btn sm" data-a="import">Load character</button><div id="impmsg" class="muted"></div>
-  <h3>Start over</h3><button class="btn sm" data-a="newchar">New character…</button>`}
+  <h3>Characters</h3><button class="btn sm" data-a="logout">Save and return to character list</button>`}
  pbody.innerHTML=h;
- if(openP==='doll'){const c=$('#doll'),g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,320,380);drawHuman(g,160,350,6,P.look,P.eq,{d8:1})}
+ if(openP==='doll'){const c=$('#doll'),g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,320,380);drawHero(g,160,350,6,P.look,P.eq,{d8:1})}
  if(openP==='map')drawMapPanel()}
 pbody.addEventListener('input',e=>{if(e.target.id==='jx'){JOY.x=+e.target.value;joyApply()}if(e.target.id==='jy'){JOY.y=+e.target.value;joyApply()}if(e.target.id==='js'){JOY.size=+e.target.value;joyApply()}if(e.target.id==='vsfx'){AUD.sfx=+e.target.value;audVol();saveAud();sfx('swing')}if(e.target.id==='vamb'){AUD.amb=+e.target.value;audVol();saveAud()}});
 pbody.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a;
@@ -1751,7 +1857,7 @@ pbody.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)
  else if(a==='zoom'){zoomMul=clamp(zoomMul*(+el.dataset.z>0?1.15:1/1.15),.6,1.8);setZoom();return}
  else if(a==='copy'){const t=$('#exp');t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>log('Character code copied.','sys'),()=>log('Select the code and copy it.','sys'));return}
  else if(a==='import'){const ok=importCode($('#imp').value.trim());$('#impmsg').textContent=ok?'Loaded!':'That code did not work.';if(ok){closePanel()}return}
- else if(a==='newchar'){closePanel();showTitle(true);return}
+ else if(a==='logout'){logout();return}
  refresh()});
 const MM={on:true,t:0};try{const v=localStorage.getItem('veslandia_minimap');if(v!==null)MM.on=v==='1'}catch(e){}
 const MK=4,mapCache={};
@@ -1820,7 +1926,7 @@ addEventListener('resize',()=>{sfClose(true);sfSync()});
 let toastT=0;function toast(t,ms=3500){const el=$('#toast');el.textContent=t;el.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>el.style.display='none',ms)}
 let hudKey='',mdollKey='';
 function updHUD(){if(!P)return;if(pinCaster!==(hasBook()||P.spells.length>0))buildQuick();const dk=JSON.stringify(P.eq)+JSON.stringify(P.look),k=[P.name,P.hp,maxHP(),P.mana,maxMana(),count(P.pack,'gold'),P.war,P.prot>now,SUN.label,P.map,dk,openP].join('|');if(k===hudKey)return;hudKey=k;
- if(dk!==mdollKey){mdollKey=dk;const c=$('#mdoll'),g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,200,220);drawHuman(g,100,208,3.6,P.look,P.eq,{d8:1})}
+ if(dk!==mdollKey){mdollKey=dk;const c=$('#mdoll'),g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,200,220);drawHero(g,100,208,3.6,P.look,P.eq,{d8:1})}
  $('#bag').classList.toggle('on',openP==='pack');
  $('#hnm').textContent=P.name;$('#hwar').textContent=(P.prot>now?'Shielded · ':'')+(P.map!=='over'?'Underground':SUN.label);
  $('#hpb i').style.width=(100*P.hp/maxHP())+'%';$('#hpb b').textContent=P.hp+' / '+maxHP();$('#mpb i').style.width=(100*P.mana/Math.max(1,maxMana()))+'%';$('#mpb b').textContent=P.mana+' / '+maxMana();$('#hgold').textContent=count(P.pack,'gold')+' gold'}
@@ -2134,10 +2240,11 @@ function render(){
  const inB=b=>P.x>=b.x0&&P.x<=b.x1&&P.y>=b.y0&&P.y<=b.y1;
  const myB=bl.find(inB);let occl=false;
  const drawE=e=>{const[sx,sy]=proj(e.rx,e.ry);
+  if(e.kind==='ghost')return;
   if(e.kind==='corpse'){drawCorpse(e,sx,sy);return}
   if(e.kind==='critter'){drawCritter(cx,sx,sy,Z,e);return}
   if(e.kind==='mob')drawMob(cx,sx,sy,Z,e);
-  else drawHuman(cx,sx,sy,Z*(e.sc||1),e.look,e.eq,{d8:e.d8,face:e.face,walk:e.wp,moving:e.mv,ghost:e.dead,swing:swingP(e)})};
+  else drawHero(cx,sx,sy,Z*(e.sc||1),e.look,e.eq,{d8:e.d8,face:e.face,walk:e.wp,moving:e.mv,ghost:e.dead,swing:swingP(e)})};
  for(const it of list){
   if(it.e){const e=it.e,[sx,sy]=proj(e.rx,e.ry);drawE(e);
    if(e.kind==='mob'){if(P.atk===e||now-(e.hitT||-1e9)<6000||e.target)labels.push([sx,sy-(e.def.draw==='rat'||e.def.draw==='slime'?30:e.def.draw==='bat'?44:62*(e.def.big||1))*Z,e.def.n,'#ff8a7a',e.hp/e.maxhp])}
@@ -2312,12 +2419,20 @@ function loop(t){if(window.__pause){last=t;requestAnimationFrame(loop);return}no
   regen();if(now>spawnT){spawnT=now+2000;spawnTick()}
   render();updTarget();drawMini();updBand();if(dirty){dirty=false;refresh()}else updHUD();
   if(now>saveT){saveT=now+10000;save()}}
+ else if(!P&&$('#title').classList.contains('welcome'))flyTick(dt);
  requestAnimationFrame(loop)}
+
+/* welcome backdrop: an invisible camera glides through Brightvale; townsfolk keep walking; nothing is saved */
+const FLY={t:0,path:[[39,56],[39,46],[44,40],[52,40],[52,30],[44,30],[39,38],[30,40],[27,48],[39,56]]};
+function flyTick(dt){FLY.t+=dt/1000*.35;const n=FLY.path.length-1,k=FLY.t%n,i=k|0,f=k-i,e=f*f*(3-2*f),a=FLY.path[i],b=FLY.path[i+1];
+ const G={kind:'ghost',map:'over',x:Math.round(a[0]+(b[0]-a[0])*e),y:Math.round(a[1]+(b[1]-a[1])*e),rx:a[0]+(b[0]-a[0])*e,ry:a[1]+(b[1]-a[1])*e,look:{},eq:{},sk:{},pack:[],hp:1,dead:true};
+ for(const x of ents)if(x.kind==='npc'&&x.map==='over')npcTick(x,dt);
+ clockOff=.82*DAYLEN-now;   // pin the welcome backdrop to night: lamps lit, windows glowing, hearth fire
+ P=G;try{render()}catch(err){console.warn(err)}P=null}
 
 /* ---------- save ---------- */
 const SKEY='veslandia_save_v1';
 function serialize(){return{v:1,name:P.name,tpl:P.tpl,look:P.look,str:P.str,dex:P.dex,int:P.int,sk:P.sk,pack:P.pack,bank:P.bank,eq:P.eq,spells:P.spells,pins:P.pins,hp:P.hp,mana:P.mana,map:P.map,x:P.x,y:P.y,dead:P.dead}}
-function save(){if(!P)return;try{localStorage.setItem(SKEY,JSON.stringify(serialize()))}catch(e){}}
 function load(d){if(!d||d.v!==1||!d.name)return false;ents=ents.filter(e=>e.kind!=='player');if(P)ents=ents.filter(e=>e!==P);
  P=mkEnt({kind:'player',name:d.name,map:MAPS[d.map]?d.map:'over',x:d.x,y:d.y,tpl:d.tpl,look:d.look,str:d.str,dex:d.dex,int:d.int,sk:Object.assign(Object.fromEntries(SK.map(k=>[k,0])),d.sk),pack:d.pack||[],bank:d.bank||[],eq:d.eq||{},spells:d.spells||[],pins:d.pins||[],war:false,atk:null,nextSw:0,hp:d.hp,mana:d.mana,dead:false});
  for(const it of[...P.pack,...P.bank,...Object.values(P.eq)]){if(!ID[it.d])it.d='gold';it.u=iid++}
@@ -2325,37 +2440,237 @@ function load(d){if(!d||d.v!==1||!d.name)return false;ents=ents.filter(e=>e.kind
  if(d.dead||P.hp<=0){P.hp=Math.ceil(maxHP()/2);P.map='over';P.x=P.rx=P.fx=HEALER.x;P.y=P.ry=P.fy=HEALER.y}
  return true}
 function exportCode(){try{return btoa(unescape(encodeURIComponent(JSON.stringify(serialize()))))}catch(e){return''}}
-function importCode(s){try{const d=JSON.parse(decodeURIComponent(escape(atob(s))));if(load(d)){save();startGame(false);return true}}catch(e){}return false}
+function importCode(s){try{const d=JSON.parse(decodeURIComponent(escape(atob(s))));if(load(d)){addChar(CUR?CUR.a:welA||ACC.accounts[0].id);startGame(false);return true}}catch(e){}return false}
 $('#revive').onclick=()=>{P.dead=false;P.hp=Math.ceil(maxHP()/2);$('#dead').style.display='none';if(P.map!=='over'||cheb(P,HEALER)>0)changeMap('over',HEALER.x,HEALER.y);const h=ents.find(e=>e.role==='healer');setTimeout(()=>say(h,LW('messages.revive','Your corpse still holds your belongings.'),'#ffe08a'),500)};
 
 /* ---------- title ---------- */
 const SKINS=['#f0d0b0','#e8c4a0','#d8a880','#b07a50','#8a5a3a','#5e3a24'],HAIRS=['#1a1410','#4a2e18','#8a5a2a','#c8903a','#e8d090','#a8501a','#d8d8d8'];
 const N1=['Ar','Bjor','Ei','Fre','Gun','Hal','In','Kar','Lei','Sig','Thor','Ul','Vi','As','Ber','Dag','Ey','Hro','Ra','Sol','Tor','Yng','Hel','Ast','Os','Sva','Ket','Run'],N2=['vald','na','rik','dis','mund','grim','hild','stein','rid','ulf','ar','a','vor','gerd','leif','run','bera','ny','fast','geir','laug','mar'];
-const rname=()=>{const n=pick(N1)+pick(N2);return n[0]+n.slice(1).toLowerCase()};
-let cc={name:rname(),tpl:'warrior',skin:1,hair:1,hs:0,shirt:2,pants:12,outer:-1};
+const rname=(b='m')=>{if(LORE&&LORE.randomName)return LORE.randomName(b);const n=pick(N1)+pick(N2);return n[0]+n.slice(1).toLowerCase()};
+let cc={name:rname(),tpl:'warrior',skin:1,hair:1,hs:0,shirt:2,pants:12,outer:-1};cc.rolled=cc.name;
 const OUTER=new Set(['chest','legs','head','robe','cloak','gloves']);
-function showTitle(force){$('#title').style.display='flex';let saved=null;try{saved=JSON.parse(localStorage.getItem(SKEY)||'null')}catch(e){}
- const card=$('#tcard');
+/* ---------- accounts & characters (saved on this device) ---------- */
+// Index of accounts + characters. Each character's full save lives in its own key.
+const AKEY='veslandia_accounts_v1',CKEY=id=>'veslandia_char_'+id,MAXCH=6;
+let ACC=null,CUR=null;            // CUR = {a: accountId, c: characterId} while playing
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function charMeta(d){const top=Object.entries(d.sk||{}).sort((a,b)=>b[1]-a[1])[0];
+ return{name:d.name,tpl:d.tpl,look:d.look,eq:d.eq,map:d.map,top:top&&top[1]>0?[top[0],Math.floor(top[1])]:null}}
+function accSave(){try{localStorage.setItem(AKEY,JSON.stringify(ACC))}catch(e){}}
+function accLoad(){
+ try{ACC=JSON.parse(localStorage.getItem(AKEY)||'null')}catch(e){ACC=null}
+ if(ACC&&ACC.v===1&&Array.isArray(ACC.accounts))return;
+ // first run of this version: build the index, and move the old single save in as character #1
+ ACC={v:1,accounts:[{id:uid(),name:'Player 1',chars:[],auto:true}],last:null};
+ let old=null;try{old=JSON.parse(localStorage.getItem(SKEY)||'null')}catch(e){}
+ if(old&&old.v===1&&old.name){const a=ACC.accounts[0];delete a.auto;const c=Object.assign({id:uid(),created:Date.now(),played:Date.now()},charMeta(old));
+  try{localStorage.setItem(CKEY(c.id),JSON.stringify(old))}catch(e){}a.chars.push(c);ACC.last={a:a.id,c:c.id}}
+ // the old 'veslandia_save_v1' key is left untouched as a backup
+ accSave()}
+const accById=id=>ACC.accounts.find(a=>a.id===id);
+const charById=(a,id)=>a&&a.chars.find(c=>c.id===id);
+function save(){if(!P||!CUR)return;const d=serialize();
+ try{localStorage.setItem(CKEY(CUR.c),JSON.stringify(d))}catch(e){}
+ const c=charById(accById(CUR.a),CUR.c);if(c){Object.assign(c,charMeta(d),{played:Date.now()});ACC.last={a:CUR.a,c:CUR.c};accSave()}Sync.soon()}
+function playChar(aId,cId){let d=null;try{d=JSON.parse(localStorage.getItem(CKEY(cId))||'null')}catch(e){}
+ if(!load(d)){toast('That character could not be loaded.',3000);return}
+ CUR={a:aId,c:cId};ACC.last={a:aId,c:cId};accSave();startGame(false)}
+function addChar(aId){ // called right after newPlayer() / load() put a fresh P in the world
+ const a=accById(aId),c=Object.assign({id:uid(),created:Date.now(),played:Date.now()},charMeta(serialize()));
+ a.chars.push(c);CUR={a:aId,c:c.id};save()}
+function logout(){save();if(P)ents=ents.filter(e=>e!==P);P=null;CUR=null;targeting=null;closePanel();
+ $('#dead').style.display='none';showWelcome();Sync.run()}
+function deleteChar(aId,cId){const a=accById(aId),c=charById(a,cId);if(!c)return;
+ const typed=prompt(`Delete ${c.name} forever? Type the name to confirm.`);
+ if(typed===null||typed.trim().toLowerCase()!==c.name.toLowerCase()){if(typed!==null)toast('Name did not match. Nothing was deleted.',2500);return}
+ a.chars=a.chars.filter(x=>x!==c);(ACC.gone||(ACC.gone={}))[cId]=Date.now();try{localStorage.removeItem(CKEY(cId))}catch(e){}
+ if(ACC.last&&ACC.last.c===cId)ACC.last=null;accSave();Sync.soon();showWelcome(aId)}
+const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<2?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
+const placeName=m=>LW('places.'+({over:'overworld',dung:'crypt',dung2:'frost'}[m]||m),'');
+
+/* ---------- device sync (proposal #8): same GitHub-file pattern as Wild Run ----------
+   One private file (veslandia-saves/sync.json) holds every account, character summary and save.
+   Merge is per character (newest "played" wins), deletes leave tombstones in ACC.gone, and the character
+   being played on this device is never replaced mid-game. Off until a key is added on this device. */
+const Sync=(()=>{
+ const GH={owner:'ShawnJSpencer',repo:'veslandia-saves',branch:'main',path:'sync.json'};
+ const API=`https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${GH.path}`;
+ const LSg=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}};
+ const LSs=(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}};
+ // A key already saved by the NFL app or Wild Run (same site) is tried first; it only sticks if it can reach the saves repo.
+ let token=LSg('veslandia.ghtoken'),borrowed=false;
+ if(!token&&LSg('veslandia.sync')!=='off'){token=LSg('sfe.ghtoken')||LSg('wildrun.ghtoken');borrowed=!!token}
+ let busy=false,again=false,timer=null,status=token?'idle':'off',lastOk=0;
+ const hdr=t=>({Authorization:'Bearer '+(t||token),Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'});
+ const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+ const b64e=s=>{let x='';new TextEncoder().encode(s).forEach(c=>x+=String.fromCharCode(c));return btoa(x)};
+ const getSave=id=>{try{return JSON.parse(localStorage.getItem(CKEY(id))||'null')}catch(e){return null}};
+ const putSave=(id,d)=>{try{localStorage.setItem(CKEY(id),JSON.stringify(d))}catch(e){}};
+ const playing=id=>!!(P&&CUR&&CUR.c===id);
+ function merge(R){R=R||{};let changed=false,push=false;
+  const rg=R.gone||{},lg=ACC.gone||(ACC.gone={}),ra=Array.isArray(R.accounts)?R.accounts:[],rs=R.saves||{};
+  for(const id in rg)if(!(lg[id]>=rg[id])){lg[id]=rg[id];changed=true}
+  for(const id in lg)if(!(rg[id]>=lg[id]))push=true;
+  // a brand-new device starts with an empty "Player 1"; drop it once real accounts arrive
+  if(ra.length){const n=ACC.accounts.length;ACC.accounts=ACC.accounts.filter(a=>!(a.auto&&!a.chars.length&&!ra.some(x=>x.id===a.id)));if(ACC.accounts.length!==n)changed=true}
+  for(const A of ra){if(lg[A.id]&&!(A.chars||[]).length)continue;let a=accById(A.id);
+   if(!a){a={id:A.id,name:A.name,renamed:A.renamed||0,chars:[]};ACC.accounts.push(a);changed=true}
+   else if((A.renamed||0)>(a.renamed||0)){a.name=A.name;a.renamed=A.renamed;delete a.auto;changed=true}
+   else if((a.renamed||0)>(A.renamed||0))push=true;
+   for(const C of A.chars||[]){if(lg[C.id]>=(C.played||0))continue;const c=charById(a,C.id);
+    if(!c){if(!rs[C.id])continue;putSave(C.id,rs[C.id]);a.chars.push(Object.assign({},C));changed=true}
+    else if((C.played||0)>(c.played||0)){if(playing(C.id)){push=true;continue}if(rs[C.id]){putSave(C.id,rs[C.id]);Object.assign(c,C);changed=true}}
+    else if((c.played||0)>(C.played||0))push=true}
+   if(a.chars.some(c=>!(A.chars||[]).some(x=>x.id===c.id)))push=true}
+  if(ACC.accounts.some(a=>!ra.some(x=>x.id===a.id)))push=true;
+  // apply deletes from other devices (never the hero being played here)
+  for(const a of ACC.accounts){const keep=a.chars.filter(c=>playing(c.id)||!(lg[c.id]>=(c.played||0)));
+   if(keep.length!==a.chars.length){for(const c of a.chars)if(!keep.includes(c))try{localStorage.removeItem(CKEY(c.id))}catch(e){}a.chars=keep;changed=true}}
+  const n=ACC.accounts.length;ACC.accounts=ACC.accounts.filter(a=>a.chars.length||!lg[a.id]);if(ACC.accounts.length!==n)changed=true;
+  if(!ACC.accounts.length)ACC.accounts.push({id:uid(),name:'Player 1',chars:[],auto:true});
+  if(ACC.last&&!charById(accById(ACC.last.a),ACC.last.c))ACC.last=null;
+  return{changed,push}}
+ async function pull(){const r=await fetch(`${API}?ref=${GH.branch}&_=${Date.now()}`,{headers:hdr(),cache:'no-store'});
+  if(r.status===404)return{data:{},sha:null};if(!r.ok)throw new Error(String(r.status));
+  const j=await r.json();let data={};try{data=JSON.parse(b64d(j.content||'')||'{}')}catch(e){}return{data,sha:j.sha}}
+ async function push(sha){const saves={};for(const a of ACC.accounts)for(const c of a.chars){const d=getSave(c.id);if(d)saves[c.id]=d}
+  const out={v:1,accounts:ACC.accounts.map(a=>({id:a.id,name:a.name,renamed:a.renamed||0,chars:a.chars})),saves,gone:ACC.gone||{}};
+  const body={message:'sync',content:b64e(JSON.stringify(out)),branch:GH.branch};if(sha)body.sha=sha;
+  const r=await fetch(API,{method:'PUT',headers:Object.assign(hdr(),{'Content-Type':'application/json'}),body:JSON.stringify(body)});
+  if(r.status===409||r.status===422)return false;if(!r.ok)throw new Error(String(r.status));return true}
+ async function run(){if(!token)return;if(!navigator.onLine){setStatus('error');return}if(busy){again=true;return}
+  busy=true;clearTimeout(timer);setStatus('syncing');
+  try{let ok=false;for(let i=0;i<4&&!ok;i++){const{data,sha}=await pull(),m=merge(data);
+    if(m.changed){accSave();if(!P&&$('#title').classList.contains('welcome'))showWelcome(welA)}
+    ok=!m.push||await push(sha)}
+   if(borrowed){LSs('veslandia.ghtoken',token);borrowed=false}lastOk=Date.now();setStatus('ok')}
+  catch(e){if(borrowed){token='';borrowed=false;setStatus('off')}else setStatus(['401','403','404'].includes(e.message)?'badtoken':'error')}
+  busy=false;if(again){again=false;run()}}
+ function soon(){if(!token)return;clearTimeout(timer);timer=setTimeout(run,1500)}
+ function ago(){const s=Math.round((Date.now()-lastOk)/1000);return s<20?'just now':s<3600?Math.round(s/60)+' min ago':'a while ago'}
+ function setStatus(s){status=s;paint()}
+ function paint(){const b=$('#syncBtn');if(!b)return;
+  const map={off:['off','Sync iPhone + iPad'],idle:['','Synced'],syncing:['busy','Syncing…'],ok:['','Synced · '+ago()],error:['warn','Offline · will retry'],badtoken:['warn','Sync key not working · tap to fix']};
+  const[cls,txt]=map[status]||map.off;b.className='syncbtn '+cls;b.querySelector('span').textContent=txt}
+ async function check(t){const r=await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}`,{headers:hdr(t),cache:'no-store'});
+  if(r.status===401)return "GitHub didn't accept that key. Make sure you copied the whole thing.";
+  if(r.status===404)return `That key can't see the ${GH.repo} repo. Make the repo, then give the key access to it.`;
+  if(!r.ok)return 'GitHub said '+r.status+'. Try again in a minute.';
+  const j=await r.json();if(j.permissions&&j.permissions.push===false)return 'That key is read-only. Set Contents to "Read and write".';return ''}
+ function sheet(){let S=$('#syncSheet');if(!S){S=document.createElement('div');S.id='syncSheet';S.className='sheet';
+   S.innerHTML=`<div class="sbox" role="dialog" aria-label="Sync settings"><h2>Sync your heroes</h2><p class="muted" id="sheetState"></p>
+   <ol><li>Make a <b>private</b> GitHub repo named <b>${GH.repo}</b> (once).</li>
+   <li>On GitHub, open <b>Settings → Developer settings → Fine-grained tokens</b>. Make a key with access to <b>${GH.repo}</b> and <b>Contents: Read and write</b>. Your NFL or Wild Run key works too if you add ${GH.repo} to it.</li>
+   <li>Copy the key (it starts with <b>github_pat_</b>) and paste it here. Do this once on each device.</li></ol>
+   <input id="tok" type="password" autocomplete="off" placeholder="github_pat_…" aria-label="GitHub key"><div class="tokmsg" id="tokMsg" aria-live="polite"></div>
+   <div class="row"><button class="btn sm" id="tokPaste">Paste key</button><button class="btn sm gold" id="tokSave">Save</button><button class="btn sm" id="tokOff" hidden>Turn off sync</button><button class="btn sm" id="tokClose">Close</button></div></div>`;
+   document.body.appendChild(S);const msg=(t,c)=>{$('#tokMsg').textContent=t;$('#tokMsg').className='tokmsg '+(c||'')};
+   S.addEventListener('click',e=>{if(e.target===S)S.hidden=true});$('#tokClose').onclick=()=>{S.hidden=true};
+   $('#tokPaste').onclick=async()=>{let t='';try{t=((await navigator.clipboard.readText())||'').trim()}catch(e){msg("Couldn't read the clipboard. Paste into the box instead.",'bad');return}
+    const m=t.match(/(github_pat_[A-Za-z0-9_]+|gh[pousr]_[A-Za-z0-9]+)/);if(!m){msg('No GitHub key on your clipboard. Copy the key (starts with github_pat_) and try again.','bad');return}$('#tok').value=m[1];$('#tokSave').click()};
+   $('#tokSave').onclick=async()=>{const t=$('#tok').value.trim();if(!t){msg('Paste your key first.','bad');return}msg('Checking with GitHub…');
+    let err='';try{err=await check(t)}catch(e){err="Couldn't reach GitHub. Check your connection."}if(err){msg(err,'bad');return}
+    api.setToken(t);msg('Connected! This device will now stay in sync.','good');$('#tokOff').hidden=false;$('#sheetState').textContent='Sync is ON for this device.';setTimeout(()=>{S.hidden=true},1400)};
+   $('#tokOff').onclick=()=>{api.setToken('');S.hidden=true}}
+  $('#tok').value='';$('#tokMsg').textContent='';$('#tokOff').hidden=!token;$('#sheetState').textContent=token?'Sync is ON for this device.':'Sync is OFF for this device.';S.hidden=false}
+ const api={get on(){return !!token},run,soon,paint,sheet,
+  setToken(t){token=t;borrowed=false;LSs('veslandia.ghtoken',t);LSs('veslandia.sync',t?'':'off');status=t?'idle':'off';paint();if(t)run()}};
+ return api})();
+setInterval(()=>{if(document.visibilityState==='visible'&&!P){Sync.run();Sync.paint()}},45000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&P)save();Sync.run()});
+addEventListener('online',()=>Sync.run());
+
+/* welcome crest: the realm sigil (lore.js banner colors), its outer rays turning slowly */
+function drawSigil(cv,t){const g=cv.getContext('2d'),B=(LORE&&LORE.banners||[]).find(b=>b.id==='realm')||{},gold=B.primary||'#e9b949',white=B.secondary||'#f1f1ee',field=B.field||'#1d3557',W=cv.width,R=W/2;
+ g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,W);g.translate(R,R);const s=W/220;g.scale(s,s);
+ const pulse=.85+.15*Math.sin(t*1.6);let gr=g.createRadialGradient(0,0,20,0,0,110);gr.addColorStop(0,`rgba(255,214,120,${.42*pulse})`);gr.addColorStop(1,'rgba(255,214,120,0)');g.fillStyle=gr;g.fillRect(-110,-110,220,220);
+ g.save();g.rotate(t*.12);for(let k=0;k<16;k++){const a=k*Math.PI/8,L=k%2?84:104;g.beginPath();g.moveTo(Math.cos(a-.07)*66,Math.sin(a-.07)*66);g.lineTo(Math.cos(a)*L,Math.sin(a)*L);g.lineTo(Math.cos(a+.07)*66,Math.sin(a+.07)*66);g.closePath();
+  gr=g.createLinearGradient(0,0,Math.cos(a)*L,Math.sin(a)*L);gr.addColorStop(.6,gold);gr.addColorStop(1,'rgba(255,230,160,0)');g.fillStyle=gr;g.fill()}g.restore();
+ g.beginPath();g.arc(0,0,64,0,7);gr=g.createRadialGradient(-16,-20,4,0,0,66);gr.addColorStop(0,shade(field,.35));gr.addColorStop(1,shade(field,-.4));g.fillStyle=gr;g.fill();g.lineWidth=6;g.strokeStyle=gold;g.stroke();g.lineWidth=1.2;g.strokeStyle='rgba(50,30,6,.8)';g.beginPath();g.arc(0,0,59,0,7);g.stroke();
+ for(let k=0;k<24;k++){const a=k/24*Math.PI*2;g.fillStyle=shade(gold,.3);g.beginPath();g.arc(Math.cos(a)*64,Math.sin(a)*64,1.3,0,7);g.fill()}
+ g.save();g.translate(0,-12);g.fillStyle=gold;for(let k=0;k<8;k++){const a=k*Math.PI/4;g.beginPath();g.moveTo(Math.cos(a-.22)*11,Math.sin(a-.22)*11);g.lineTo(Math.cos(a)*27,Math.sin(a)*27);g.lineTo(Math.cos(a+.22)*11,Math.sin(a+.22)*11);g.fill()}
+ gr=g.createRadialGradient(-4,-4,1,0,0,13);gr.addColorStop(0,'#fff6c8');gr.addColorStop(1,gold);g.fillStyle=gr;g.beginPath();g.arc(0,0,12,0,7);g.fill();g.restore();
+ g.fillStyle=white;g.beginPath();g.moveTo(-30,24);g.quadraticCurveTo(0,38,30,24);g.lineTo(22,34);g.quadraticCurveTo(0,44,-22,34);g.closePath();g.fill();
+ g.beginPath();g.moveTo(22,25);g.quadraticCurveTo(34,10,27,0);g.quadraticCurveTo(39,8,31,28);g.fill();g.strokeStyle='rgba(29,53,85,.6)';g.lineWidth=1;for(const x of[-16,-6,4,14]){g.beginPath();g.moveTo(x,30);g.lineTo(x+2,35);g.stroke()}}
+let welRAF=0;
+function welcomeFX(){cancelAnimationFrame(welRAF);const cv=$('#sigil'),sy=$('#wsay'),t0=performance.now(),still=matchMedia('(prefers-reduced-motion: reduce)').matches;let lastSay=0;
+ const step=now=>{if(!$('#title').classList.contains('welcome')||!cv.isConnected)return;const t=(now-t0)/1000;drawSigil(cv,still?0:t);
+  if(sy&&LORE&&LORE.sayings&&now-lastSay>7000){lastSay=now;sy.style.opacity=0;setTimeout(()=>{sy.textContent=LORE.randomSaying();sy.style.opacity=1},800)}
+  if(!still)welRAF=requestAnimationFrame(step)};welRAF=requestAnimationFrame(step)}
+/* welcome atmosphere: aurora ribbons + rising embers over the night glide (low-res canvas, additive), and a sunburst into the game */
+const WFX={cv:null,g:null,parts:[],raf:0,t0:0};
+function wfxStart(){const T=$('#title');if(!WFX.cv){WFX.cv=document.createElement('canvas');WFX.cv.id='wfx';T.prepend(WFX.cv);WFX.g=WFX.cv.getContext('2d')}
+ cancelAnimationFrame(WFX.raf);WFX.t0=performance.now();WFX.parts.length=0;const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const frame=now=>{if(!T.classList.contains('welcome')||T.style.display==='none'){WFX.g.clearRect(0,0,WFX.cv.width,WFX.cv.height);return}
+  const S=.5,w=Math.ceil(innerWidth*S),h=Math.ceil(innerHeight*S);if(WFX.cv.width!==w||WFX.cv.height!==h){WFX.cv.width=w;WFX.cv.height=h}
+  const g=WFX.g,t=still?3:(now-WFX.t0)/1000;g.globalCompositeOperation='source-over';g.clearRect(0,0,w,h);g.globalCompositeOperation='lighter';
+  // aurora: three curtains of vertical light along slow sine paths across the top third
+  const bands=[[.16,'90,255,170',.9],[.24,'70,200,255',.7],[.11,'190,120,255',.5]];
+  for(const[yb,col,amp]of bands)for(let x=0;x<=w;x+=3){const u=x/w,y=h*(yb+.05*Math.sin(u*5+t*.25*amp)+.025*Math.sin(u*13-t*.4)),hh=h*(.1+.06*Math.sin(u*7+t*.3)),
+   a=.42*amp*(.55+.45*Math.sin(u*9+t*.6))*Math.min(1,t/2.5),gr=g.createLinearGradient(0,y-hh,0,y+hh*.25);gr.addColorStop(0,`rgba(${col},0)`);gr.addColorStop(.75,`rgba(${col},${a})`);gr.addColorStop(1,`rgba(${col},0)`);g.fillStyle=gr;g.fillRect(x,y-hh,3,hh*1.25)}
+  // embers drifting up from the bottom, swaying, flickering
+  if(!still&&WFX.parts.length<70&&Math.random()<.7)WFX.parts.push({x:Math.random()*w,y:h+4,vy:-(8+Math.random()*16),ph:Math.random()*7,r:1+Math.random()*1.8,life:0,max:5+Math.random()*5,hot:Math.random()<.25});
+  const dt=1/60;for(const p of WFX.parts){p.life+=dt;p.y+=p.vy*dt;p.x+=Math.sin(t*1.3+p.ph)*.25;const f=Math.min(1,p.life/.8)*Math.max(0,1-p.life/p.max)*(.6+.4*Math.sin(t*9+p.ph*3));
+   const gr=g.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*4);gr.addColorStop(0,p.hot?`rgba(255,240,190,${f})`:`rgba(255,190,90,${f})`);gr.addColorStop(.4,`rgba(255,130,40,${f*.45})`);gr.addColorStop(1,'rgba(255,100,20,0)');g.fillStyle=gr;g.fillRect(p.x-p.r*4,p.y-p.r*4,p.r*8,p.r*8)}
+  WFX.parts=WFX.parts.filter(p=>p.life<p.max&&p.y>-10);if(!still)WFX.raf=requestAnimationFrame(frame)};
+ WFX.raf=requestAnimationFrame(frame)}
+function welcomeGo(fn){const T=$('#title');if(matchMedia('(prefers-reduced-motion: reduce)').matches||T.classList.contains('leaving')){fn();return}
+ T.classList.add('leaving');setTimeout(()=>{fn();const f=document.createElement('div');f.className='wflash';document.body.appendChild(f);setTimeout(()=>f.remove(),900);T.classList.remove('leaving')},650)}
+/* ---------- welcome screen ---------- */
+let welA=null; // account shown on the welcome screen
+function showWelcome(aId){$('#title').style.display='flex';$('#title').classList.add('welcome');document.body.classList.add('welcomeon');wfxStart();
+ if(aId)welA=aId;if(!accById(welA))welA=(ACC.last&&accById(ACC.last.a)?ACC.last.a:ACC.accounts[0].id);
+ const a=accById(welA),card=$('#tcard'),last=ACC.last&&ACC.last.a===a.id?ACC.last.c:null;
+ const chars=[...a.chars].sort((x,y)=>(y.played||0)-(x.played||0));
+ card.innerHTML=`<div class="crest" aria-hidden="true"><canvas id="sigil" width="264" height="264"></canvas></div>
+ <h1 class="wt" aria-label="${esc(LW('realm','Veslandia'))}">${[...LW('realm','Veslandia')].map((ch,i)=>`<span aria-hidden="true" style="--i:${i}">${esc(ch)}</span>`).join('')}</h1>
+ <div class="rule" aria-hidden="true"><i></i><b>✦</b><i></i></div><div class="sub">${esc(LW('messages.welcomeSub',''))}</div><div class="wspace"></div>
+ <div class="accs" role="tablist">${ACC.accounts.map(x=>`<button class="btn sm${x.id===a.id?' on':''}" data-acc="${x.id}" role="tab">${esc(x.name)}</button>`).join('')}<button class="btn sm" data-wa="newacc" title="Add an account">+ Account</button></div>
+ <h3 class="wh">${esc(a.name)} — choose a character <button class="lnk" data-wa="renacc">rename</button>${ACC.accounts.length>1?' · <button class="lnk" data-wa="delacc">remove</button>':''}</h3>
+ <div class="chars">${chars.map((c,n)=>`<div class="ch${c.id===last?' last':''}" style="--n:${n}" data-play="${c.id}" role="button" tabindex="0" aria-label="Play ${esc(c.name)}">
+  ${c.id===last?'<span class="rib">Last played</span>':''}<canvas width="240" height="300" data-pv="${c.id}"></canvas>
+  <div class="ci"><b>${esc(c.name)}</b><span>${esc(TPL[c.tpl]?TPL[c.tpl].n:'Adventurer')}${c.top?' · '+esc(cap(c.top[0]))+' '+c.top[1]:''}</span><span class="muted">${esc(placeName(c.map))}</span><span class="muted">Played ${ago(c.played||c.created)}</span></div>
+  <button class="lnk del" data-del="${c.id}" aria-label="Delete ${esc(c.name)}">delete</button></div>`).join('')}
+  ${a.chars.length<MAXCH?`<div class="ch new" style="--n:${chars.length}" data-wa="newchar" role="button" tabindex="0"><div class="plus">+</div><div class="ci"><b>New character</b><span class="muted">${a.chars.length}/${MAXCH} slots used</span></div></div>`:''}</div>
+ <div class="wf"><button class="syncbtn" id="syncBtn" type="button"><span></span></button><span class="saying" id="wsay">${esc(LORE&&LORE.randomSaying?LORE.randomSaying():'')}</span><small>v${GAME_VERSION}${LORE?' · Lore v'+LORE.LORE_VERSION:''}</small></div>`;
+ card.querySelectorAll('[data-pv]').forEach(cv=>{const c=charById(a,cv.dataset.pv),g=cv.getContext('2d');drawHero(g,120,284,4.8,c.look,c.eq||{},{d8:1})});welcomeFX();Sync.paint();
+ card.onclick=e=>{const t=e.target;
+  if(t.closest('#syncBtn')){Sync.sheet();return}
+  if(t.dataset.acc){showWelcome(t.dataset.acc);return}
+  if(t.dataset.del){e.stopPropagation();deleteChar(a.id,t.dataset.del);return}
+  const w=t.closest('[data-wa]');if(w){const k=w.dataset.wa;
+   if(k==='newchar'){showCreator(a.id);return}
+   if(k==='newacc'){const n=(prompt('Name for the new account (e.g. Emma)')||'').trim().slice(0,16);if(n){const x={id:uid(),name:n,chars:[],renamed:Date.now()};ACC.accounts.push(x);accSave();Sync.soon();showWelcome(x.id)}return}
+   if(k==='renacc'){const n=(prompt('Rename this account',a.name)||'').trim().slice(0,16);if(n){a.name=n;a.renamed=Date.now();delete a.auto;accSave();Sync.soon();showWelcome(a.id)}return}
+   if(k==='delacc'){if(a.chars.length){alert('Delete this account\'s characters first.');return}if(confirm(`Remove the empty account "${a.name}"?`)){ACC.accounts=ACC.accounts.filter(x=>x!==a);(ACC.gone||(ACC.gone={}))[a.id]=Date.now();accSave();Sync.soon();showWelcome()}return}}
+  const p=t.closest('[data-play]');if(p)welcomeGo(()=>playChar(a.id,p.dataset.play))};
+ card.onkeydown=e=>{const p=e.target.closest('[data-play]');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();welcomeGo(()=>playChar(a.id,p.dataset.play))}}}
+
+/* ---------- character creator (only from "New character") ---------- */
+// This is the old showTitle(), renamed. Changes: takes the account id, adds a Back button,
+// no "Continue" button, no "replaces your saved character" warning, and Begin calls addChar().
+function showCreator(aId){$('#title').style.display='flex';$('#title').classList.remove('welcome');document.body.classList.remove('welcomeon');const card=$('#tcard'),A=accById(aId);
  const sw=(arr,key)=>`<div class="swrow">${arr.map((c,i)=>`<div class="sw${cc[key]===i?' sel':''}" data-cc="${key}" data-i="${i}" style="background:${Array.isArray(c)?c[1]:c}" title="${Array.isArray(c)?c[0]:''}"></div>`).join('')}</div>`;
- card.innerHTML=`<h1>Veslandia</h1><div class="sub">${esc(LW('messages.titleSub','Make your adventurer.'))}<br><small>v${GAME_VERSION}</small></div>
- ${saved&&!force?`<div style="text-align:center;margin-bottom:14px"><button class="btn gold" id="cont">Continue as ${esc(saved.name)}</button></div><h3>Or start a new character</h3>`:''}
+ card.innerHTML=`<h1>${esc(LW('realm','Veslandia'))}</h1><div class="sub">${esc(LW('messages.titleSub','Make your adventurer.'))}<br><small>New character for ${esc(A.name)}</small></div>
+ <div style="margin-bottom:10px"><button class="btn sm" id="ccback">← Back to characters</button></div>
  <div class="cc"><div><h3>Name</h3><div class="namerow"><input type="text" id="ccn" maxlength="16" placeholder="Type a name" value="${esc(cc.name)}"><button class="btn sm" id="rnd">Random</button><button class="btn sm" id="clr">Clear</button></div>
  <h3>Path</h3><div class="tpls">${Object.entries(TPL).map(([k,t])=>`<button class="tpl${cc.tpl===k?' sel':''}" data-tpl="${k}"><b>${t.n}</b>${t.d}</button>`).join('')}</div>
  <h3>Skin</h3>${sw(SKINS,'skin')}<h3>Hair</h3>${sw(HAIRS,'hair')}<div class="tabs" style="margin-top:6px">${['Short','Long','Bald'].map((n,i)=>`<button class="btn sm${cc.hs===i?' on':''}" data-hs="${i}">${n}</button>`).join('')}</div>
+ <h3>Body</h3><div class="tabs">${[['m','Masculine'],['f','Feminine']].map(([k,n])=>`<button class="btn sm${(cc.body||'m')===k?' on':''}" data-body="${k}">${n}</button>`).join('')}</div>
  <h3>Outfit color <span class="muted" style="font:400 13px 'Alegreya Sans'">(robe, armor, hat)</span></h3><div class="swrow"><div class="sw${cc.outer===-1?' sel':''}" data-cc="outer" data-i="-1" title="Natural" style="background:repeating-linear-gradient(45deg,#9a7a50 0 5px,#c4ccd6 5px 10px)"></div>${HUES.map((c,i)=>`<div class="sw${cc.outer===i?' sel':''}" data-cc="outer" data-i="${i}" title="${c[0]}" style="background:${c[1]}"></div>`).join('')}</div>
  <h3>Shirt</h3>${sw(HUES,'shirt')}<h3>Pants</h3>${sw(HUES,'pants')}</div>
- <div><canvas id="prev" width="340" height="440"></canvas><button class="btn gold" id="begin" style="width:100%;margin-top:12px">Begin adventure</button>${saved&&force?'<div class="muted" style="margin-top:6px">This replaces your saved character on this device.</div>':''}</div></div>`;
+ <div><canvas id="prev" width="340" height="440"></canvas><button class="btn gold" id="begin" style="width:100%;margin-top:12px">Begin adventure</button></div></div>`;
  const pv=()=>{const c=$('#prev'),g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,340,440);const t=TPL[cc.tpl],eq={shirt:{d:'shirt',h:HUES[cc.shirt][1]},pants:{d:'pants',h:HUES[cc.pants][1]},feet:{d:'shoes'}};
-  for(const a of t.items()){const d=ID[a[0]];if(d.slot)eq[d.slot]={d:a[0],h:cc.outer>=0&&OUTER.has(d.slot)?HUES[cc.outer][1]:typeof a[1]==='string'?a[1]:undefined}}drawHuman(g,170,400,6.5,{skin:SKINS[cc.skin],hair:HAIRS[cc.hair],hs:cc.hs},eq,{d8:1})};pv();
- card.onclick=e=>{const t=e.target;if(t.dataset.cc){cc[t.dataset.cc]=+t.dataset.i;cc.name=$('#ccn').value;showTitle(force)}else if(t.closest('[data-tpl]')){cc.tpl=t.closest('[data-tpl]').dataset.tpl;cc.name=$('#ccn').value;showTitle(force)}else if(t.dataset.hs){cc.hs=+t.dataset.hs;cc.name=$('#ccn').value;showTitle(force)}};
- $('#rnd').onclick=e=>{e.stopPropagation();$('#ccn').value=cc.name=rname()};$('#clr').onclick=e=>{e.stopPropagation();$('#ccn').value=cc.name='';$('#ccn').focus()};
- if($('#cont'))$('#cont').onclick=()=>{if(load(saved))startGame(false)};
- $('#begin').onclick=()=>{const n=$('#ccn').value.trim()||rname();if(P)ents=ents.filter(e=>e!==P);
-  newPlayer(n,cc.tpl,{skin:SKINS[cc.skin],hair:HAIRS[cc.hair],hs:cc.hs},{shirt:HUES[cc.shirt][1],pants:HUES[cc.pants][1],outer:cc.outer>=0?HUES[cc.outer][1]:null});save();startGame(true)}}
-function startGame(fresh){document.body.classList.toggle('mmon',MM.on);document.body.classList.toggle('joyon',!joyEl.classList.contains('off'));joyApply();clockOff=DAYLEN*.1-performance.now();$('#title').style.display='none';$('#dead').style.display='none';buildQuick();hudKey='';updHUD();
+  for(const a of t.items()){const d=ID[a[0]];if(d.slot)eq[d.slot]={d:a[0],h:cc.outer>=0&&OUTER.has(d.slot)?HUES[cc.outer][1]:typeof a[1]==='string'?a[1]:undefined}}drawHero(g,170,400,6.5,{skin:SKINS[cc.skin],hair:HAIRS[cc.hair],hs:cc.hs,...(cc.body==='f'?{body:'f'}:{})},eq,{d8:1})};pv();
+ card.onclick=e=>{const t=e.target;if(t.dataset.cc){cc[t.dataset.cc]=+t.dataset.i;cc.name=$('#ccn').value;showCreator(aId)}else if(t.closest('[data-tpl]')){cc.tpl=t.closest('[data-tpl]').dataset.tpl;cc.name=$('#ccn').value;showCreator(aId)}else if(t.dataset.hs){cc.hs=+t.dataset.hs;cc.name=$('#ccn').value;showCreator(aId)}else if(t.dataset.body){cc.body=t.dataset.body;cc.name=$('#ccn').value;if(!cc.name||cc.name===cc.rolled)cc.name=cc.rolled=rname(cc.body);showCreator(aId)}};
+ $('#rnd').onclick=e=>{e.stopPropagation();$('#ccn').value=cc.name=cc.rolled=rname(cc.body)};$('#clr').onclick=e=>{e.stopPropagation();$('#ccn').value=cc.name='';$('#ccn').focus()};
+ $('#ccback').onclick=e=>{e.stopPropagation();cc.name=$('#ccn').value;showWelcome(aId)};
+ $('#begin').onclick=()=>{const n=$('#ccn').value.trim()||rname(cc.body);if(P)ents=ents.filter(e=>e!==P);
+  newPlayer(n,cc.tpl,{skin:SKINS[cc.skin],hair:HAIRS[cc.hair],hs:cc.hs,...(cc.body==='f'?{body:'f'}:{})},{shirt:HUES[cc.shirt][1],pants:HUES[cc.pants][1],outer:cc.outer>=0?HUES[cc.outer][1]:null});addChar(aId);cc.name=cc.rolled=rname(cc.body);startGame(true)}}
+function startGame(fresh){document.body.classList.toggle('mmon',MM.on);document.body.classList.toggle('joyon',!joyEl.classList.contains('off'));joyApply();clockOff=DAYLEN*.1-performance.now();$('#title').style.display='none';$('#title').classList.remove('welcome');document.body.classList.remove('welcomeon');$('#dead').style.display='none';buildQuick();hudKey='';updHUD();
  if(fresh){log(LWf('messages.welcome',{name:P.name},'Welcome, {name}.'),'loot');if(LW('messages.townSafe'))log(LW('messages.townSafe'),'sys');setTimeout(()=>toast('To fight: tap a monster, or press the red Attack button. Move with the joystick, by tapping the ground, or with a controller.',7000),1200);const h=ents.find(e=>e.role==='healer');if(LW('messages.healerWelcome'))say(h,LW('messages.healerWelcome'),'#ffe08a')}
  else log(LWf('messages.welcomeBack',{name:P.name},'Welcome back, {name}.'),'loot')}
-initSpawns();showTitle(false);requestAnimationFrame(loop);
+initSpawns();accLoad();showWelcome();Sync.run();requestAnimationFrame(loop);
 window.__V={hurtE:(e,n,s)=>damage(e,n,s),talk:n=>talk(n),attackEnt:e=>attackEnt(e),now:()=>now,step:ms=>{now+=ms;frameDt=ms;for(const f of fx)0;render()},fxPush:o=>fx.push(o),vx:{vxImpact,vxHit,vxBolt,vxHeal,vxRune,vxBeam,vxDeath,vxBlock,vxPuff,VX},get stick(){return stick},drawHuman,drawMob,MD,zoom:z=>{zoomMul=z;setZoom()},proj:(x,y)=>proj(x,y),useItem:it=>useItem(it),setTod:f=>{clockOff=f*DAYLEN-performance.now()},get P(){return P},ents:()=>ents,MAPS,tap,openPanel,cast,ID,genLoot};
 }
 </script>

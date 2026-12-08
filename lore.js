@@ -1,11 +1,11 @@
 // Veslandia lore data: statues, banners, posters, NPC chatter.
-// Lore version 1.1. Source of truth for the story: LORE.md (bump LORE_VERSION and LORE.md together)
+// Lore version 1.2. Source of truth for the story: LORE.md (bump LORE_VERSION and LORE.md together)
 // Usage: VESLANDIA_LORE.randomChatter('guard')  -> a random line
 //        VESLANDIA_LORE.posters / .banners / .statues for placing props
 
 (function (root) {
   const LORE = {
-    LORE_VERSION: '1.1',
+    LORE_VERSION: '1.2',
     year: 'AD 1000',
 
 
@@ -26,13 +26,15 @@
         cryptUp: 'To the surface', frostUp: 'Up to the Shadecrypt', cryptDown: 'Deeper still'
       },
       npcs: {
-        banker: { name: 'Tobias', title: 'the Banker', greet: 'Welcome to the Bank of Brightvale. Your coin is safe with us.' },
-        smith: { name: 'Garrick', title: 'the Blacksmith', greet: 'Steel for the brave! Have a look.' },
-        tailor: { name: 'Mira', title: 'the Tailor', greet: 'Fine cloth in every color. Dye tubs too!' },
-        mage: { name: 'Aldous', title: 'the Mage', greet: 'Reagents, scrolls and spellbooks. Knowledge is power.' },
-        inn: { name: 'Sigrun', title: 'the Alewife', greet: 'Welcome to the Mead Hall! Bread, cheese and good mead.' },
-        healer: { name: 'Ellen', title: 'the Healer', greet: 'Peace be with you. Bandages and potions here, friend.' }
+        banker: { name: 'Tobias', body: 'm', title: 'the Banker', greet: 'Welcome to the Bank of Brightvale. Your coin is safe with us.' },
+        smith: { name: 'Garrick', body: 'm', title: 'the Blacksmith', greet: 'Steel for the brave! Have a look.' },
+        tailor: { name: 'Mira', body: 'f', title: 'the Tailor', greet: 'Fine cloth in every color. Dye tubs too!' },
+        mage: { name: 'Aldous', body: 'm', title: 'the Mage', greet: 'Reagents, scrolls and spellbooks. Knowledge is power.' },
+        inn: { name: 'Sigrun', body: 'f', title: 'the Alewife', greet: 'Welcome to the Mead Hall! Bread, cheese and good mead.' },
+        healer: { name: 'Ellen', body: 'f', title: 'the Healer', greet: 'Peace be with you. Bandages and potions here, friend.' }
       },
+      // job titles for shopkeepers in future towns: any role can be any person
+      roleTitles: { banker: 'the Banker', smith: 'the Blacksmith', tailor: 'the Tailor', mage: 'the Mage', inn: 'the Innkeeper', healer: 'the Healer', guard: 'the Ember Warden', farmer: 'the Farmer' },
       townsfolkTitles: { guard: 'the Ember Warden', farmer: 'the Farmer', child: '' },
       bosses: {
         boneking: { name: 'the Bone King', death: 'The Bone King crumbles! A great treasure awaits.' },
@@ -205,6 +207,43 @@
         'They say the dark is cruel. I find it rather kind.',
         'I missed the Dawn-Hymn again. Overslept. Don’t tell the Kindlers.'
       ]
+    },
+
+    // Random names: the player's Random button and generated townsfolk.
+    // Any name pool can go with any role or job. Canon characters' names are left out
+    // so random people never share a name with someone important.
+    names: {
+      feminine: [
+        'Astrid', 'Sigrid', 'Ingrid', 'Solveig', 'Ragnhild', 'Gunnhild', 'Thyra', 'Helga',
+        'Hilda', 'Liv', 'Ylva', 'Runa', 'Eira', 'Dagny', 'Embla', 'Gudrun',
+        'Brynja', 'Saga', 'Tove', 'Signe', 'Linnea', 'Asta', 'Alva', 'Inga',
+        'Kari', 'Hedda', 'Maren', 'Ragna', 'Siv', 'Tora', 'Valdis', 'Yrsa',
+        'Svala', 'Hildur', 'Aslaug', 'Unn', 'Thordis', 'Eydis', 'Jorunn', 'Katla',
+        'Gerd', 'Herdis', 'Edda', 'Elin', 'Frida', 'Idun', 'Nanna', 'Oddny',
+        'Revna', 'Sunniva', 'Solrun', 'Svanhild', 'Vigdis', 'Freya', 'Bergdis', 'Halla',
+        'Ingeborg', 'Kelda', 'Rannveig', 'Vala'
+      ],
+      masculine: [
+        'Arne', 'Bjorn', 'Einar', 'Erik', 'Gunnar', 'Halvard', 'Ivar', 'Kjell',
+        'Leif', 'Sigurd', 'Thorvald', 'Ulf', 'Vidar', 'Asger', 'Bodvar', 'Dag',
+        'Eyvind', 'Hrolf', 'Sten', 'Torsten', 'Yngvar', 'Ketil', 'Rune', 'Orm',
+        'Hakon', 'Knut', 'Magnus', 'Njal', 'Olav', 'Steinar', 'Trygve', 'Arvid',
+        'Brand', 'Finn', 'Geir', 'Hallstein', 'Jarle', 'Odd', 'Sindre', 'Torleif',
+        'Vemund', 'Alvar', 'Egil', 'Frode', 'Gisli', 'Hauk', 'Ingvar', 'Ottar',
+        'Roald', 'Snorri', 'Tore', 'Ragnar', 'Sverre', 'Grim', 'Solmund', 'Dagfinn',
+        'Eskil', 'Torbjorn'
+      ],
+      // canon characters (lore.js / LORE.md); never handed out at random
+      reserved: ['Vesla', 'Hrimgar', 'Oswin', 'Tobias', 'Garrick', 'Mira', 'Aldous', 'Sigrun', 'Ellen', 'Harald']
+    },
+
+    // body: 'f' feminine, 'm' masculine, anything else = either pool.
+    // rnd: optional random function (townsfolk pass their seeded one so names stay the same each load)
+    randomName(body, rnd) {
+      const r = typeof rnd === 'function' ? rnd : Math.random;
+      const n = this.names;
+      const pool = body === 'f' ? n.feminine : body === 'm' ? n.masculine : n.feminine.concat(n.masculine);
+      return pool[Math.floor(r() * pool.length)];
     },
 
     randomChatter(role) {

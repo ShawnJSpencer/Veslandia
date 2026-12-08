@@ -10,6 +10,10 @@
 - Roofs: textures fixed to the roof, no gaps
 
 ## Later (saved for after the base game feels good)
+- Optional 4-digit PIN per account (from #6)
+- Hand-painted parallax "diorama" welcome backdrop for an almost-3D feel (from #7)
+- Sun-angled shadows for pixel characters, and pixel sprites for zombies, draugr, trolls and skeletons (from #11/#12)
+- Settings toggle for pixel vs. drawn characters (`PXHERO_ON`) (from #12)
 - More towns across Veslandia
 - Rideable horses
 - Archery (bowcraft, bows and arrows)

@@ -1,6 +1,6 @@
 # Veslandia: Lore Bible
 
-**Lore version 1.1** (matches `LORE_VERSION` in `lore.js`; bump both together)
+**Lore version 1.2** (matches `LORE_VERSION` in `lore.js`; bump both together)
 
 This is the story behind the world. For now it drives **statues, banners, posters, and NPC chatter**. Later it becomes the main plot and the quests. The in-game text lives in `js/lore.js`. This document is the source of truth behind it.
 
@@ -213,3 +213,16 @@ These are possible twists to grow into quests. Pick, mix, or discard.
 ## 14. Where in-game names live (v1.1)
 
 Every name and line of story text the game shows lives in `lore.js` under `LORE.world`: place names and signs, the six shopkeepers (names, titles, greetings), townsfolk titles (Ember Warden, Farmer), boss names and death lines, monster casting words (the Bone King's "Mortis Umbra!" is a prayer to the Long Night), the player's spell words of power, unique items (Frostbite), and the welcome, revive and travel messages. `index.html` only reads them.
+
+## 15. People, names and roles (v1.2)
+- **Any job in Veslandia can be held by anyone.** No role belongs to men or to women: banker, smith,
+  innkeeper, healer, mage, Ember Warden, Kindler, farmer, even jarl. New towns mix them freely and
+  never copy Brightvale's lineup. Shopkeepers in new towns use the neutral `roleTitles` in lore.js.
+- **Brightvale's canon cast:** Tobias the Banker (m), Garrick the Blacksmith (m), Mira the Tailor (f),
+  Aldous the Mage (m), Sigrun the Alewife (f), Ellen the Healer (f).
+- **Other named characters:** Vesla Everdawn (f), Hrimgar the Hollow King (m), High Kindler Oswin Brandt (m),
+  the Quiet Mother (f), Old Harald (m, tavern gossip).
+- **Random names** come from `LORE.names` (feminine and masculine lists). Sun and day names such as Sunniva,
+  Solveig, Solrun, Dagny, Dagfinn and Solmund are popular because of Vesla.
+- Canon names are kept off the random lists (`names.reserved`). When a new named character is added,
+  add them to this section and to `names.reserved`.
