@@ -264,11 +264,12 @@ body.welcomeon #hud,body.welcomeon #bag,body.welcomeon #mm,body.welcomeon #bar,b
 <script src="pxsprites.js"></script>
 <script src="pxhero.js"></script>
 <script src="pxbeasts.js"></script>
+<script src="pxundead.js"></script>
 <script>
 {
 'use strict';
 // GAME VERSION: bump on every push (see CLAUDE.md). Format MAJOR.MINOR.PATCH
-const GAME_VERSION='1.7.0';
+const GAME_VERSION='1.8.0';
 const LORE=window.VESLANDIA_LORE||null;
 // Runes (runes.js): signs, carvings and speech in the Northern Tongue. Modes: 'both' (runes + translation), 'runes', 'off'
 const RUNES=window.VESLANDIA_RUNES||null;let RUNE_MODE='both';try{RUNE_MODE=localStorage.getItem('veslandia_runes')||'both'}catch(e){}
@@ -1486,9 +1487,19 @@ function pxBeast(g,x,y,s,e,o){if(typeof PXS==='undefined'||!PXS.beast)return fal
  const f=o.face&&o.face.f||1,sc=s*(BSC[kind]||1)*(kind==='bear'?1:(d.big||1));
  g.save();g.translate(x,y);if(o.ghost)g.globalAlpha=.45;g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(0,0,c.width*.3*sc,4.4*sc,0,0,7);g.fill();
  g.translate(sp>0?Math.sin(sp*Math.PI)*4*s*f:0,0);g.scale(f*sc,sc);g.imageSmoothingEnabled=false;g.drawImage(c,-c.width/2,-c.ay);g.restore();return true}
+// pixel dungeon creatures (pxundead.js): skeletons (+ bone mage, ice wraith, Bone King), zombie, draugr (+ Draugr Jarl), frost troll, cave bat
+const PXD={},DNK={troll:1.28,draugr:1.06,jarl:1.06};let PXDn=0;
+function pxDungeon(g,x,y,s,e,o){if(typeof PXS==='undefined'||!PXS.dungeon)return false;const d=e.def,k=d.draw;
+ const kind=k==='skel'?(d.id==='bonemage'||d.id==='wraith'||d.id==='boneking'?d.id:'skel'):k==='draugr'?(d.id==='jarl'?'jarl':'draugr'):k;if(!PXS.dungeonKinds.includes(kind))return false;
+ const bat=kind==='bat',v=bat?null:pxView(o),fr=bat?Math.floor(now/70+(e.id||0))%4:v.fr,ang=bat?0:v.ang,back=bat?false:v.back,key=kind+'|'+(back?1:0)+'|'+fr+'|'+ang;
+ let c=PXD[key];if(!c){if(++PXDn>900){for(const q in PXD)delete PXD[q];PXDn=0}try{c=PXD[key]=PXS.dungeon(kind,fr,{back,ang}).toCanvas(PXS.PAL[kind])}catch(err){console.warn(err);return false}}
+ const sc=s*(d.big||1)/(DNK[kind]||1),t=now/1000,lift=bat?(26+Math.sin(t*3+(e.id||0))*3)*s:kind==='wraith'?(3+Math.sin(t*2+(e.id||0))*1.5)*s:0;
+ g.save();g.translate(x,y);if(o.ghost)g.globalAlpha=.45;g.fillStyle=bat||kind==='wraith'?'rgba(0,0,0,.18)':'rgba(0,0,0,.3)';g.beginPath();g.ellipse(0,0,(bat?6:c.width*.24)*sc,(bat?2:4.2)*sc,0,0,7);g.fill();
+ g.translate(0,-lift);g.scale(bat||!v.flip?sc:-sc,sc);g.imageSmoothingEnabled=false;g.drawImage(c,-c.width/2,-c.ay);g.restore();return true}
 function drawMob(g,x,y,s,e){const o={d8:e.d8,face:e.face,walk:e.wp,moving:e.mv,swing:swingP(e)};const k=e.def.draw;
  if(k==='orc'&&typeof PXS!=='undefined'&&pxMob(g,x,y,s*(e.def.big||1)/(e.t==='orccap'?1.15:1),e,{...o,ghost:e.dead}))return;
  if((k==='wolf'||k==='spider'||k==='rat'||k==='slime')&&pxBeast(g,x,y,s,e,o))return;
+ if((k==='skel'||k==='zombie'||k==='draugr'||k==='troll'||k==='bat')&&pxDungeon(g,x,y,s,e,{...o,ghost:e.dead}))return;
  if(k==='skel')drawSkel(g,x,y,s,e,o);
  else if(k==='orc'||k==='zombie'||k==='draugr'||k==='troll'){const sc=s*(e.def.big||1);drawHuman(g,x,y,sc,OLOOK[k],OEQ[e.t]||OEQ[k],{...o,armsOut:k==='zombie',eyes:k==='orc'?'#e03020':k==='draugr'?'#7fd0ff':k==='troll'?'#ffd040':null})}
  else drawBeast(g,x,y,s,e,o)}
