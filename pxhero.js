@@ -21,6 +21,7 @@ function heroPal(look={},eq={},hf){const fem=look.body==='f',hue=it=>it&&(hf?hf(
   blade:'#cdd6e0',metal:'#9aa4b0',haft:'#6a4426',wood:'#7a5230',strap:'#4a2e1a',trim:'#e2b440',plume:'#c03a2a',page:'#efe4c8',
   rune:['#e0faff','#9fe6ff','#6ac8f0','#3a90c0','#2a6a90','#18384a']}}
 
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
 function hero(f=0,look={},eq={},o={}){const s=new Spr(44,67,61),back=!!o.back,G=PXS.gait(f,back),b=G.b,fem=look.body==='f',ang=o.ang||0;
  const d=k=>eq[k]&&eq[k].d,P=(pts,dy=b)=>pts.map(([x,y])=>[x,y+dy]);
  const ring=(m,y0,y1)=>{for(let y=Math.round(y0);y<=y1;y++)for(let x=0;x<44;x++)if(s.at(x,y)===m&&y%2===0&&(x+(y>>1))%2)s.put(x,y,m,Math.min(4,s.s[y*44+x]+1))};
@@ -105,11 +106,14 @@ function hero(f=0,look={},eq={},o={}){const s=new Spr(44,67,61),back=!!o.back,G=
  const Wl=(x0,y0,x1,y1,m,sh)=>{const[a,e]=R(x0,y0+b),[g,h]=R(x1,y1+b);s.line(a,e,g,h,m,sh)},Wp=(pts,m,o)=>s.poly(pts.map(([x,y])=>R(x,y+b)),m,o),We=(x,y,rx,ry,m,o)=>{const[a,e]=R(x,y+b);s.ell(a,e,rx,ry,m,o)};
  const wd=d('hand');
  if(wd==='staff'){Wl(14.6,42,8.4,4,'wood',3);Wl(15.2,42,9,4,'wood',2);We(8.6,3,2.4,2.4,'rune',{lo:0,hi:3});We(8.2,2.5,.8,.8,'rune',{lo:0,hi:0})}
- s.poly([[11.5+ax,20+b],[16+ax-aw,20+b],[15.5+ax-aw,27+b],[11.5+ax,27+b]],sleeve,{lo:0,hi:3});
- s.poly([[11.6+ax,27+b],[15.4+ax-aw,27+b],[15+ax-aw,32+b],[12+ax,32+b]],d('gloves')?'gloves':sleeve,{lo:0,hi:3});
- if(d('chest')==='pchest')s.line(11.8+ax,26.6+b,15.2+ax-aw,26.6+b,'chest',0);
- if(d('gloves')==='rgloves')ring('gloves',27,36);
- if(d('gloves')==='pgloves'){s.poly([[11+ax,28.4+b],[16+ax-aw,28.4+b],[15.6+ax-aw,30.4+b],[11.4+ax,30.4+b]],'gloves',{lo:0,hi:3});s.line(11.4+ax,28.4+b,15.6+ax-aw,28.4+b,'gloves',0)}
+ // bare-handed punch: the swing angle drives a jab (pull back on the wind-up, then the fist drives forward and up)
+ const pj=!wd&&ang?clamp(ang/1.9,-.25,1):0,ex=-4*pj,ey=-3*pj,fx=-9*pj,fy=-7*pj;
+ s.poly([[11.5+ax,20+b],[16+ax-aw,20+b],[15.5+ax-aw+ex,27+b+ey],[11.5+ax+ex,27+b+ey]],sleeve,{lo:0,hi:3});
+ s.poly([[11.6+ax+ex,27+b+ey],[15.4+ax-aw+ex,27+b+ey],[15+ax-aw+fx,32+b+fy],[12+ax+fx,32+b+fy]],d('gloves')?'gloves':sleeve,{lo:0,hi:3});
+ const fist=()=>{if(pj<=.15)return;s.poly([[11.6+ax+ex,27+b+ey],[15.4+ax-aw+ex,27+b+ey],[15+ax-aw+fx,32+b+fy],[12+ax+fx,32+b+fy]],d('gloves')?'gloves':sleeve,{lo:0,hi:3});s.ell(13.4+ax-aw/2+fx,33+b+fy,2.2,1.9,d('gloves')?'gloves':'skin',{lo:0,hi:3})};fist();
+ if(d('chest')==='pchest'&&!pj)s.line(11.8+ax,26.6+b,15.2+ax-aw,26.6+b,'chest',0);
+ if(d('gloves')==='rgloves'&&!pj)ring('gloves',27,36);
+ if(d('gloves')==='pgloves'){s.poly([[11+ax+fx*.6,28.4+b+fy*.6],[16+ax-aw+fx*.6,28.4+b+fy*.6],[15.6+ax-aw+fx*.7,30.4+b+fy*.7],[11.4+ax+fx*.7,30.4+b+fy*.7]],'gloves',{lo:0,hi:3});s.line(11.4+ax+fx*.6,28.4+b+fy*.6,15.6+ax-aw+fx*.6,28.4+b+fy*.6,'gloves',0)}
  const blade=(x0,y0,x1,y1,w,curve)=>{const L2=Math.hypot(x1-x0,y1-y0),ux=(x1-x0)/L2,uy=(y1-y0)/L2,nx=-uy,ny=ux;
   for(let i=0;i<=L2*3;i++){const t=i/(L2*3),bend=curve?Math.sin(t*Math.PI)*curve:0,cx=x0+(x1-x0)*t+nx*bend,cy=y0+(y1-y0)*t+ny*bend+b,ww=w*(t<.88?1:Math.max(.25,(1-t)/.12));
    for(let k=-w;k<=w;k+=.5){if(Math.abs(k)>ww/2)continue;const[px,py]=R(cx+nx*k,cy+ny*k);s.put(px,py,'blade',k<-ww/4?0:k<.25?1:k<ww/4?2:3)}}};
@@ -129,5 +133,5 @@ function hero(f=0,look={},eq={},o={}){const s=new Spr(44,67,61),back=!!o.back,G=
   s.line(25.6,30+b,30.5,25.6+b,'trim',1);s.line(30.5,25.6+b,35.4,30+b,'trim',2);s.line(25.6,31+b,30.5,26.6+b,'trim',2);s.line(30.5,26.6+b,35.4,31+b,'trim',3);s.ell(30.5,24.6+b,1,1,'trim',{lo:0,hi:1})}
  if(sd==='buckler'){const cx=30.5,cy=30.5+b;s.ell(cx,cy,6.2,6.2,'metal',{lo:1,hi:4});s.ell(cx,cy,5.1,5.1,'shield',{lo:0,hi:4});for(let x=Math.round(cx-4);x<=cx+4;x+=2)for(let y=Math.round(cy-5);y<=cy+5;y++)if(s.at(x,y)==='shield')s.put(x,y,'shield',3);
   s.ell(cx,cy,2,2,'metal',{lo:0,hi:3});s.ell(cx-.6,cy-.6,.7,.7,'metal',{lo:0,hi:0})}
- s.outline();s.rim();return s}
+ if(typeof fist==='function')fist();s.outline();s.rim();return s}
 return{hero,heroPal,heroKnown}})());

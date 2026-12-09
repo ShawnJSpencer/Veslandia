@@ -263,11 +263,12 @@ body.welcomeon #hud,body.welcomeon #bag,body.welcomeon #mm,body.welcomeon #bar,b
 <script src="runes.js"></script>
 <script src="pxsprites.js"></script>
 <script src="pxhero.js"></script>
+<script src="pxbeasts.js"></script>
 <script>
 {
 'use strict';
 // GAME VERSION: bump on every push (see CLAUDE.md). Format MAJOR.MINOR.PATCH
-const GAME_VERSION='1.6.0';
+const GAME_VERSION='1.7.0';
 const LORE=window.VESLANDIA_LORE||null;
 // Runes (runes.js): signs, carvings and speech in the Northern Tongue. Modes: 'both' (runes + translation), 'runes', 'off'
 const RUNES=window.VESLANDIA_RUNES||null;let RUNE_MODE='both';try{RUNE_MODE=localStorage.getItem('veslandia_runes')||'both'}catch(e){}
@@ -1475,8 +1476,19 @@ function pxMob(g,x,y,s,e,o){if(typeof PXS==='undefined')return false;const kind=
  g.save();g.translate(x,y);if(o.ghost)g.globalAlpha=.45;
  g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(0,0,11*s*(kind==='orccap'?1.15:1),4.2*s,0,0,7);g.fill();
  g.scale(flip?-s:s,s);g.imageSmoothingEnabled=false;g.drawImage(c,-W/2,-(c.ay??H-3),W,H);g.restore();return true}
+// pixel surface beasts (pxbeasts.js): wolf, bear, spider (and frost spider), rat, slime. Falls back to the drawn version if the file is missing.
+const PXB={},BSC={wolf:.82,bear:.92,spider:.72,rat:.85,slime:.95};let PXBn=0;
+function pxBeast(g,x,y,s,e,o){if(typeof PXS==='undefined'||!PXS.beast)return false;const d=e.def,kind=d.id==='bear'?'bear':d.draw;if(!PXS.beastKinds.includes(kind))return false;const pal=d.id==='icespider'?'icespider':kind;
+ const fr=o.moving?1+Math.floor((((o.walk||0)%(2*Math.PI))+2*Math.PI)%(2*Math.PI)/(Math.PI/4))%8:0;
+ const sp=o.swing||0,atk=sp>0?Math.round(Math.sin(sp*Math.PI)*4)/4:0,idle=fr?0:Math.floor(now/450+(e.id||0)*.37)%4;
+ const key=pal+'|'+fr+'|'+atk+'|'+idle;let c=PXB[key];
+ if(!c){if(++PXBn>800){for(const k in PXB)delete PXB[k];PXBn=0}try{c=PXB[key]=PXS.beast(kind,fr,{atk,idle}).toCanvas(PXS.PAL[pal])}catch(err){console.warn(err);return false}}
+ const f=o.face&&o.face.f||1,sc=s*(BSC[kind]||1)*(kind==='bear'?1:(d.big||1));
+ g.save();g.translate(x,y);if(o.ghost)g.globalAlpha=.45;g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(0,0,c.width*.3*sc,4.4*sc,0,0,7);g.fill();
+ g.translate(sp>0?Math.sin(sp*Math.PI)*4*s*f:0,0);g.scale(f*sc,sc);g.imageSmoothingEnabled=false;g.drawImage(c,-c.width/2,-c.ay);g.restore();return true}
 function drawMob(g,x,y,s,e){const o={d8:e.d8,face:e.face,walk:e.wp,moving:e.mv,swing:swingP(e)};const k=e.def.draw;
  if(k==='orc'&&typeof PXS!=='undefined'&&pxMob(g,x,y,s*(e.def.big||1)/(e.t==='orccap'?1.15:1),e,{...o,ghost:e.dead}))return;
+ if((k==='wolf'||k==='spider'||k==='rat'||k==='slime')&&pxBeast(g,x,y,s,e,o))return;
  if(k==='skel')drawSkel(g,x,y,s,e,o);
  else if(k==='orc'||k==='zombie'||k==='draugr'||k==='troll'){const sc=s*(e.def.big||1);drawHuman(g,x,y,sc,OLOOK[k],OEQ[e.t]||OEQ[k],{...o,armsOut:k==='zombie',eyes:k==='orc'?'#e03020':k==='draugr'?'#7fd0ff':k==='troll'?'#ffd040':null})}
  else drawBeast(g,x,y,s,e,o)}
@@ -2305,23 +2317,23 @@ function render(){
   if(a<1)cx.globalAlpha=a;cx.drawImage(s.img,it.sx-s.ax*Z+ox,it.sy-s.ay*Z+oy,s.w*Z,s.h*Z);if(a<1)cx.globalAlpha=1;
   if(!BWALLS.has(o)&&o!==OB.DWALL){it.s=s;it.ox=ox;it.oy=oy;it.a=a;props.push(it)}}
  // roofs, then redraw anything standing in front of them
+ // (frontPass, defined below and hoisted) characters standing in front of a roof are drawn again on top of it. Props in front of those characters (statue, Hearth-Flame,
+ // well, trees, crates...) and anyone in front of those props are drawn again too, all in depth order, so nobody jumps in front of a statue.
+ const redrawProp=it=>{const o=it.o;if(o===OB.TREE)drawTree(it,it.a);else if(o===OB.FENCE||o===OB.LAMP||o===OB.BRAZIER)drawObjDyn(o,it.sx,it.sy,it.x,it.y,m);else if(o===OB.FOUNT)drawWell(it);
+  else{if(it.a<1)cx.globalAlpha=it.a;cx.drawImage(it.s.img,it.sx-it.s.ax*Z+it.ox,it.sy-it.s.ay*Z+it.oy,it.s.w*Z,it.s.h*Z);if(it.a<1)cx.globalAlpha=1}};
+ const inBld=e=>bl.some(b=>e.x>=b.x0&&e.x<=b.x1&&e.y>=b.y0&&e.y<=b.y1),ekey=e=>e.rx+e.ry+.05;
+ function frontPass(b){const over=ev.filter(e=>e.kind!=='corpse'&&!inBld(e)&&(e.rx>b.x1+.4||e.ry>b.y1+.4)&&e.rx>=b.x0-1&&e.ry>=b.y0-1&&e.rx<=b.x1+3&&e.ry<=b.y1+3);
+ if(over.length){const near=(it,e)=>{const[ex,ey]=proj(e.rx,e.ry);return Math.abs(it.sx-ex)<90*Z&&it.sy>ey&&it.sy-ey<230*Z};
+  const front=props.filter(it=>over.some(e=>it.k>ekey(e)&&near(it,e)));
+  const more=front.length?ev.filter(e=>e.kind!=='corpse'&&!over.includes(e)&&!inBld(e)&&front.some(it=>ekey(e)>it.k&&Math.abs(proj(e.rx,e.ry)[0]-it.sx)<90*Z)):[];
+  const pass=[...over,...more].map(e=>({k:ekey(e),e})).concat(front.map(it=>({k:it.k,it})));pass.sort((a,b)=>a.k-b.k);
+  for(const q of pass)q.e?drawE(q.e):redrawProp(q.it)}}
  const sortedB=bl.slice().sort((a,b)=>(a.x1+a.y1)-(b.x1+b.y1));
  for(const b of sortedB){const inside=inB(b);let a=inside?0:1;
   if(!inside&&P.x<=b.x1+1&&P.y<=b.y1+1&&P.x>=b.x0-4&&P.y>=b.y0-4&&!(P.x>b.x1||P.y>b.y1)){a=.4;occl=true}
   if(!inside&&cheb(P,{x:b.door[0],y:b.door[1]})<=2)a=Math.min(a,.45);
   if(!inside&&myB&&b!==myB&&b.x0+b.y0>myB.x0+myB.y0&&b.x0+b.y0-(P.x+P.y)<16&&Math.abs((b.x0+b.x1-b.y0-b.y1)/2-(P.x-P.y))<12)a=Math.min(a,.3);
-  if(a>0)drawRoof(b,a)}
- // characters standing in front of a roof are drawn again on top of it. Props in front of those characters (statue, Hearth-Flame,
- // well, trees, crates...) and anyone in front of those props are drawn again too, all in depth order, so nobody jumps in front of a statue.
- const redrawProp=it=>{const o=it.o;if(o===OB.TREE)drawTree(it,it.a);else if(o===OB.FENCE||o===OB.LAMP||o===OB.BRAZIER)drawObjDyn(o,it.sx,it.sy,it.x,it.y,m);else if(o===OB.FOUNT)drawWell(it);
-  else{if(it.a<1)cx.globalAlpha=it.a;cx.drawImage(it.s.img,it.sx-it.s.ax*Z+it.ox,it.sy-it.s.ay*Z+it.oy,it.s.w*Z,it.s.h*Z);if(it.a<1)cx.globalAlpha=1}};
- const inBld=e=>bl.some(b=>e.x>=b.x0&&e.x<=b.x1&&e.y>=b.y0&&e.y<=b.y1),ekey=e=>e.rx+e.ry+.05;
- const over=ev.filter(e=>e.kind!=='corpse'&&!inBld(e)&&sortedB.some(b=>(e.rx>b.x1+.4||e.ry>b.y1+.4)&&e.rx>=b.x0-1&&e.ry>=b.y0-1&&e.rx<=b.x1+3&&e.ry<=b.y1+3));
- if(over.length){const near=(it,e)=>{const[ex,ey]=proj(e.rx,e.ry);return Math.abs(it.sx-ex)<90*Z&&it.sy>ey&&it.sy-ey<230*Z};
-  const front=props.filter(it=>over.some(e=>it.k>ekey(e)&&near(it,e)));
-  const more=front.length?ev.filter(e=>e.kind!=='corpse'&&!over.includes(e)&&!inBld(e)&&front.some(it=>ekey(e)>it.k&&Math.abs(proj(e.rx,e.ry)[0]-it.sx)<90*Z)):[];
-  const pass=[...over,...more].map(e=>({k:ekey(e),e})).concat(front.map(it=>({k:it.k,it})));pass.sort((a,b)=>a.k-b.k);
-  for(const q of pass)q.e?drawE(q.e):redrawProp(q.it)}
+  b._ra=a;if(a>0){drawRoof(b,a);frontPass(b)}}
  if(occl&&!P.dead){cx.save();cx.globalAlpha=.5;drawE(P);cx.restore()}
  smoke=smoke.filter(s=>{const age=(now-s.t0)/1000;if(age>5)return false;const w=wind(),pp=P3(s.x+age*.35*w,s.y-age*.15*w,s.z+age*22);cx.fillStyle=`rgba(200,200,205,${(.45*(1-age/5)).toFixed(3)})`;cx.beginPath();cx.arc(pp[0],pp[1],(3+age*4+s.s*2)*Z,0,7);cx.fill();return true});
  // effects
@@ -2333,7 +2345,7 @@ function render(){
  if(amb>.02){dkx.setTransform(1,0,0,1,0,0);dkx.globalCompositeOperation='source-over';dkx.clearRect(0,0,dk.width,dk.height);dkx.fillStyle=m.dark?`rgba(0,0,0,${amb})`:`rgba(10,16,42,${amb})`;dkx.fillRect(0,0,dk.width,dk.height);dkx.globalCompositeOperation='destination-out';
   const DS=DPR*LDS,lr=(rx,ry,r,s=1)=>{const g=dkx.createRadialGradient(rx*DS,ry*DS,0,rx*DS,ry*DS,r*DS);g.addColorStop(0,`rgba(0,0,0,${s})`);g.addColorStop(.5,`rgba(0,0,0,${s*.8})`);g.addColorStop(1,'rgba(0,0,0,0)');dkx.fillStyle=g;dkx.beginPath();dkx.arc(rx*DS,ry*DS,r*DS,0,7);dkx.fill()};
   const warmL=[];lr(psx,psy-20*Z,(m.dark?300:240)*Z);
-  for(const L of m.lights){if(L.x<x0-4||L.x>x1+4||L.y<y0-4||L.y>y1+4)continue;const[sx,sy]=proj(L.x,L.y);const fl=L.fire?1+Math.sin(now/110+L.x)*.05+Math.sin(now/47+L.y)*.03:1;const r=L.r*Z*fl;const yy=sy-(L.lamp?38:L.fire?20:20)*Z;lr(sx,yy,r,L.win?.75:1);warmL.push([sx,yy,r])}
+  for(const L of m.lights){if(L.x<x0-4||L.x>x1+4||L.y<y0-4||L.y>y1+4)continue;if(L.b===undefined){if(L.win){const db=(m.blds||[]).find(b=>b.door[0]===L.x&&b.door[1]===L.y);L.b=db&&(L.y===db.y0||L.x===db.x0)?db:null}else L.b=(m.blds||[]).find(b=>L.x>=b.x0&&L.x<=b.x1&&L.y>=b.y0&&L.y<=b.y1)||null}const shut=L.b?(L.b._ra??1):0;if(shut>=.95)continue;const[sx,sy]=proj(L.x,L.y);const fl=L.fire?1+Math.sin(now/110+L.x)*.05+Math.sin(now/47+L.y)*.03:1;const r=L.r*Z*fl;const yy=sy-(L.lamp?38:L.fire?20:20)*Z;lr(sx,yy,r,(L.win?.75:1)*(1-shut));if(shut<.5)warmL.push([sx,yy,r])}
   for(const f of fx)if(f.k==='proj'&&f.map===P.map){const p=(now-f.t0)/f.dur,[sx,sy]=proj(f.x0+(f.e.rx-f.x0)*p,f.y0+(f.e.ry-f.y0)*p);lr(sx,sy-28*Z,90*Z)}
   cx.save();cx.setTransform(1,0,0,1,0,0);cx.drawImage(dk,0,0,cv.width,cv.height);cx.restore();
   cx.save();cx.globalCompositeOperation='lighter';for(const[sx,sy,r]of warmL){const g=cx.createRadialGradient(sx,sy,0,sx,sy,r*.7);g.addColorStop(0,`rgba(255,150,60,${(.16*Math.min(1,amb*1.6)).toFixed(3)})`);g.addColorStop(1,'rgba(255,150,60,0)');cx.fillStyle=g;cx.beginPath();cx.arc(sx,sy,r*.7,0,7);cx.fill()}cx.restore()}
