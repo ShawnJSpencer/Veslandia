@@ -21,7 +21,7 @@ function heroPal(look={},eq={},hf){const fem=look.body==='f',hue=it=>it&&(hf?hf(
   blade:'#cdd6e0',metal:'#9aa4b0',haft:'#6a4426',wood:'#7a5230',strap:'#4a2e1a',trim:'#e2b440',plume:'#c03a2a',page:'#efe4c8',
   rune:['#e0faff','#9fe6ff','#6ac8f0','#3a90c0','#2a6a90','#18384a']}}
 
-function hero(f=0,look={},eq={},o={}){const s=new Spr(44,64),b=[0,-1,0,-1][f],L=[0,1,0,-1][f],fem=look.body==='f',ang=o.ang||0,back=!!o.back;
+function hero(f=0,look={},eq={},o={}){const s=new Spr(44,67,61),back=!!o.back,G=PXS.gait(f,back),b=G.b,fem=look.body==='f',ang=o.ang||0;
  const d=k=>eq[k]&&eq[k].d,P=(pts,dy=b)=>pts.map(([x,y])=>[x,y+dy]);
  const ring=(m,y0,y1)=>{for(let y=Math.round(y0);y<=y1;y++)for(let x=0;x<44;x++)if(s.at(x,y)===m&&y%2===0&&(x+(y>>1))%2)s.put(x,y,m,Math.min(4,s.s[y*44+x]+1))};
  const robe=!!d('robe'),top=d('chest')?'chest':robe?'robe':'shirt';
@@ -31,17 +31,17 @@ function hero(f=0,look={},eq={},o={}){const s=new Spr(44,64),b=[0,-1,0,-1][f],L=
  if(fem&&look.hs===1)s.poly(P([[16.6,12],[27.4,12],[28.4,27],[15.6,27]]),'hair',{lo:2,hi:4}); // long hair falling down the back
  // ---- legs
  const legX=fem?[17.5,23.5]:[17,24],legW=fem?4:4.5,lg=d('legs'),pt=d('pants'),skirt=pt==='skirt'||pt==='kilt';
- for(const[i,lx]of legX.entries()){const sw=i?-L:L,X=v=>v+sw*.4;
+ for(const i of[0,1].sort((p,q)=>G.L[p].ay-G.L[q].ay)){const lx=legX[i],{ax,ay,lift}=G.L[i],fy=ay-lift,lo=fy<-.5?2:1,K=y=>(y-37)/16,X=(v,y)=>v+ax*K(y),Y=y=>y+fy*K(y);
   const lm=lg?'legs':skirt?'skin':'pants';
-  s.poly([[lx,37],[lx+legW,37],[X(lx+legW-.5),53],[X(lx+.4),53]],lm,{lo:1,hi:4});
-  if(lg==='llegs')for(let y=41;y<52;y+=3)s.line(lx+.5+sw*.2,y,lx+legW-1+sw*.2,y+1.5,'strap',3);
-  if(lg==='plegs'){s.ell(X(lx+legW/2),45,2.6,2,'legs',{lo:0,hi:3});s.line(X(lx+1.2),38,X(lx+1.2),52,'legs',0)}
-  if(!lg&&pt==='pants')s.line(X(lx+legW/2),40,X(lx+legW/2),52,'pants',3);
-  // feet
-  const fd=d('feet')||'boots',fx=lx+sw*.5;
-  if(fd==='boots'){s.poly([[fx-.6,52],[fx+legW+.5,52],[fx+legW+.9,60],[fx-1,60]],'feet',{lo:1,hi:3});s.rect(fx-1,60,fx+legW+.5,60,'feet',4);s.rect(fx-.6,52,fx+legW+.5,52,'feet',1)}
-  else if(fd==='shoes'){s.poly([[fx-.4,56.5],[fx+legW+.4,56.5],[fx+legW+.9,60],[fx-1,60]],'feet',{lo:1,hi:3});s.rect(fx-1,60,fx+legW+.5,60,'feet',4)}
-  else{s.poly([[fx-.2,55],[fx+legW+.2,55],[fx+legW+.6,60],[fx-.8,60]],'skin',{lo:1,hi:3});s.rect(fx-1,60,fx+legW+.5,60,'feet',3);s.line(fx-.4,57,fx+legW+.4,57,'feet',2);s.line(fx+legW/2,55,fx+legW/2,59,'feet',3)}}
+  s.poly([[lx,37],[lx+legW,37],[lx+legW-.5+ax,53+fy],[lx+.4+ax,53+fy]],lm,{lo,hi:4});
+  if(lg==='llegs')for(let y=41;y<52;y+=3)s.line(X(lx+.5,y),Y(y),X(lx+legW-1,y),Y(y)+1.5,'strap',3);
+  if(lg==='plegs'){s.ell(X(lx+legW/2,45),Y(45),2.6,2,'legs',{lo:0,hi:3});s.line(X(lx+1.2,38),38,X(lx+1.2,52),Y(52),'legs',0)}
+  if(!lg&&pt==='pants')s.line(X(lx+legW/2,40),Y(40),X(lx+legW/2,52),Y(52),'pants',3);
+  // feet (moved with the ankle)
+  const fd=d('feet')||'boots',fx=lx+ax;
+  if(fd==='boots'){s.poly([[fx-.6,52+fy],[fx+legW+.5,52+fy],[fx+legW+.9,60+fy],[fx-1,60+fy]],'feet',{lo:1,hi:3});s.rect(fx-1,60+fy,fx+legW+.5,60+fy,'feet',4);s.rect(fx-.6,52+fy,fx+legW+.5,52+fy,'feet',1)}
+  else if(fd==='shoes'){s.poly([[fx-.4,56.5+fy],[fx+legW+.4,56.5+fy],[fx+legW+.9,60+fy],[fx-1,60+fy]],'feet',{lo:1,hi:3});s.rect(fx-1,60+fy,fx+legW+.5,60+fy,'feet',4)}
+  else{s.poly([[fx-.2,55+fy],[fx+legW+.2,55+fy],[fx+legW+.6,60+fy],[fx-.8,60+fy]],'skin',{lo:1,hi:3});s.rect(fx-1,60+fy,fx+legW+.5,60+fy,'feet',3);s.line(fx-.4,57+fy,fx+legW+.4,57+fy,'feet',2);s.line(fx+legW/2,55+fy,fx+legW/2,59+fy,'feet',3)}}
  if(lg==='clegs')ring('legs',37,53);
  // ---- torso: one silhouette per body, every top garment uses it
  const TM=fem?[[16.6,19.5],[27.4,19.5],[27.2,25],[26,29.5],[28.4,36],[29.2,40],[14.8,40],[15.6,36],[18,29.5],[16.8,25]]
@@ -71,7 +71,7 @@ function hero(f=0,look={},eq={},o={}){const s=new Spr(44,64),b=[0,-1,0,-1][f],L=
  if(d('cloak')&&!back){for(const cx of fem?[17,27]:[16,28])s.ell(cx,20+b,2.4,1.6,'cloak',{lo:0,hi:3});s.ell(fem?17.6:16.6,21+b,1,1,'trim',{lo:0,hi:1})}
  // ---- far arm (only when no shield hides it)
  const sleeve=d('chest')==='pchest'?'chest':top,hand=d('gloves')?'gloves':'skin',ax=fem?.8:0,aw=fem?.6:0;
- if(!d('shield')){s.poly([[28.4-ax,20+b],[32.4-ax-aw,20.4+b],[32-ax-aw,28+b],[28.2-ax,28+b]],sleeve,{lo:1,hi:4});s.poly([[28.4-ax,28+b],[32-ax-aw,28+b],[31.6-ax-aw,32+b],[28.8-ax,32+b]],d('gloves')?'gloves':sleeve,{lo:1,hi:4});s.ell(30.2-ax-aw/2,33+b,1.9,1.7,hand,{lo:1,hi:3})}
+ if(!d('shield')){const qx=G.arm*.9,qy=G.arm*1.6;s.poly([[28.4-ax,20+b],[32.4-ax-aw,20.4+b],[32-ax-aw+qx*.5,28+b+qy*.5],[28.2-ax+qx*.5,28+b+qy*.5]],sleeve,{lo:1,hi:4});s.poly([[28.4-ax+qx*.5,28+b+qy*.5],[32-ax-aw+qx*.5,28+b+qy*.5],[31.6-ax-aw+qx,32+b+qy],[28.8-ax+qx,32+b+qy]],d('gloves')?'gloves':sleeve,{lo:1,hi:4});s.ell(30.2-ax-aw/2+qx,33+b+qy,1.9,1.7,hand,{lo:1,hi:3})}
  // ---- head
  s.rect(20.5,16+b,23.5,19+b,'skin',3);
  const hs=look.hs??0;

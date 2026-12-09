@@ -8,7 +8,7 @@ const mixc=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
 // 6-step ramp from one base colour: highlight, light, base, shade, deep, outline (hue-shifted: warm lights, cool darks)
 const ramp=base=>{const c=rgb(base);return[mixc(c,[255,246,214],.45),mixc(c,[255,236,200],.2),c,mixc(c,[24,18,40],.32),mixc(c,[16,12,30],.56),mixc(c,[10,6,14],.78)]};
 class Spr{
- constructor(w,h){this.w=w;this.h=h;this.m=new Array(w*h).fill(null);this.s=new Int8Array(w*h)}
+ constructor(w,h,ay){this.w=w;this.h=h;this.ay=ay??h-3;this.m=new Array(w*h).fill(null);this.s=new Int8Array(w*h)}
  put(x,y,m,s){x=Math.round(x);y=Math.round(y);if(x<0||y<0||x>=this.w||y>=this.h)return;const i=y*this.w+x;this.m[i]=m;this.s[i]=s}
  at(x,y){return x<0||y<0||x>=this.w||y>=this.h?null:this.m[y*this.w+x]}
  rect(x0,y0,x1,y1,m,s){for(let y=Math.round(y0);y<=Math.round(y1);y++)for(let x=Math.round(x0);x<=Math.round(x1);x++)this.put(x,y,m,s)}
@@ -29,19 +29,26 @@ class Spr{
  // paint with a palette {part: base hex | full ramp}; cheap, so every dye/tint is just another call
  toCanvas(pal,scale=1){const c=document.createElement('canvas');c.width=this.w*scale;c.height=this.h*scale;const g=c.getContext('2d'),id=g.createImageData(this.w,this.h),R={};
   for(let i=0;i<this.m.length;i++){const m=this.m[i];if(!m)continue;const r=R[m]||(R[m]=Array.isArray(pal[m])?pal[m].map(rgb):ramp(pal[m]||'#ff00ff'));const col=r[this.s[i]];id.data.set([col[0],col[1],col[2],255],i*4)}
-  if(scale===1){g.putImageData(id,0,0);return c}const t=document.createElement('canvas');t.width=this.w;t.height=this.h;t.getContext('2d').putImageData(id,0,0);g.imageSmoothingEnabled=false;g.drawImage(t,0,0,c.width,c.height);return c}
+  c.ay=this.ay*scale;if(scale===1){g.putImageData(id,0,0);return c}const t=document.createElement('canvas');t.width=this.w;t.height=this.h;t.getContext('2d').putImageData(id,0,0);g.imageSmoothingEnabled=false;g.drawImage(t,0,0,c.width,c.height);return c}
 }
+// walk cycle. f=0 standing, f=1..8 one full stride (contact, down, passing, up, contact, down, passing, up).
+// Per leg: ax/ay = foot offset (forward = down-right, toward the viewer; reversed for back views), lift = foot raised while it swings through.
+// b = body bob (+1 down after contact, -1 up after passing), arm = swing of the free arm (opposite the near leg).
+const gait=(f,back)=>{if(!f)return{b:0,arm:0,L:[{ax:0,ay:0,lift:0},{ax:0,ay:0,lift:0}]};const p0=(f-1)/8*2*Math.PI,dir=back?-1:1;
+ const L=[0,1].map(i=>{const p=p0+i*Math.PI,fw=Math.cos(p);return{ax:fw*1.1*dir,ay:fw*3.2*dir,lift:Math.max(0,-Math.sin(p))*3}});
+ return{b:[0,1,0,-1,0,1,0,-1][f-1],arm:Math.cos(p0)*dir,L}};
 const rnd=seed=>()=>((seed=(seed*16807)%2147483647)/2147483647);
 
 /* ---------- orcs: hulking green body, tusks, topknot, crude cleaver-axe; the captain adds chain, coif, buckler, war sash ---------- */
-function orc(f=0,cap=false,o={}){const k=cap?1.15:1,W=cap?54:48,H=cap?76:66,s=new Spr(W,H),ox=W/2,oy=H-3,b=[0,-1,0,-1][f],L=[0,1,0,-1][f],back=!!o.back,ang=o.ang||0;
+function orc(f=0,cap=false,o={}){const k=cap?1.15:1,back=!!o.back,W=cap?54:48,H=cap?79:69,oy=H-6,s=new Spr(W,H,oy),ox=W/2,G=gait(f,back),b=G.b,ang=o.ang||0;
  const T=(x,y)=>[ox+(x-23)*k,oy+(y-61)*k],P=pts=>pts.map(([x,y])=>T(x,y));
  const RW=(x,y)=>{if(!ang)return[x,y];const cx=10.6,cy=36+b,c=Math.cos(ang),sn=Math.sin(ang);return[cx+(x-cx)*c-(y-cy)*sn,cy+(x-cx)*sn+(y-cy)*c]},PW=pts=>P(pts.map(([x,y])=>RW(x,y)));
  const E=(x,y,rx,ry,m,o)=>{const[a,c]=T(x,y);s.ell(a,c,rx*k,ry*k,m,o&&o.ymax!=null?{...o,ymax:T(0,o.ymax)[1]}:o)},Ln=(x0,y0,x1,y1,m,sh)=>{const[a,c]=T(x0,y0),[d,e]=T(x1,y1);s.line(a,c,d,e,m,sh)},Pt=(x,y,m,sh)=>{const[a,c]=T(x,y);s.put(a,c,m,sh)};
  if(cap)s.poly(P([[14,21+b],[32,21+b],[35,52],[11,52]]),'sash',{lo:1,hi:4});
- for(const[lx,sw]of[[16,L],[24.5,-L]]){s.poly(P([[lx,40],[lx+6,40],[lx+5.6+sw*.4,54],[lx+.4+sw*.4,54]]),'pants',{lo:1,hi:4});
-  for(let y=46;y<53;y+=3)Ln(lx+.5,y,lx+5.5,y+1,'strap',3);
-  s.poly(P([[lx-.8+sw*.5,54],[lx+6.6+sw*.5,54],[lx+7+sw*.5,60],[lx-1.2+sw*.5,60]]),'boot',{lo:1,hi:3});Ln(lx-1.2+sw*.5,60,lx+7+sw*.5,60,'boot',4)}
+ for(const i of[0,1].sort((p,q)=>G.L[p].ay-G.L[q].ay)){const lx=[15.6,25.2][i],{ax,ay,lift}=G.L[i],fy=ay-lift,lo=fy<-.5?2:1,K=y=>(y-40)/14;
+  s.poly(P([[lx,40],[lx+5.6,40],[lx+5.1+ax,54+fy],[lx+.5+ax,54+fy]]),'pants',{lo,hi:4});
+  for(let y=46;y<53;y+=3)Ln(lx+.5+ax*K(y),y+fy*K(y),lx+5.5+ax*K(y),y+1+fy*K(y),'strap',3);
+  s.poly(P([[lx-.8+ax,54+fy],[lx+6.6+ax,54+fy],[lx+7+ax,60+fy],[lx-1.2+ax,60+fy]]),'boot',{lo,hi:3});Ln(lx-1.2+ax,60+fy,lx+7+ax,60+fy,'boot',4)}
  // massive torso: bare chest under an open vest (captain: chain shirt)
  s.poly(P([[11.5,21+b],[34.5,21+b],[31,41],[15,41]]),'skin',{lo:0,hi:3});
  if(back){s.poly(P([[12.5,21+b],[33.5,21+b],[31,41],[15,41]]),cap?'mail':'vest',{lo:0,hi:3});if(cap)for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(s.at(x,y)==='mail'&&y%2===0&&(x+(y>>1))%2)s.put(x,y,'mail',Math.min(4,s.s[y*W+x]+1));Ln(23,22+b,23,40,cap?'mail':'vest',4);if(cap)Ln(13,21+b,33,42,'sash',2)}
@@ -55,7 +62,7 @@ function orc(f=0,cap=false,o={}){const k=cap?1.15:1,W=cap?54:48,H=cap?76:66,s=ne
  s.poly(P([[19.5,42],[26.5,42],[26,49],[20,49]]),'loin',{lo:1,hi:3});
  if(!back)for(let i=0;i<7;i++){const a=Math.PI*(.15+.7*i/6);Pt(23+Math.cos(a)*6,19+b+Math.sin(a)*3.6,'bone',i%2?0:2)}
  // far arm hanging (captain: buckler)
- s.poly(P([[31.5,22+b],[36,22+b],[37,31+b],[33.5,31+b]]),'skin',{lo:1,hi:4});s.poly(P([[33.4,31+b],[37,31+b],[36.6,37+b],[33.8,37+b]]),'skin',{lo:1,hi:4});s.rect(...T(33.4,32+b),...T(37,34+b),'strap',3);E(35.3,38.4+b,2.2,2,'skin',{lo:1,hi:3});
+ const sx=cap?0:G.arm*1,sy=cap?0:G.arm*1.8;s.poly(P([[31.5,22+b],[36,22+b],[37+sx*.5,31+b+sy*.5],[33.5+sx*.5,31+b+sy*.5]]),'skin',{lo:1,hi:4});s.poly(P([[33.4+sx*.5,31+b+sy*.5],[37+sx*.5,31+b+sy*.5],[36.6+sx,37+b+sy],[33.8+sx,37+b+sy]]),'skin',{lo:1,hi:4});s.rect(...T(33.4+sx*.6,32+b+sy*.6),...T(37+sx*.6,34+b+sy*.6),'strap',3);E(35.3+sx,38.4+b+sy,2.2,2,'skin',{lo:1,hi:3});
  if(cap){E(36.5,33+b,5.6,5.6,'steel',{lo:1,hi:4});E(36.5,33+b,4.4,4.4,'shield',{lo:0,hi:4});E(36.5,33+b,1.8,1.8,'steel',{lo:0,hi:2});for(let i=0;i<8;i++){const a=i*Math.PI/4;Pt(36.5+Math.cos(a)*5,33+b+Math.sin(a)*5,'steel',0)}}
  // weapon arm raising a crude notched cleaver-axe (captain: two bits)
  s.poly(P([[8,22+b],[13.5,22+b],[13,30+b],[8.4,30+b]]),'skin',{lo:0,hi:3});s.poly(P([[8.4,30+b],[12.6,30+b],[12,35+b],[9,35+b]]),'skin',{lo:0,hi:3});s.rect(...T(8.6,31+b),...T(12.6,33+b),'strap',3);
@@ -83,4 +90,4 @@ function orc(f=0,cap=false,o={}){const k=cap?1.15:1,W=cap?54:48,H=cap?76:66,s=ne
 const PAL={
  orc:{skin:'#7d8f5a',hair:'#22201c',eye:['#fff6a0','#f4d040','#c08020','#c8301e','#601008','#200404'],bone:'#e8dcc0',paint:'#a8302a',vest:'#6a4426',strap:'#4a301c',loin:'#7a2a22',pants:'#4a3a2a',boot:'#3a2a1c',haft:'#6a4426',axe:'#8a8e96',steel:'#9aa2ac',mail:'#868e98',sash:'#9a2a22',shield:'#5a3a24'}};
 PAL.orccap=Object.assign({},PAL.orc,{skin:'#6a7c4c'});
-return{Spr,ramp,rnd,orc,PAL}})();
+return{Spr,ramp,rnd,gait,orc,PAL}})();

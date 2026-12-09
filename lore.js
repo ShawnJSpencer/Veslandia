@@ -1,12 +1,88 @@
 // Veslandia lore data: statues, banners, posters, NPC chatter.
-// Lore version 1.2. Source of truth for the story: LORE.md (bump LORE_VERSION and LORE.md together)
+// Lore version 1.3. Source of truth for the story: LORE.md (bump LORE_VERSION and LORE.md together)
 // Usage: VESLANDIA_LORE.randomChatter('guard')  -> a random line
 //        VESLANDIA_LORE.posters / .banners / .statues for placing props
 
 (function (root) {
   const LORE = {
-    LORE_VERSION: '1.2',
+    LORE_VERSION: '1.3',
     year: 'AD 1000',
+    // The Northern Tongue (Old Norse) and its runes. See LORE.md section 16.
+    // phrases: exact English text the game shows -> how it is said/carved in Veslandia.
+    // script: 'younger' = Dawn-staves (everyday, 16 runes), 'elder' = Long Staves (sacred and ancient, 24 runes),
+    //         'twig' = Hushed staves (the Unlit's cipher; drawn by RUNES.drawTwig, not the font).
+    // English with no entry here is spelled out in Dawn-staves letter by letter.
+    tongue: {
+      name: 'the Northern Tongue',
+      native: 'norrœnt mál',
+      scripts: {
+        younger: { name: 'Dawn-staves', runes: 16, use: 'signs, cairns, trade marks, everyday carving' },
+        elder: { name: 'Long Staves', runes: 24, use: 'the oldest statues, Kindler plaques, the Rime Gate, Frostmaw' },
+        twig: { name: 'Hushed staves', runes: 16, use: 'the Unlit; secret marks only the initiated can read', hidden: true }
+      },
+      phrases: {
+        // signs (LORE.world.signs)
+        'Bank of Brightvale': { norse: 'Fjárhirzla Bjartdals' },
+        'Smithy': { norse: 'Smiðja' },
+        'Tailor': { norse: 'Saumastofa' },
+        'Mage': { norse: 'Galdrastofa' },
+        'The Mead Hall': { norse: 'Mjaðarhǫll' },
+        'Brightvale': { norse: 'Bjartdalr' },
+        'Shadecrypt': { norse: 'Skuggagrǫf' },
+        'Holt Farm': { norse: 'Holtsbœr' },
+        'To the surface': { norse: 'Upp til ljóss' },
+        'Up to the Shadecrypt': { norse: 'Upp til Skuggagrafar' },
+        'Deeper still': { norse: 'Dýpra enn' },
+        // statue and cairn inscriptions (one entry per line of LORE.statues[].inscription)
+        'VESLA EVERDAWN': { norse: 'Vesla hin eilífa dagrenning', script: 'elder' },
+        'SHE CARRIED THE SUN UP HIMMELFJALL': { norse: 'Hon bar sól upp Himmelfjall', script: 'elder' },
+        'AND CARRIES IT STILL': { norse: 'ok berr hana enn', script: 'elder' },
+        'BENEATH HER SHADOW HE SLEEPS': { norse: 'Undir skugga hennar sefr hann', script: 'elder' },
+        'WAKE HIM NOT': { norse: 'Vek hann eigi', script: 'elder' },
+        'WALK IN THE SUN, TRAVELER': { norse: 'Gakk í sólu, ferðamaðr' },
+        'SHE SANG, AND THE COLD ONES SLEPT': { norse: 'Hon kvað, ok hinir kǫldu sváfu', script: 'elder' },
+        // sayings (LORE.sayings)
+        "By Vesla's light.": { norse: 'Við ljós Veslu.' },
+        'Walk in the sun.': { norse: 'Gakk í sólu.' },
+        'Keep your hearth lit.': { norse: 'Lát arin þinn loga.' },
+        'May your shadow fall behind you.': { norse: 'Falli skuggi þinn á bak þér.' },
+        'The King dreams.': { norse: 'Konunginn dreymir.' },
+        'Night take it!': { norse: 'Nótt taki þat!' },
+        'Colder than the Rime Gate.': { norse: 'Kaldara en Hrímhlið.' },
+        "Don't go dark on me.": { norse: 'Slokna eigi frá mér.' },
+        // banner mottos (LORE.banners[].motto)
+        'Where the light falls, we are home.': { norse: 'Þar er ljósit fellr, erum vér heima.' },
+        'The flame does not sleep.': { norse: 'Loginn sefr eigi.' },
+        'We stand where the light ends.': { norse: 'Vér stǫndum þar er ljósit þrýtr.' },
+        'All things rest.': { norse: 'Allir hlutir hvílask.', script: 'elder' },
+        // galdr: spell and caster words (already in the Northern Tongue); en = English meaning, logged in the journal
+        'Græð ljós': { norse: 'Græð ljós', script: 'elder', galdr: true, en: 'Heal, light' },
+        'Kveik neista': { norse: 'Kveik neista', script: 'elder', galdr: true, en: 'Kindle a spark' },
+        'Veik afl': { norse: 'Veik afl', script: 'elder', galdr: true, en: 'Weaken strength' },
+        'Kom matr': { norse: 'Kom matr', script: 'elder', galdr: true, en: 'Come, food' },
+        'Mein þér': { norse: 'Mein þér', script: 'elder', galdr: true, en: 'Harm to you' },
+        'Hlíf mér': { norse: 'Hlíf mér', script: 'elder', galdr: true, en: 'Shield me' },
+        'Eldr mikill': { norse: 'Eldr mikill', script: 'elder', galdr: true, en: 'Great fire' },
+        'Fljúg brott': { norse: 'Fljúg brott', script: 'elder', galdr: true, en: 'Fly away' },
+        'Græð mikit': { norse: 'Græð mikit', script: 'elder', galdr: true, en: 'Heal much' },
+        'Slá elding': { norse: 'Slá elding', script: 'elder', galdr: true, en: 'Strike, lightning' },
+        'Heim aptr': { norse: 'Heim aptr', script: 'elder', galdr: true, en: 'Home again' },
+        'Langa nótt, kom!': { norse: 'Langa nótt, kom!', script: 'elder', galdr: true, en: 'Long Night, come!' },
+        'Frost bíti!': { norse: 'Frost bíti!', script: 'elder', galdr: true, en: 'May the frost bite!' },
+        'Skuggi, bít!': { norse: 'Skuggi, bít!', script: 'elder', galdr: true, en: 'Shadow, bite!' },
+        // the Unlit (hidden: only for later story events)
+        'Rest comes.': { norse: 'Hvíld kemr.', script: 'twig', hidden: true },
+        'And the dark is kind.': { norse: 'Ok myrkrit er milt.', script: 'twig', hidden: true },
+        'REST COMES': { norse: 'Hvíld kemr', script: 'twig', hidden: true },
+        'AND THE DARK IS KIND': { norse: 'Ok myrkrit er milt', script: 'twig', hidden: true }
+      },
+      // place and people names in the Northern Tongue (for maps, plaques and future towns)
+      names: {
+        Veslandia: 'Veslaland', Brightvale: 'Bjartdalr', 'Holt Farm': 'Holtsbœr', Shadecrypt: 'Skuggagrǫf',
+        'The Frostdeep': 'Frostdjúp', 'Rime Gate': 'Hrímhlið', Himmelfjall: 'Himmelfjall', Frostmaw: 'Frostmaw',
+        'the Hollow King': 'Holi konungr', 'the Sunsworn': 'Sólsvarnir', 'the Unlit': 'Ólýstir', 'Ember Wardens': 'Glóðverðir'
+      }
+    },
 
 
     // Names and story text the game shows (index.html reads these; never write them inline there)
@@ -40,13 +116,14 @@
         boneking: { name: 'the Bone King', death: 'The Bone King crumbles! A great treasure awaits.' },
         jarl: { name: 'the Draugr Jarl', death: 'The Draugr Jarl falls! The Frostdeep is quiet at last.' }
       },
-      // words monsters shout when casting (the Bone King's is a prayer to the Long Night)
-      casterWords: { boneking: 'Mortis Umbra!', frost: 'Frigus Mordax!', shadow: 'Ignis Parva!' },
-      // words of power spoken when the player casts
+      // galdr shouted by monsters when casting, in the Northern Tongue (LORE.md §16)
+      // boneking: a prayer to the Long Night; frost: ice wraiths; shadow: bone mages
+      casterWords: { boneking: 'Langa nótt, kom!', frost: 'Frost bíti!', shadow: 'Skuggi, bít!' },
+      // galdr: words of power the player sings when casting, in the Northern Tongue (LORE.md §16)
       spellWords: {
-        heal: 'Sana Lux', spark: 'Ignis Parva', weaken: 'Debil Ra', food: 'Fructa Ven', harm: 'Noce Tor',
-        protect: 'Scutum Ar', fireball: 'Ignis Magna', teleport: 'Vola Trans', gheal: 'Sana Magna',
-        lightning: 'Fulgur Ex', recall: 'Domum Ire'
+        heal: 'Græð ljós', spark: 'Kveik neista', weaken: 'Veik afl', food: 'Kom matr', harm: 'Mein þér',
+        protect: 'Hlíf mér', fireball: 'Eldr mikill', teleport: 'Fljúg brott', gheal: 'Græð mikit',
+        lightning: 'Slá elding', recall: 'Heim aptr'
       },
       uniques: {
         frostbite: { name: 'Frostbite', desc: 'Legendary blade of the Draugr Jarl' }

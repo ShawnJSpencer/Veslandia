@@ -10,7 +10,9 @@
 - Roofs: textures fixed to the roof, no gaps
 
 ## Later (saved for after the base game feels good)
-- Optional 4-digit PIN per account (from #6)
+- Optional 4-digit PIN per account (from #6; Shawn: keep for later)
+- Hushed staves: the Unlit's twig-rune marks beside black rings, with their tap lines in lore.js; build with the first Unlit story event (#22; `RUNES.drawTwig` already ships)
+- Rune-lore skill: learn to read Long Staves (and Hushed staves after a quest), Rune primer from the mage; after quests exist (#23)
 - Hand-painted parallax "diorama" welcome backdrop for an almost-3D feel (from #7)
 - Sun-angled shadows for pixel characters, and pixel sprites for zombies, draugr, trolls and skeletons (from #11/#12)
 - Settings toggle for pixel vs. drawn characters (`PXHERO_ON`) (from #12)

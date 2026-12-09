@@ -1,6 +1,6 @@
 # Veslandia: Lore Bible
 
-**Lore version 1.2** (matches `LORE_VERSION` in `lore.js`; bump both together)
+**Lore version 1.3** (matches `LORE_VERSION` in `lore.js`; bump both together)
 
 This is the story behind the world. For now it drives **statues, banners, posters, and NPC chatter**. Later it becomes the main plot and the quests. The in-game text lives in `js/lore.js`. This document is the source of truth behind it.
 
@@ -20,7 +20,7 @@ But the Hollow King only sleeps. When he dreams, monsters stir. And in the towns
 
 ## 1b. How this fits the game as it is now
 - **Brightvale** is one of Vesla's **Seven Hearths**, the first towns she founded. Its Hearth-Flame (and the Sun-Bearer statue) belongs in the town square beside the market stalls.
-- **Shadecrypt's Bone King** is a lesser servant of Hrimgar: a jarl who betrayed his people for the Hollow King's promise of rest and was buried beneath Brightvale's hills. His spell "Mortis Umbra" is a prayer to the Long Night.
+- **Shadecrypt's Bone King** is a lesser servant of Hrimgar: a jarl who betrayed his people for the Hollow King's promise of rest and was buried beneath Brightvale's hills. His galdr, "Langa nótt, kom!" ("Long Night, come!"), is a prayer to the Long Night.
 - **The Frostdeep** sits closer to the Rime Gate, which is why it holds draugr, frost trolls and ice wraiths. **The Draugr Jarl** commanded part of Hrimgar's army in the Frost War.
 - **The day/night sun** is Vesla carrying the Ember across the sky.
 
@@ -212,7 +212,7 @@ These are possible twists to grow into quests. Pick, mix, or discard.
 
 ## 14. Where in-game names live (v1.1)
 
-Every name and line of story text the game shows lives in `lore.js` under `LORE.world`: place names and signs, the six shopkeepers (names, titles, greetings), townsfolk titles (Ember Warden, Farmer), boss names and death lines, monster casting words (the Bone King's "Mortis Umbra!" is a prayer to the Long Night), the player's spell words of power, unique items (Frostbite), and the welcome, revive and travel messages. `index.html` only reads them.
+Every name and line of story text the game shows lives in `lore.js` under `LORE.world`: place names and signs, the six shopkeepers (names, titles, greetings), townsfolk titles (Ember Warden, Farmer), boss names and death lines, monster casting words (the Bone King's "Langa nótt, kom!" is a prayer to the Long Night), the player's spell words of power, unique items (Frostbite), and the welcome, revive and travel messages. `index.html` only reads them.
 
 ## 15. People, names and roles (v1.2)
 - **Any job in Veslandia can be held by anyone.** No role belongs to men or to women: banker, smith,
@@ -226,3 +226,49 @@ Every name and line of story text the game shows lives in `lore.js` under `LORE.
   Solveig, Solrun, Dagny, Dagfinn and Solmund are popular because of Vesla.
 - Canon names are kept off the random lists (`names.reserved`). When a new named character is added,
   add them to this section and to `names.reserved`.
+
+## 16. The Northern Tongue and the runes (v1.3)
+Veslandians speak **the Northern Tongue** (*norrœnt mál*, Old Norse). The game shows it in English
+("translated"), but signs, carvings and townsfolk speech can appear in runes. Data: `LORE.tongue` in lore.js.
+
+**Three scripts**
+- **Dawn-staves** (16 runes, the Younger Futhark). Cut by the first jarls after the Frost War so that every
+  farmer could mark a door, a sack or a grave. Used on shop signs, roadside cairns and everyday things.
+- **Long Staves** (24 runes, the Elder Futhark). Older than the First Dawn. The Kindlers still carve them on
+  holy plaques and on Vesla's oldest statues, and few common folk can read them. Hrimgar's servants carved
+  the same staves on the Rime Gate and in Frostmaw, which the Sunsworn would rather not talk about.
+- **Hushed staves** (twig runes, a cipher of the Dawn-staves). Each rune is one stick with notches: left
+  notches for its row, right notches for its place. The Unlit scratch them beside the black ring.
+  (Hidden for now.)
+
+**Rules of thumb**
+- New signs, plaques and sayings get a `norse` line in `LORE.tongue.phrases`, keyed by the exact English.
+- Sacred or ancient things use `script: 'elder'`; everyday things use the default (Dawn-staves).
+- **Words of power are galdr**: short chants in the Northern Tongue. Mages learn them, but the words are
+  the same ones any farmer speaks; the power is in how they are sung. Light-side galdr asks the world for
+  help (*Græð ljós*, "heal, light"); the Hollow King's servants curse it (*Frost bíti!*, "may the frost bite!").
+  No god names, and never Vesla's own name: the Sunsworn call that presumptuous. Players invoke her light, not her.
+- Runes are a script, not the language: anything without a curated line is spelled out letter by letter.
+
+**Plot seeds**
+- The oldest Long-Stave carving of Vesla doesn't say "Vesla". It says *konan með glóðina*, "the woman with
+  the ember", just as Old Harald claims about the oldest songs.
+- The exiled Kindlers of AD 712 could read the Long Staves on the Rime Gate. Maybe that is why they were exiled.
+
+**Galdr (spell words)**
+| Spell | Galdr | Meaning |
+|---|---|---|
+| Heal | Græð ljós | heal, light |
+| Spark | Kveik neista | kindle a spark |
+| Weaken | Veik afl | weaken strength |
+| Create Food | Kom matr | come, food |
+| Harm | Mein þér | harm to you |
+| Protection | Hlíf mér | shield me |
+| Fireball | Eldr mikill | great fire |
+| Teleport | Fljúg brott | fly away |
+| Greater Heal | Græð mikit | heal much |
+| Lightning | Slá elding | strike, lightning |
+| Recall | Heim aptr | home again |
+| *Bone King* | Langa nótt, kom! | Long Night, come! (a prayer to the Long Night) |
+| *Ice wraiths* | Frost bíti! | may the frost bite! |
+| *Bone mages* | Skuggi, bít! | shadow, bite! |

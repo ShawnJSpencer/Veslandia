@@ -44,6 +44,8 @@ statues, banners, posters or NPC chatter should stay consistent with it.
 - Available data: `LORE.statues`, `LORE.banners` (with colors), `LORE.posters`, `LORE.chatter[role]`,
   `LORE.randomChatter(role)`, `LORE.sayings`, `LORE.randomSaying()`,
   `LORE.names` + `LORE.randomName(body, rnd)` (body `'f'`/`'m'`), `LORE.world.roleTitles`.
+- **Runes:** new signs, plaques, sayings and spell words get an Old Norse line in `LORE.tongue.phrases`, keyed by the exact
+  English (`script: 'elder'` for sacred or ancient things, `galdr: true` + `en` for spell words). See LORE.md section 16.
 - **Any role can be held by anyone** (LORE.md section 15). Never tie a job to a gender in new towns.
 - Items marked `hidden: true` are reserved for later story events. Don't place them in the world yet.
 - Always guard for `LORE` being null so the game still runs if `lore.js` fails to load.
