@@ -1,11 +1,11 @@
 // Veslandia lore data: statues, banners, posters, NPC chatter.
-// Lore version 1.3. Source of truth for the story: LORE.md (bump LORE_VERSION and LORE.md together)
+// Lore version 1.4. Source of truth for the story: LORE.md (bump LORE_VERSION and LORE.md together)
 // Usage: VESLANDIA_LORE.randomChatter('guard')  -> a random line
 //        VESLANDIA_LORE.posters / .banners / .statues for placing props
 
 (function (root) {
   const LORE = {
-    LORE_VERSION: '1.3',
+    LORE_VERSION: '1.4',
     year: 'AD 1000',
     // The Northern Tongue (Old Norse) and its runes. See LORE.md section 16.
     // phrases: exact English text the game shows -> how it is said/carved in Veslandia.
@@ -19,6 +19,16 @@
         younger: { name: 'Dawn-staves', runes: 16, use: 'signs, cairns, trade marks, everyday carving' },
         elder: { name: 'Long Staves', runes: 24, use: 'the oldest statues, Kindler plaques, the Rime Gate, Frostmaw' },
         twig: { name: 'Hushed staves', runes: 16, use: 'the Unlit; secret marks only the initiated can read', hidden: true }
+      },
+      // Rune names and meanings for the Journal (historical Old Norse / Proto-Norse names). [glyph]: [name, meaning]
+      runeNames: {
+        younger: { 'ᚠ':['fé','wealth'], 'ᚢ':['úr','drizzle'], 'ᚦ':['þurs','giant'], 'ᚬ':['óss','river mouth'], 'ᚱ':['reið','riding'], 'ᚴ':['kaun','sore'],
+                   'ᚼ':['hagall','hail'], 'ᚾ':['nauðr','need'], 'ᛁ':['íss','ice'], 'ᛅ':['ár','good harvest'], 'ᛋ':['sól','sun'], 'ᛏ':['týr','the guiding star'],
+                   'ᛒ':['bjarkan','birch'], 'ᛘ':['maðr','person'], 'ᛚ':['lǫgr','water'], 'ᛦ':['ýr','yew'] },
+        elder:   { 'ᚠ':['fehu','cattle, wealth'], 'ᚢ':['ūruz','aurochs'], 'ᚦ':['þurisaz','giant'], 'ᚨ':['ansuz','breath, mouth'], 'ᚱ':['raidō','journey'], 'ᚲ':['kaunan','torch'],
+                   'ᚷ':['gebō','gift'], 'ᚹ':['wunjō','joy'], 'ᚺ':['hagalaz','hail'], 'ᚾ':['naudiz','need'], 'ᛁ':['īsaz','ice'], 'ᛃ':['jēra','year, harvest'],
+                   'ᛇ':['eihwaz','yew'], 'ᛈ':['perþō','(meaning lost)'], 'ᛉ':['algiz','elk, shelter'], 'ᛊ':['sōwilō','sun'], 'ᛏ':['tīwaz','the guiding star'], 'ᛒ':['berkanan','birch'],
+                   'ᛖ':['ehwaz','horse'], 'ᛗ':['mannaz','person'], 'ᛚ':['laguz','water'], 'ᛜ':['ingwaz','seed'], 'ᛞ':['dagaz','day'], 'ᛟ':['ōþalan','home, inheritance'] }
       },
       phrases: {
         // signs (LORE.world.signs)
@@ -155,7 +165,7 @@
 
     banners: [
       { id: 'realm', name: 'Banner of Veslandia', field: '#1d3557', primary: '#e9b949', secondary: '#f1f1ee',
-        design: 'Golden eight-rayed sun above a white longship prow', motto: 'Where the light falls, we are home.',
+        design: 'Golden eight-rayed sun rising behind a white longship under sail', motto: 'Where the light falls, we are home.',
         placement: ['town_gate', 'bank', 'castle'] },
       { id: 'sunsworn', name: 'Banner of the Sunsworn', field: '#f1f1ee', primary: '#e9b949', secondary: '#c8452c',
         design: 'Red-gold flame inside a gold ring', motto: 'The flame does not sleep.',

@@ -80,6 +80,15 @@
     return width;
   }
 
+  // Rune rows in their traditional order, with the Latin sounds the engine maps to each rune (from YOUNGER / ELDER above).
+  // Used by the Journal's rune tables and practice. Engine data only: rune names and meanings live in lore.js (LORE.tongue.runeNames).
+  const ROWS = {
+    younger: [['ᚠ','f'],['ᚢ','u, o, v, w'],['ᚦ','th'],['ᚬ','o'],['ᚱ','r'],['ᚴ','k, g'],['ᚼ','h'],['ᚾ','n'],
+              ['ᛁ','i, e, j'],['ᛅ','a'],['ᛋ','s'],['ᛏ','t, d'],['ᛒ','b, p'],['ᛘ','m'],['ᛚ','l'],['ᛦ','-r (word end)']],
+    elder:   [['ᚠ','f'],['ᚢ','u'],['ᚦ','th'],['ᚨ','a'],['ᚱ','r'],['ᚲ','k'],['ᚷ','g'],['ᚹ','w, v'],
+              ['ᚺ','h'],['ᚾ','n'],['ᛁ','i'],['ᛃ','j'],['ᛇ','ei'],['ᛈ','p'],['ᛉ','z'],['ᛊ','s'],
+              ['ᛏ','t'],['ᛒ','b'],['ᛖ','e'],['ᛗ','m'],['ᛚ','l'],['ᛜ','ng'],['ᛞ','d, ð'],['ᛟ','o']]
+  };
   const FONT = "'Noto Sans Runic',sans-serif";
   let ready = false, tries = 0;
   // Until the font has loaded, isReady() is false and the game shows plain English (also when offline).
@@ -92,7 +101,7 @@
     }).catch(() => false);
   }
 
-  const RUNES = { translit, render, load, drawTwig, twigCode, FONT, SEP, STOP, isReady: () => ready };
+  const RUNES = { translit, render, load, drawTwig, twigCode, ROWS, FONT, SEP, STOP, isReady: () => ready };
   root.VESLANDIA_RUNES = RUNES;
   if (typeof module !== 'undefined' && module.exports) module.exports = RUNES;
 })(typeof window !== 'undefined' ? window : globalThis);

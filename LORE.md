@@ -1,6 +1,6 @@
 # Veslandia: Lore Bible
 
-**Lore version 1.3** (matches `LORE_VERSION` in `lore.js`; bump both together)
+**Lore version 1.4** (matches `LORE_VERSION` in `lore.js`; bump both together)
 
 This is the story behind the world. For now it drives **statues, banners, posters, and NPC chatter**. Later it becomes the main plot and the quests. The in-game text lives in `js/lore.js`. This document is the source of truth behind it.
 
@@ -149,7 +149,7 @@ A secret cult that serves, or thinks it serves, the Hollow King.
 
 | Banner | Design | Colors | Motto |
 |---|---|---|---|
-| **Veslandia (the realm)** | Golden eight-rayed sun above a white longship prow | Deep blue field, gold, white | *"Where the light falls, we are home."* |
+| **Veslandia (the realm)** | Golden eight-rayed sun rising behind a white longship under sail | Deep blue field, gold, white | *"Where the light falls, we are home."* |
 | **The Sunsworn** | Red-gold flame inside a gold ring | White field, gold, ember red | *"The flame does not sleep."* |
 | **Ember Wardens** | Crossed axes under a small sun | Blue and gold quartered | *"We stand where the light ends."* |
 | **The Unlit** (hidden, painted) | Hollow black ring | Black on grey or raw wood | *(none; they're the Hushed)* |
@@ -247,10 +247,16 @@ Veslandians speak **the Northern Tongue** (*norrœnt mál*, Old Norse). The game
 - **Words of power are galdr**: short chants in the Northern Tongue. Mages learn them, but the words are
   the same ones any farmer speaks; the power is in how they are sung. Light-side galdr asks the world for
   help (*Græð ljós*, "heal, light"); the Hollow King's servants curse it (*Frost bíti!*, "may the frost bite!").
-  No god names, and never Vesla's own name: the Sunsworn call that presumptuous. Players invoke her light, not her.
+  No god names in galdr, oaths or sayings, and never Vesla's own name: the Sunsworn call that presumptuous.
+  Players invoke her light, not her.
+- **Rune names are letter names, not invocations.** The Journal uses the real historical names (fé, týr, ansuz,
+  ingwaz…), even the few that were once names of gods. Saying a stave's name calls on no one. Meanings shown in
+  game stay neutral (ᛏ "the guiding star", ᚨ "breath, mouth", ᛜ "seed"). Data: `LORE.tongue.runeNames`.
 - Runes are a script, not the language: anything without a curated line is spelled out letter by letter.
 
 **Plot seeds**
+- Some Long-Stave names are older than anyone can explain. Kindlers teach them as plain letter names; old
+  scholars whisper that a few were once names of powers forgotten in the Long Night. (Nothing more is decided.)
 - The oldest Long-Stave carving of Vesla doesn't say "Vesla". It says *konan með glóðina*, "the woman with
   the ember", just as Old Harald claims about the oldest songs.
 - The exiled Kindlers of AD 712 could read the Long Staves on the Rime Gate. Maybe that is why they were exiled.
