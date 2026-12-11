@@ -152,7 +152,13 @@ body.mmon #mm{display:block}
 #panel .body{background:var(--parch);background-image:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.35),transparent 60%),radial-gradient(ellipse at 80% 90%,rgba(150,110,50,.18),transparent 60%);margin:0 6px 6px;border-radius:8px;padding:10px;overflow:auto;-webkit-overflow-scrolling:touch;user-select:text}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px}
 .slot{position:relative;aspect-ratio:1;border-radius:8px;background:rgba(90,58,34,.16);border:1px solid rgba(60,35,15,.35);display:flex;align-items:center;justify-content:center;cursor:pointer}
-function closePanel(){icardHide();openP=null; ...unchanged
+.slot{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.slot img{pointer-events:none;-webkit-user-drag:none}
+.slot.insp{box-shadow:0 0 0 2px #e9c46a,0 0 10px rgba(233,196,106,.8)!important}
+.icard{position:fixed;z-index:30;width:min(260px,calc(100vw - 16px));padding:10px 12px;background:rgba(30,20,12,.96);border:2px solid #1a0f07;border-radius:3px;color:#f1e6cc;font-size:13px;line-height:1.35;box-shadow:0 6px 18px rgba(0,0,0,.6);pointer-events:none}
+.icard .ic-h{display:flex;gap:10px;align-items:center;margin-bottom:6px}.icard .ic-h img{width:40px;height:40px;flex:none;background:rgba(255,255,255,.08);border-radius:3px}
+.icard .ic-h b{font:700 15px Cinzel,serif}.icard .ic-r{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.icard .ic-s{border-top:1px solid rgba(184,145,58,.5);padding-top:6px}.icard .ic-s div{padding:1px 0}
+.icard .ic-cmp{margin-top:6px;padding-top:6px;border-top:1px solid rgba(184,145,58,.5)}.icard .muted{color:#b9a888}.icard .up{color:#7ddc6a;font-weight:700}.icard .dn{color:#ff8f7a;font-weight:700}
 .slot img{width:86%;height:86%;image-rendering:auto}
 .slot .q{position:absolute;right:3px;bottom:1px;font-size:12px;font-weight:700;color:#2a1a0e;text-shadow:0 0 2px #fff}
 .slot.mag{box-shadow:inset 0 0 0 2px #7a4fc4}
@@ -322,7 +328,7 @@ body.welcomeon #jbook,body.welcomeon #hud,body.welcomeon #bag,body.welcomeon #mm
 {
 'use strict';
 // GAME VERSION: bump on every push (see CLAUDE.md). Format MAJOR.MINOR.PATCH
-const GAME_VERSION='1.10.0';
+const GAME_VERSION='1.10.1';
 const LORE=window.VESLANDIA_LORE||null;
 // Runes (runes.js): signs, carvings and speech in the Northern Tongue. Modes: 'both' (runes + translation), 'runes', 'off'
 const RUNES=window.VESLANDIA_RUNES||null;let RUNE_MODE='both';try{RUNE_MODE=localStorage.getItem('veslandia_runes')||'both'}catch(e){}
