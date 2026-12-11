@@ -22,6 +22,7 @@ If your role wasn't stated at the start of the session, ask before doing anythin
 - **Change:** exact code snippets or a precise spec
 - **Test:** how to check it on iPad and on a computer
 - **Priority:** now / soon / later
+- **Style:** which part of STYLE_GUIDE.md this follows (or bends), for visual changes
 - **Based on version:** the game version number you read
 
 ## Builder rules
@@ -51,3 +52,11 @@ statues, banners, posters or NPC chatter should stay consistent with it.
 - Always guard for `LORE` being null so the game still runs if `lore.js` fails to load.
 - Lore has its own version: `LORE_VERSION` in `lore.js` and the header of LORE.md. Bump both together
   whenever the story changes (Builder only).
+
+## Style (how Veslandia looks)
+The visual direction lives in STYLE_GUIDE.md (and the Veslandia Project docs).
+- Read it before proposing or shipping any graphics, town, prop, character or UI change.
+- It is a guide, not a rulebook: a proposal may break a line if the result is better. Say which line and why.
+- New towns get a "town card" (purpose, wealth, modernity, climate, mood, signature feature, sounds) in the proposal.
+- Glow colours carry meaning: gold = home/hearth/Vesla, violet = learned magic, ice-blue on black = the Hollow King only.
+- Changes to STYLE_GUIDE.md itself go through a `[docs]` proposal like any other change (Builder edits it).

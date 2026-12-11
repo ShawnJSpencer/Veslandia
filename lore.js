@@ -1,11 +1,11 @@
 // Veslandia lore data: statues, banners, posters, NPC chatter.
-// Lore version 1.4. Source of truth for the story: LORE.md (bump LORE_VERSION and LORE.md together)
+// Lore version 1.5. Source of truth for the story: LORE.md (bump LORE_VERSION and LORE.md together)
 // Usage: VESLANDIA_LORE.randomChatter('guard')  -> a random line
 //        VESLANDIA_LORE.posters / .banners / .statues for placing props
 
 (function (root) {
   const LORE = {
-    LORE_VERSION: '1.4',
+    LORE_VERSION: '1.5',
     year: 'AD 1000',
     // The Northern Tongue (Old Norse) and its runes. See LORE.md section 16.
     // phrases: exact English text the game shows -> how it is said/carved in Veslandia.
@@ -296,32 +296,167 @@
       ]
     },
 
+    // ---------------------------------------------------------------------------
+    // PEOPLE: who Brightvale's folk are (personality cards). Read by PERS in index.html.
+    // hexaco: six everyday traits, 0-100 (50 = average): H honesty-humility, E emotionality,
+    //   X extraversion, A agreeableness, C conscientiousness, O openness.
+    // pid5: five strained or unhealthy tendencies (DSM-5 alternative model), 0 = none, 100 = severe:
+    //   NA negative affect, DET detachment, ANT antagonism, DIS disinhibition, PSY odd beliefs.
+    // lpfs: how much those tendencies get in the way of life, 0 healthy to 4 extreme (no one here above 2).
+    // faith: devout | observant | doubting | lapsed. hint: 0-1 chance of an Unlit-flavoured line (lore call; all 0 for now).
+    // slot: for wandering townsfolk, which generated spot they fill (guard0..3, farmer0..3, child0..2).
+    // ---------------------------------------------------------------------------
+    people: {
+      tobias: { name: 'Tobias', body: 'm', role: 'banker', age: 56,
+        hexaco: { H: 52, E: 62, X: 34, A: 38, C: 90, O: 28 }, pid5: { NA: 42, DET: 35, ANT: 25, DIS: 4, PSY: 4 }, lpfs: 1,
+        attach: 'avoidant', faith: 'observant', hint: 0,
+        history: 'Son of a debtor who lost his farm in the hard winter of AD 973; has kept ledgers since he was fourteen. Widowed eight years. Took Halvard\'s family field for debt after three bad harvests, and has never been easy about it.',
+        wounds: ['poverty', 'grief', 'guilt'], values: ['security', 'order', 'reputation'],
+        quirk: 'Checks the vault three times before bed. Lights his late wife\'s candle in the counting-room window.',
+        bonds: { garrick: 'old friend; keeps his savings', halvard: 'took his field; guilt', sigrun: 'her tab at the bank is long' } },
+      garrick: { name: 'Garrick', body: 'm', role: 'smith', age: 44,
+        hexaco: { H: 72, E: 26, X: 74, A: 56, C: 70, O: 40 }, pid5: { NA: 28, DET: 14, ANT: 15, DIS: 30, PSY: 5 }, lpfs: 1,
+        attach: 'secure', faith: 'observant', hint: 0,
+        history: 'Stood the Frost-watch on the northern wall for eleven winters as an Ember Warden and saw draugr on the Rime Gate road. Came home, lit a forge, and has not let it go cold since. Trained Thordis with the axe.',
+        wounds: ['war'], values: ['craft', 'loyalty', 'courage'],
+        quirk: 'Loud and laughing by day; quiet and sleepless on still nights, when he sharpens things that are already sharp.',
+        bonds: { thordis: 'his student', tobias: 'old friend', sigrun: 'tells her the same story every Emberday', ingvar: 'served the north together' } },
+      mira: { name: 'Mira', body: 'f', role: 'tailor', age: 31,
+        hexaco: { H: 58, E: 64, X: 68, A: 70, C: 46, O: 86 }, pid5: { NA: 36, DET: 4, ANT: 8, DIS: 38, PSY: 26 }, lpfs: 1,
+        attach: 'anxious', faith: 'observant', hint: 0,
+        history: 'Grew up by the Sundering Sea; came inland six years ago after a betrothal ended. Colour-mad. Has asked the Kindlers twice to let her make the Thousandth Dawn banners.',
+        wounds: ['abandonment'], values: ['beauty', 'friendship', 'being seen'],
+        quirk: 'Believes every dye carries a kind of luck. Always losing her good shears in the wool.',
+        bonds: { sigrun: 'best friend', aldous: 'begs him for a violet that never fades', ellen: 'mends her robes for free' } },
+      aldous: { name: 'Aldous', body: 'm', role: 'mage', age: 71,
+        hexaco: { H: 55, E: 38, X: 24, A: 42, C: 60, O: 96 }, pid5: { NA: 24, DET: 46, ANT: 24, DIS: 8, PSY: 42 }, lpfs: 1,
+        attach: 'avoidant', faith: 'doubting', hint: 0,
+        history: 'Copied books for the Sunsworn library until he asked one question too many. Studied in the north afterwards; will not say with whom. Reads the Long Staves better than any Kindler in Brightvale.',
+        wounds: ['exile'], values: ['truth', 'knowledge', 'independence'],
+        quirk: 'Talks to his crystals. Claims they hum at night.',
+        bonds: { ellen: 'friendly rival: faith against inquiry', mira: 'fond of her, teases her' } },
+      sigrun: { name: 'Sigrun', body: 'f', role: 'inn', age: 48,
+        hexaco: { H: 50, E: 48, X: 86, A: 76, C: 50, O: 56 }, pid5: { NA: 32, DET: 10, ANT: 12, DIS: 40, PSY: 8 }, lpfs: 1,
+        attach: 'secure', faith: 'observant', hint: 0,
+        history: 'Her husband stood the north wall with the Wardens and did not come home, ten winters ago. Runs the Mead Hall alone, mothers half the town, and is more tired than she lets on. Often misses the Dawn-Hymn after late nights.',
+        wounds: ['grief'], values: ['hospitality', 'community', 'a full hall'],
+        quirk: 'Keeps her husband\'s cup on the shelf. Sits by the fire after closing and listens to it.',
+        bonds: { mira: 'best friend', garrick: 'pours while he tells old stories', ellen: 'makes her sit down' } },
+      ellen: { name: 'Ellen', body: 'f', role: 'healer', age: 38,
+        hexaco: { H: 86, E: 72, X: 40, A: 86, C: 78, O: 50 }, pid5: { NA: 50, DET: 14, ANT: 4, DIS: 4, PSY: 12 }, lpfs: 1,
+        attach: 'anxious', faith: 'devout', hint: 0,
+        history: 'Kindler-trained healer. Six winters ago the coughing fever came; she saved who she could and still counts the ones she couldn\'t. Tends the sick by day and helps tend the Hearth-Flame by night.',
+        wounds: ['guilt', 'exhaustion'], values: ['compassion', 'duty', 'faith'],
+        quirk: 'Cannot sleep until every window candle on her street is lit.',
+        bonds: { oddny: 'watches over her; honey cake', aldous: 'argues faith with him every Emberday', solveig: 'friend; brings her eggs' } },
+      thordis: { name: 'Thordis', body: 'f', role: 'guard', slot: 'guard0', age: 26,
+        hexaco: { H: 76, E: 30, X: 54, A: 44, C: 82, O: 34 }, pid5: { NA: 18, DET: 14, ANT: 22, DIS: 8, PSY: 4 }, lpfs: 0,
+        attach: 'secure', faith: 'devout', hint: 0,
+        history: 'A farmer\'s daughter from past the ridge who took the Warden\'s oath at nineteen. Garrick taught her the axe. Holds the north gate and means to prove she belongs there.',
+        wounds: [], values: ['duty', 'faith', 'proving herself'],
+        quirk: 'Sings the Dawn-Hymn under her breath on watch.',
+        bonds: { garrick: 'her teacher', erik: 'despairs of him', geir: 'looks out for him', gunnhild: 'her biggest admirer' } },
+      erik: { name: 'Erik', body: 'm', role: 'guard', slot: 'guard1', age: 34,
+        hexaco: { H: 48, E: 34, X: 72, A: 62, C: 28, O: 46 }, pid5: { NA: 14, DET: 6, ANT: 18, DIS: 56, PSY: 4 }, lpfs: 1,
+        attach: 'secure', faith: 'lapsed', hint: 0,
+        history: 'A second son with no land, who joined the Wardens for the steady pay and the warm boots. Good company, poor watchman.',
+        wounds: [], values: ['comfort', 'friends', 'a good joke'],
+        quirk: 'Finds the one patch of shade on any wall.',
+        bonds: { thordis: 'she scolds him; he likes her', sigrun: 'best customer' } },
+      ingvar: { name: 'Ingvar', body: 'm', role: 'guard', slot: 'guard2', age: 51,
+        hexaco: { H: 66, E: 56, X: 18, A: 50, C: 72, O: 30 }, pid5: { NA: 56, DET: 58, ANT: 10, DIS: 8, PSY: 20 }, lpfs: 2,
+        attach: 'avoidant', faith: 'doubting', hint: 0,
+        history: 'The only one of twenty-two Wardens who walked home from a northern watch-post the night the draugr came. Startles at sudden sounds, sleeps little and says less. Still on the wall because he does not know what else to do.',
+        wounds: ['war', 'survivor guilt'], values: ['vigilance', 'keeping the young ones alive'],
+        quirk: 'Never lets anyone stand behind him. Checks the gate three times at dusk.',
+        bonds: { geir: 'teaching him to breathe through fear', garrick: 'served the north together' } },
+      geir: { name: 'Geir', body: 'm', role: 'guard', slot: 'guard3', age: 19,
+        hexaco: { H: 72, E: 72, X: 50, A: 72, C: 56, O: 64 }, pid5: { NA: 56, DET: 4, ANT: 4, DIS: 24, PSY: 14 }, lpfs: 1,
+        attach: 'anxious', faith: 'observant', hint: 0,
+        history: 'Left his fishing family on the coast to join the Wardens. First year. Homesick and afraid of the dark; writes his mother long letters saying he works as a clerk.',
+        wounds: [], values: ['courage he hasn\'t found yet', 'family'],
+        quirk: 'Polishes his helm when nervous, which is often.',
+        bonds: { ingvar: 'his mentor', thordis: 'tries to impress her' } },
+      ottar: { name: 'Ottar', body: 'm', role: 'farmer', slot: 'farmer0', age: 62,
+        hexaco: { H: 64, E: 44, X: 46, A: 60, C: 66, O: 26 }, pid5: { NA: 28, DET: 22, ANT: 10, DIS: 8, PSY: 36 }, lpfs: 0,
+        attach: 'secure', faith: 'devout', hint: 0,
+        history: 'Holt Farm\'s oldest hand: sixty harvests, each shorter than the last. Swears he saw Vesla on the ridge one dawn and never told the Kindlers. Raising his granddaughter Oddny since her parents were lost on the north road two winters ago.',
+        wounds: ['grief'], values: ['the old ways', 'family', 'the land'],
+        quirk: 'Never whistles after dark; reads the weather in his knees.',
+        bonds: { oddny: 'granddaughter', halvard: 'works beside him', aslaug: 'buys her honey' } },
+      halvard: { name: 'Halvard', body: 'm', role: 'farmer', slot: 'farmer1', age: 40,
+        hexaco: { H: 58, E: 26, X: 26, A: 32, C: 82, O: 30 }, pid5: { NA: 34, DET: 42, ANT: 36, DIS: 6, PSY: 6 }, lpfs: 1,
+        attach: 'avoidant', faith: 'lapsed', hint: 0,
+        history: 'Lost his family\'s field to the bank after three bad harvests. Now ploughs Holt Farm for wages to feed his children. Works hard, says little, resents the tithe and the bank in equal measure.',
+        wounds: ['poverty', 'humiliation'], values: ['work', 'his children', 'owing no one'],
+        quirk: 'Fixes everyone\'s fences without being asked, and won\'t be thanked.',
+        bonds: { tobias: 'took his field', ottar: 'respects him', aslaug: 'quietly accepts her honey for his kids' } },
+      solveig: { name: 'Solveig', body: 'f', role: 'farmer', slot: 'farmer2', age: 29,
+        hexaco: { H: 64, E: 50, X: 76, A: 72, C: 60, O: 54 }, pid5: { NA: 16, DET: 4, ANT: 6, DIS: 18, PSY: 6 }, lpfs: 0,
+        attach: 'secure', faith: 'devout', hint: 0,
+        history: 'Alva\'s mother. Her husband works the mill and comes home white with flour. Sings in the front row of the Dawn-Hymn and bakes honey bread for half the square at Dawnfeast.',
+        wounds: [], values: ['family', 'faith', 'neighbours'],
+        quirk: 'Calls for Alva in the middle of every sentence.',
+        bonds: { alva: 'daughter', ellen: 'friend; brings her eggs' } },
+      aslaug: { name: 'Aslaug', body: 'f', role: 'farmer', slot: 'farmer3', age: 45,
+        hexaco: { H: 48, E: 62, X: 38, A: 56, C: 46, O: 72 }, pid5: { NA: 46, DET: 28, ANT: 10, DIS: 16, PSY: 46 }, lpfs: 1,
+        attach: 'avoidant', faith: 'doubting', hint: 0,
+        history: 'Herb-wife and beekeeper at Holt Farm. Lost her little one to the coughing fever six winters ago, and does not believe the Kindlers who called it a test of faith. Knows older songs than the Dawn-Hymn.',
+        wounds: ['grief'], values: ['old knowledge', 'the bees', 'quiet'],
+        quirk: 'Reads dreams; says the bees know things.',
+        bonds: { ottar: 'sells him honey', halvard: 'gives his children honey', oddny: 'shows her the bees', ellen: 'sends her patients, disagrees with her faith' } },
+      alva: { name: 'Alva', body: 'f', role: 'child', slot: 'child0', age: 8,
+        hexaco: { H: 60, E: 46, X: 88, A: 64, C: 24, O: 82 }, pid5: { NA: 10, DET: 2, ANT: 12, DIS: 52, PSY: 18 }, lpfs: 0,
+        attach: 'secure', faith: 'observant', hint: 0,
+        history: 'Solveig\'s daughter. Fearless, fast, muddy, and full of stories that are mostly true.',
+        wounds: [], values: ['adventure', 'winning races', 'frogs'],
+        quirk: 'Means to climb the Sun-Bearer statue one day.',
+        bonds: { solveig: 'mother', gunnhild: 'best friend and rival', oddny: 'tries to bring her out of her shell' } },
+      gunnhild: { name: 'Gunnhild', body: 'f', role: 'child', slot: 'child1', age: 10,
+        hexaco: { H: 50, E: 40, X: 62, A: 40, C: 78, O: 44 }, pid5: { NA: 26, DET: 6, ANT: 26, DIS: 10, PSY: 4 }, lpfs: 0,
+        attach: 'secure', faith: 'devout', hint: 0,
+        history: 'Wants to be an Ember Warden more than anything and practises on everyone. Idolises Thordis.',
+        wounds: [], values: ['rules', 'being in charge', 'the Wardens'],
+        quirk: 'Writes down everyone who breaks a rule.',
+        bonds: { thordis: 'her hero', alva: 'best friend and rival', oddny: 'protects her' } },
+      oddny: { name: 'Oddny', body: 'f', role: 'child', slot: 'child2', age: 7,
+        hexaco: { H: 74, E: 80, X: 18, A: 80, C: 50, O: 72 }, pid5: { NA: 58, DET: 30, ANT: 2, DIS: 6, PSY: 30 }, lpfs: 1,
+        attach: 'anxious', faith: 'observant', hint: 0,
+        history: 'Lives with her grandfather Ottar since her parents did not come back from the north road two winters ago. Shy, has nightmares about the Hollow King, and an invisible wolf who keeps watch.',
+        wounds: ['grief', 'loss of parents'], values: ['grandpa', 'her wolf', 'honey cake'],
+        quirk: 'Keeps a candle lit all night.',
+        bonds: { ottar: 'grandfather', ellen: 'comfort', alva: 'friend, a bit much', aslaug: 'the bee lady' } }
+    },
+
+    // Random names: the player's Random button and generated townsfolk.
     // Random names: the player's Random button and generated townsfolk.
     // Any name pool can go with any role or job. Canon characters' names are left out
     // so random people never share a name with someone important.
     names: {
       feminine: [
-        'Astrid', 'Sigrid', 'Ingrid', 'Solveig', 'Ragnhild', 'Gunnhild', 'Thyra', 'Helga',
+        'Astrid', 'Sigrid', 'Ingrid', 'Ragnhild', 'Thyra', 'Helga',
         'Hilda', 'Liv', 'Ylva', 'Runa', 'Eira', 'Dagny', 'Embla', 'Gudrun',
-        'Brynja', 'Saga', 'Tove', 'Signe', 'Linnea', 'Asta', 'Alva', 'Inga',
+        'Brynja', 'Saga', 'Tove', 'Signe', 'Linnea', 'Asta', 'Inga',
         'Kari', 'Hedda', 'Maren', 'Ragna', 'Siv', 'Tora', 'Valdis', 'Yrsa',
-        'Svala', 'Hildur', 'Aslaug', 'Unn', 'Thordis', 'Eydis', 'Jorunn', 'Katla',
-        'Gerd', 'Herdis', 'Edda', 'Elin', 'Frida', 'Idun', 'Nanna', 'Oddny',
+        'Svala', 'Hildur', 'Unn', 'Eydis', 'Jorunn', 'Katla',
+        'Gerd', 'Herdis', 'Edda', 'Elin', 'Frida', 'Idun', 'Nanna',
         'Revna', 'Sunniva', 'Solrun', 'Svanhild', 'Vigdis', 'Freya', 'Bergdis', 'Halla',
         'Ingeborg', 'Kelda', 'Rannveig', 'Vala'
       ],
       masculine: [
-        'Arne', 'Bjorn', 'Einar', 'Erik', 'Gunnar', 'Halvard', 'Ivar', 'Kjell',
+        'Arne', 'Bjorn', 'Einar', 'Gunnar', 'Ivar', 'Kjell',
         'Leif', 'Sigurd', 'Thorvald', 'Ulf', 'Vidar', 'Asger', 'Bodvar', 'Dag',
         'Eyvind', 'Hrolf', 'Sten', 'Torsten', 'Yngvar', 'Ketil', 'Rune', 'Orm',
         'Hakon', 'Knut', 'Magnus', 'Njal', 'Olav', 'Steinar', 'Trygve', 'Arvid',
-        'Brand', 'Finn', 'Geir', 'Hallstein', 'Jarle', 'Odd', 'Sindre', 'Torleif',
-        'Vemund', 'Alvar', 'Egil', 'Frode', 'Gisli', 'Hauk', 'Ingvar', 'Ottar',
+        'Brand', 'Finn', 'Hallstein', 'Jarle', 'Odd', 'Sindre', 'Torleif',
+        'Vemund', 'Alvar', 'Egil', 'Frode', 'Gisli', 'Hauk',
         'Roald', 'Snorri', 'Tore', 'Ragnar', 'Sverre', 'Grim', 'Solmund', 'Dagfinn',
         'Eskil', 'Torbjorn'
       ],
       // canon characters (lore.js / LORE.md); never handed out at random
-      reserved: ['Vesla', 'Hrimgar', 'Oswin', 'Tobias', 'Garrick', 'Mira', 'Aldous', 'Sigrun', 'Ellen', 'Harald']
+      reserved: ['Vesla', 'Hrimgar', 'Oswin', 'Tobias', 'Garrick', 'Mira', 'Aldous', 'Sigrun', 'Ellen', 'Harald',
+        // Brightvale's townsfolk (LORE.people)
+        'Thordis', 'Erik', 'Ingvar', 'Geir', 'Ottar', 'Halvard', 'Solveig', 'Aslaug', 'Alva', 'Gunnhild', 'Oddny']
     },
 
     // body: 'f' feminine, 'm' masculine, anything else = either pool.

@@ -1,6 +1,6 @@
 # Veslandia: Lore Bible
 
-**Lore version 1.4** (matches `LORE_VERSION` in `lore.js`; bump both together)
+**Lore version 1.5** (matches `LORE_VERSION` in `lore.js`; bump both together)
 
 This is the story behind the world. For now it drives **statues, banners, posters, and NPC chatter**. Later it becomes the main plot and the quests. The in-game text lives in `js/lore.js`. This document is the source of truth behind it.
 
@@ -226,6 +226,29 @@ Every name and line of story text the game shows lives in `lore.js` under `LORE.
   Solveig, Solrun, Dagny, Dagfinn and Solmund are popular because of Vesla.
 - Canon names are kept off the random lists (`names.reserved`). When a new named character is added,
   add them to this section and to `names.reserved`.
+
+### Brightvale's people (v1.5)
+Each of the 17 has a personality card in `lore.js` (`LORE.people`): traits, history, wounds, values, a quirk and bonds. The 11 wandering townsfolk are now canon (their names are reserved). Any job can be anyone. Every card has `hint: 0`: Halvard, Aslaug, Ingvar and Sigrun are written so the Unlit's offer of rest would tempt them, but nobody is decided.
+
+| Person | Age | Who they are | Shows as |
+|---|---|---|---|
+| Tobias, banker | 56 | debtor's son, widower; took Halvard's field and isn't easy about it | reserved, dutiful, anxious under stress; dry and wary |
+| Garrick, smith | 44 | eleven winters on the Frost-watch; trained Thordis | hearty and loud by day, sleepless on still nights |
+| Mira, tailor | 31 | came inland from the coast after a broken betrothal; colour-mad | outgoing, curious, a bit scattered and anxious |
+| Aldous, mage | 71 | left the Sunsworn library after "one question too many"; studied in the north | aloof, eccentric scholar, doubting |
+| Sigrun, alewife | 48 | Warden's widow; mothers the town, more tired than she shows | warm, gossipy, impulsive late nights |
+| Ellen, healer | 38 | Kindler-trained; still counts those lost to the coughing fever | devout, gentle, worn and anxious |
+| Thordis, Warden | 26 | farmer's daughter, holds the north gate, out to prove herself | dutiful, devout, stern |
+| Erik, Warden | 34 | second son; joined for the warm boots | joker, lazy, likeable |
+| Ingvar, Warden | 51 | only survivor of a northern watch-post the night the draugr came | terse, watchful, withdrawn (functioning 2) |
+| Geir, Warden | 19 | homesick coast boy; writes home that he's a clerk | anxious, earnest, scared of the dark |
+| Ottar, farmer | 62 | Holt Farm's oldest hand; once saw her on the ridge; raising Oddny | devout, superstitious, kindly |
+| Halvard, farmer | 40 | lost his field to the bank; ploughs for wages | taciturn, bitter about the tithe and the bank |
+| Solveig, farmer | 29 | Alva's mother; front row at the Dawn-Hymn | cheerful, devout, busy |
+| Aslaug, farmer | 45 | herb-wife and beekeeper; lost her little one to the fever | curious, melancholy, old-ways, odd beliefs |
+| Alva, child | 8 | Solveig's daughter; fearless and muddy | mischievous, cheerful |
+| Gunnhild, child | 10 | wants to be an Ember Warden; idolises Thordis | bossy, rule-keeper |
+| Oddny, child | 7 | lives with grandpa Ottar since her parents were lost on the north road | shy, anxious, has an invisible wolf |
 
 ## 16. The Northern Tongue and the runes (v1.3)
 Veslandians speak **the Northern Tongue** (*norrœnt mál*, Old Norse). The game shows it in English
