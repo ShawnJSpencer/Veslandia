@@ -1,6 +1,6 @@
 # Veslandia: Lore Bible
 
-**Lore version 1.5** (matches `LORE_VERSION` in `lore.js`; bump both together)
+**Lore version 1.6** (matches `LORE_VERSION` in `lore.js`; bump both together)
 
 This is the story behind the world. For now it drives **statues, banners, posters, and NPC chatter**. Later it becomes the main plot and the quests. The in-game text lives in `js/lore.js`. This document is the source of truth behind it.
 
@@ -301,3 +301,31 @@ Veslandians speak **the Northern Tongue** (*norrœnt mál*, Old Norse). The game
 | *Bone King* | Langa nótt, kom! | Long Night, come! (a prayer to the Long Night) |
 | *Ice wraiths* | Frost bíti! | may the frost bite! |
 | *Bone mages* | Skuggi, bít! | shadow, bite! |
+
+**Glossary of lore words in the Northern Tongue** (data: `LORE.tongue.names`)
+Kindler *Kveikir* (pl. *Kveikjar*) · High Kindler *Hákveikir* · Ember Warden *Glóðvǫrðr* (pl. *Glóðverðir*) ·
+the Ember *Glóðin* · Hearth-Flame *Arinlogi* · Hearth-candle *Arinkerti* · Dawn-Hymn *Dagsǫngr* ·
+Emberday *Glóðardagr* · Dawnfeast *Dagveizla* · the Grey Winter *Grávetr* · the Wolf-Song *Úlfasǫngr* ·
+sanctum *vé* · the First Dawn / Everdawn *Dagrenning* · chimneys and smoke-holes *ljórar* · cairns *vǫrður* ·
+years are counted in winters (*vetr*).
+
+- **Chatter in the Northern Tongue:** every `LORE.chatter` line has a Norse twin in `tongue.phrases`, keyed by its
+  exact English, with `chatter: true` so it stays out of the word journal. If a chatter line's English changes,
+  change its key too. New chatter (for example #58 / #59) gets its Norse line when it is written; lines without one
+  fall back to English spelled in runes until the Language Advisor translates them.
+- **Five rune modes** (Menu → Runes): Norse runes → English, Norse runes only, English runes → English,
+  English runes only, English only. English-rune modes spell the English in the same rune rows, to learn the
+  letters first. The word journal always teaches the Norse word.
+
+## 17. Voices (v1.6)
+What people say lives in `LORE.voices` (read by the personality engine):
+- `voices.people`: each of Brightvale's 17 people has about 23 of their own lines, by moment (any, dawn, day, dusk,
+  night, greet, again, pester, hurt, danger, gloom) and `near` (a particular friend or kind of person nearby).
+  The canon shop greetings are kept among each shopkeeper's greetings.
+- `voices.pairs`: 12 short exchanges between people who know each other (Alva and Gunnhild, Ottar and Halvard,
+  Ellen and Oddny…).
+- `voices.tones`: shared lines for 27 adult personality tones (warm, gruff, dry, stoic…), about 17 each, and
+  `voices.kids` for 6 child tones. They blend under each person's own lines, and give future towns' people a voice
+  as soon as they have a personality card.
+- Voice lines follow the usual rules: family-friendly, no god names in oaths beyond "By Vesla's light", no job tied
+  to a gender. Most voice lines have no Norse twin yet, so they show as English in runes (see §16).
