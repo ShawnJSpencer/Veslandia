@@ -1,11 +1,11 @@
 // Veslandia lore data: statues, banners, posters, NPC chatter.
-// Lore version 1.6. Source of truth for the story: LORE.md (bump LORE_VERSION and LORE.md together)
+// Lore version 1.7. Source of truth for the story: LORE.md (bump LORE_VERSION and LORE.md together)
 // Usage: VESLANDIA_LORE.randomChatter('guard')  -> a random line
 //        VESLANDIA_LORE.posters / .banners / .statues for placing props
 
 (function (root) {
   const LORE = {
-    LORE_VERSION: '1.6',
+    LORE_VERSION: '1.7',
     year: 'AD 1000',
     // The Northern Tongue (Old Norse) and its runes. See LORE.md section 16.
     // phrases: exact English text the game shows -> how it is said/carved in Veslandia.
@@ -40,6 +40,8 @@
         'Brightvale': { norse: 'Bjartdalr' },
         'Shadecrypt': { norse: 'Skuggagrǫf' },
         'Holt Farm': { norse: 'Holtsbœr' },
+        'Seeds and Soil': { norse: 'Fræ ok mold' },
+        'Holt Stables': { norse: 'Hesthús Holts' },
         'To the surface': { norse: 'Upp til ljóss' },
         'Up to the Shadecrypt': { norse: 'Upp til Skuggagrafar' },
         'Deeper still': { norse: 'Dýpra enn' },
@@ -172,7 +174,7 @@
       },
       signs: {
         bank: 'Bank of Brightvale', smithy: 'Smithy', tailor: 'Tailor', mage: 'Mage', hall: 'The Mead Hall',
-        town: 'Brightvale', crypt: 'Shadecrypt', farm: 'Holt Farm',
+        town: 'Brightvale', crypt: 'Shadecrypt', farm: 'Holt Farm', farmstall: 'Seeds and Soil', stables: 'Holt Stables',
         cryptUp: 'To the surface', frostUp: 'Up to the Shadecrypt', cryptDown: 'Deeper still'
       },
       npcs: {
@@ -181,7 +183,8 @@
         tailor: { name: 'Mira', body: 'f', title: 'the Tailor', greet: 'Fine cloth in every color. Dye tubs too!' },
         mage: { name: 'Aldous', body: 'm', title: 'the Mage', greet: 'Reagents, scrolls and spellbooks. Knowledge is power.' },
         inn: { name: 'Sigrun', body: 'f', title: 'the Alewife', greet: 'Welcome to the Mead Hall! Bread, cheese and good mead.' },
-        healer: { name: 'Ellen', body: 'f', title: 'the Healer', greet: 'Peace be with you. Bandages and potions here, friend.' }
+        healer: { name: 'Ellen', body: 'f', title: 'the Healer', greet: 'Peace be with you. Bandages and potions here, friend.' },
+        farm: { name: 'Hallgerd', body: 'f', title: 'of Holt Farm', greet: 'Seed, soil and good sense. The first two I sell.' }
       },
       // job titles for shopkeepers in future towns: any role can be any person
       roleTitles: { banker: 'the Banker', smith: 'the Blacksmith', tailor: 'the Tailor', mage: 'the Mage', inn: 'the Innkeeper', healer: 'the Healer', guard: 'the Ember Warden', farmer: 'the Farmer' },
@@ -469,6 +472,13 @@
         wounds: ['grief'], values: ['old knowledge', 'the bees', 'quiet'],
         quirk: 'Reads dreams; says the bees know things.',
         bonds: { ottar: 'sells him honey', halvard: 'gives his children honey', oddny: 'shows her the bees', ellen: 'sends her patients, disagrees with her faith' } },
+      hallgerd: { name: 'Hallgerd', body: 'f', role: 'farm', age: 52,
+        hexaco: { H: 72, E: 34, X: 54, A: 48, C: 82, O: 40 }, pid5: { NA: 20, DET: 14, ANT: 16, DIS: 6, PSY: 10 }, lpfs: 0,
+        attach: 'secure', faith: 'observant', hint: 0,
+        history: 'Holds Holt Farm, as her mother and grandmother did. Keeps the seed-store, the stall by the field gate and the draft horses in Holt Stables by the lake. Pays Halvard a fair wage because the bank would not, and lets Ottar work as long as his knees allow.',
+        wounds: [], values: ['the land', 'a fair bargain', 'the horses'],
+        quirk: 'Talks to the horses as if they were on the farm council. Counts seed by the handful, never wrong.',
+        bonds: { ottar: 'oldest hand, half a father to her', halvard: 'hired hand; she pays him fair', solveig: 'brings her eggs to sell', tobias: 'does business with him, does not like it' } },
       alva: { name: 'Alva', body: 'f', role: 'child', slot: 'child0', age: 8,
         hexaco: { H: 60, E: 46, X: 88, A: 64, C: 24, O: 82 }, pid5: { NA: 10, DET: 2, ANT: 12, DIS: 52, PSY: 18 }, lpfs: 0,
         attach: 'secure', faith: 'observant', hint: 0,
@@ -1120,6 +1130,23 @@
           near: { ottar: ['Ottar, honey for your throat. Don\'t tell Ellen I\'m doing her job.'], halvard: ['Halvard. Take the jar. For the children. Don\'t argue.'],
             oddny: ['Oddny. Come, I\'ll show you the queen bee.'] }
         },
+        hallgerd: {
+          any: ['Turnips in three minutes if the soil is good. Do not ask me how. Ask the soil.', 'Plant it, feed it, pick it. Farming is not hard. It is just every day.',
+            'Topsoil when the ground goes grey. Manure when you want it faster. Both when you are in a hurry.', 'My mother held Holt through the hard winter of 973. I can hold it through a bad harvest.',
+            'Onions for you. Never for the horses. Never for any animal. Remember that.', 'Gyllir knows where I keep the apples. Gyllir is going to be disappointed.',
+            'Barley for the brewers, oats for the horses, cabbage for everyone.', 'A fair price and a full sack. That is the only way I sell.'],
+          dawn: ['Up before the hens. Somebody has to be.'],
+          day: ['Good growing sun. Get something in the ground.'],
+          dusk: ['Bring the horses in before dark. They do not like the lake at night.'],
+          night: ['The stall is shut, but I am still up. Seed does not count itself.'],
+          greet: ['Seed, soil and good sense. The first two I sell.', 'Come to grow something? Good.'],
+          again: ['Back for more seed? The field is hungry.', 'Did it come up? Tell me it came up.'],
+          pester: ['I am counting. Now I am counting again.'],
+          hurt: ['You are bleeding on my turnips. Go to Ellen.'],
+          danger: ['Wolves near the paddock. Shut the gate behind you.'],
+          gloom: ['Nothing wants to grow. Not even the weeds.'],
+          near: { ottar: ['Ottar, sit down before your knees decide for you.'], halvard: ['Halvard. You did good work today.'] }
+        },
         alva: {
           any: ['I\'m going to climb the statue! ...Later. When nobody\'s looking.', 'I saw a wolf with a crown! ...It might have been a dog with a bucket.',
             'Do you have any sweets? You look like you have sweets.', 'Are you a hero? You look like a hero. A bit muddy, but a hero.',
@@ -1187,6 +1214,55 @@
     },
 
 
+    // ---------------------------------------------------------------------------
+    // ANIMALS: what Brightvale's farm animals say and do. Read by index.html (ANIM / animLine).
+    // idle: now and then on their own. pet: when you tap (pet) them. petLog: what you see, in the journal.
+    // love / like / no: fed something they adore, something they'll eat, something they refuse.
+    // {name} is the animal's name (horses).
+    // ---------------------------------------------------------------------------
+    animals: {
+      chicken: {
+        idle: ['Bawk!', 'Cluck cluck.', 'Bok?', 'Bok bok bok...', 'Buk-AWK!', 'Prrrk.'],
+        pet: ['Brrrk...', 'Bok? Bok.', 'Prrr-bok.', 'Bwok!'],
+        petLog: ['The hen fluffs up and makes a pleased little trill.', 'The hen flaps, hops, and decides you are allowed.', 'The hen tilts her head and studies you with one eye.'],
+        egg: 'The hen settles, ruffles, and leaves you a warm brown egg.',
+        love: ['BOK BOK BOK!', 'Bwaaak!'], like: ['Bok.', 'Peck peck.'], no: ['Bok?!', '...Bok.'],
+        loveLog: ['The hen gobbles it down and scratches for more.'], noLog: ['The hen pecks it once and walks off, offended.']
+      },
+      sheep: {
+        idle: ['Baa!', 'Baaa.', 'Meh-eh-eh.', 'Mbaa?', 'Baa-aa-aa!'],
+        pet: ['Mmbaa.', 'Baa...', 'Meh-eh.'],
+        petLog: ['The sheep leans its whole woolly weight into your hand.', 'The sheep gives a happy little hop.', 'The sheep wiggles its tail and noses your sleeve.'],
+        love: ['BAAA!', 'Mbaa-aa!'], like: ['Mbaa.', 'Munch munch.'], no: ['Meh.', '*sniff* ...Meh.'],
+        loveLog: ['The sheep munches happily, then checks your hand for more.'], noLog: ['The sheep sniffs it and turns away.']
+      },
+      cow: {
+        idle: ['Mooo.', 'Mmmooo...', 'Moo.', 'Mmmmm-ooo.', 'Mrrrh.'],
+        pet: ['Mmmm.', 'Mrrh.', 'Mmoo...'],
+        petLog: ['The cow swings her big head round and licks your sleeve.', 'The cow leans into the scratch behind her ears and half closes her eyes.', 'The cow swishes her tail and lows softly.'],
+        love: ['MOOO!', 'Mmmmooo!'], like: ['Mmm.', 'Munch.'], no: ['Mrrh.', '*snort*'],
+        loveLog: ['The cow wraps her rough tongue round it and chews, deeply content.'], noLog: ['The cow blows on it and will not touch it.']
+      },
+      horse: {
+        idle: ['Hrrrm.', '*snort*', 'Hhrrrmmm...', '*whinny*', '*stamps a hoof*', '*blows softly*'],
+        pet: ['Hmm-hm-hm.', '*soft nicker*', '*nuzzles*', 'Hrrrm.'],
+        petLog: ['{name} lowers that great head and nuzzles your shoulder.', '{name} nickers softly, ears pricked toward you.', '{name} licks and chews, relaxing under your hand.', '{name} tosses a heavy mane and snorts, pleased.'],
+        love: ['*happy nicker*', 'Hm-hm-hm-hm!', '*whinny*'], like: ['*munch*', 'Hrrm.'], no: ['*snort*', '*turns away*'],
+        loveLog: ['{name} lips it gently from your palm and nickers for more.'], noLog: ['{name} sniffs, snorts, and turns that big head away.'],
+        // Holt Stables. Draft horses: big, cold-blooded, gentle. One name per coat.
+        names: { bay: 'Léttfeti', black: 'Blakkr', grey: 'Silfrtoppr', sorrel: 'Gyllir', roan: 'Hrímnir', brown: 'Brúnn' },
+        about: {
+          bay: 'Léttfeti, a bay gelding with a wide white blaze and four white stockings. The name means light-foot, which is a joke at his size.',
+          black: 'Blakkr, a black mare with a blaze and three white socks. The steadiest pair of shoulders on Holt Farm.',
+          grey: 'Silfrtoppr, a dapple-grey mare, going whiter every year. Gentle with children.',
+          sorrel: 'Gyllir, a sorrel gelding with a flaxen mane. He knows where the apples are kept.',
+          roan: 'Hrímnir, a blue-roan gelding, frost-coloured. He hates thunder.',
+          brown: 'Brúnn, a dark brown mare of the old Norwegian kind. She pulled the plough before Halvard came.'
+        }
+      }
+    },
+
+
     // Random names: the player's Random button and generated townsfolk.
     // Any name pool can go with any role or job. Canon characters' names are left out
     // so random people never share a name with someone important.
@@ -1214,7 +1290,7 @@
       // canon characters (lore.js / LORE.md); never handed out at random
       reserved: ['Vesla', 'Hrimgar', 'Oswin', 'Tobias', 'Garrick', 'Mira', 'Aldous', 'Sigrun', 'Ellen', 'Harald',
         // Brightvale's townsfolk (LORE.people)
-        'Thordis', 'Erik', 'Ingvar', 'Geir', 'Ottar', 'Halvard', 'Solveig', 'Aslaug', 'Alva', 'Gunnhild', 'Oddny']
+        'Thordis', 'Erik', 'Ingvar', 'Geir', 'Ottar', 'Halvard', 'Solveig', 'Aslaug', 'Alva', 'Gunnhild', 'Oddny', 'Hallgerd']
     },
 
     // body: 'f' feminine, 'm' masculine, anything else = either pool.

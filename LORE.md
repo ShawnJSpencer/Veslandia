@@ -1,6 +1,6 @@
 # Veslandia: Lore Bible
 
-**Lore version 1.6** (matches `LORE_VERSION` in `lore.js`; bump both together)
+**Lore version 1.7** (matches `LORE_VERSION` in `lore.js`; bump both together)
 
 This is the story behind the world. For now it drives **statues, banners, posters, and NPC chatter**. Later it becomes the main plot and the quests. The in-game text lives in `js/lore.js`. This document is the source of truth behind it.
 
@@ -249,6 +249,18 @@ Each of the 17 has a personality card in `lore.js` (`LORE.people`): traits, hist
 | Alva, child | 8 | Solveig's daughter; fearless and muddy | mischievous, cheerful |
 | Gunnhild, child | 10 | wants to be an Ember Warden; idolises Thordis | bossy, rule-keeper |
 | Oddny, child | 7 | lives with grandpa Ottar since her parents were lost on the north road | shy, anxious, has an invisible wolf |
+
+### Holt Farm (v1.7)
+- **Hallgerd of Holt Farm** (f, 52): holds Holt Farm, as her mother and grandmother did. Keeps the seed-store,
+  the **Seeds and Soil** stall (*Fræ ok mold*) by the field gate, and the draft horses. Pays Halvard a fair wage;
+  Ottar is her oldest hand. Unlit hint 0. Her name is reserved.
+- **Holt Stables** (*Hesthús Holts*) by the lake: a barn and paddock with six draft horses, named in the old way:
+  Léttfeti (bay gelding, "light-foot", a joke at his size), Blakkr (black mare), Silfrtoppr (dapple-grey mare),
+  Gyllir (sorrel gelding; knows where the apples are), Hrímnir (blue-roan gelding, frost-coloured; hates thunder)
+  and Brúnn (dark brown mare; pulled the plough before Halvard came). They are horses' names from the old lists,
+  not invocations. Horses can't be ridden yet.
+- **Farm animals** (`LORE.animals`): hens, sheep, cows and horses each have idle sounds, a reaction when petted,
+  and favourite, ordinary and refused foods. A friendly hen may leave an egg. Onions are never for animals.
 
 ## 16. The Northern Tongue and the runes (v1.3)
 Veslandians speak **the Northern Tongue** (*norrœnt mál*, Old Norse). The game shows it in English
