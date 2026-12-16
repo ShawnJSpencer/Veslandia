@@ -1,11 +1,11 @@
 // Veslandia lore data: statues, banners, posters, NPC chatter.
-// Lore version 1.7. Source of truth for the story: LORE.md (bump LORE_VERSION and LORE.md together)
+// Lore version 1.8. Source of truth for the story: LORE.md (bump LORE_VERSION and LORE.md together)
 // Usage: VESLANDIA_LORE.randomChatter('guard')  -> a random line
 //        VESLANDIA_LORE.posters / .banners / .statues for placing props
 
 (function (root) {
   const LORE = {
-    LORE_VERSION: '1.7',
+    LORE_VERSION: '1.8',
     year: 'AD 1000',
     // The Northern Tongue (Old Norse) and its runes. See LORE.md section 16.
     // phrases: exact English text the game shows -> how it is said/carved in Veslandia.
@@ -45,6 +45,18 @@
         'To the surface': { norse: 'Upp til ljóss' },
         'Up to the Shadecrypt': { norse: 'Upp til Skuggagrafar' },
         'Deeper still': { norse: 'Dýpra enn' },
+        // HUD (#70)
+        'Below': { norse: 'Niðri' },
+        // Town Board (#75): the board itself and each task title, in Dawn-staves (everyday notices)
+        'Town Board': { norse: 'Bœjarfjǫl' },
+        'Rats at the Gate': { norse: 'Rottur við hliðit' }, 'Wolves on the Road': { norse: 'Úlfar á veginum' },
+        'Orc Scouts': { norse: 'Njósnarmenn orka' }, 'Ore for the Smithy': { norse: 'Rauði til smiðjunnar' },
+        'Carrots for Holt Farm': { norse: 'Gulrœtr til Holtsbœjar' }, 'The Bones Rise': { norse: 'Beinin rísa' },
+        // the Shadecrypt lintel (#79): carved by the people the Bone King betrayed, in Long Staves
+        'HERE LIES AN OATHBREAKER': { norse: 'Hér liggr níðingr', script: 'elder' },
+        'LET HIM LIE': { norse: 'Lát hann liggja', script: 'elder' },
+        // Aldous's wind-eye (#83): carved on the frame of his skjár, in Long Staves (he reads them)
+        'HE ASKS WHO WOULD KNOW': { norse: 'Sá spyrr er vita vill', script: 'elder' },
         // statue and cairn inscriptions (one entry per line of LORE.statues[].inscription)
         'VESLA EVERDAWN': { norse: 'Vesla hin eilífa dagrenning', script: 'elder' },
         'SHE CARRIED THE SUN UP HIMMELFJALL': { norse: 'Hon bar sól upp Himmelfjall', script: 'elder' },
@@ -170,7 +182,9 @@
         farm: 'Holt Farm',
         crypt: 'Shadecrypt',
         frost: 'The Frostdeep',
-        bank: 'the Bank of Brightvale'
+        bank: 'the Bank of Brightvale',
+        below: 'Below',
+        board: 'Town Board'
       },
       signs: {
         bank: 'Bank of Brightvale', smithy: 'Smithy', tailor: 'Tailor', mage: 'Mage', hall: 'The Mead Hall',
@@ -215,7 +229,8 @@
         enterCrypt: 'You enter the Shadecrypt. It is cold and dark.',
         enterFrost: 'You descend into the Frostdeep. Your breath turns to mist.',
         surface: 'You return to the surface.',
-        mapHint: 'Brightvale is the walled town, Holt Farm lies west, and the Shadecrypt entrance is in the rocky hills to the southeast.'
+        mapHint: 'Brightvale is the walled town, Holt Farm lies west, and the Shadecrypt entrance is in the rocky hills to the southeast.',
+        taskReady: '{t}: done. Take word back to the town board.'
       }
     },
 
@@ -265,6 +280,16 @@
         description: 'Vesla seated, a great wolf resting its head on her knee.',
         inscription: 'SHE SANG, AND THE COLD ONES SLEPT',
         onInspect: 'A farm dog is curled up asleep at the statue’s base.' },
+      // #79: the lintel over the Shadecrypt stair. Not Vesla's work: cut by the folk the Bone King betrayed.
+      { id: 'crypt_lintel', name: 'The Shadecrypt Lintel', placement: 'shadecrypt_mouth',
+        description: 'A rough lintel stone across two standing stones over the crypt stair, carved deep in Long Staves.',
+        inscription: 'HERE LIES AN OATHBREAKER\nLET HIM LIE',
+        onInspect: 'The staves were cut deep, by angry hands. Whoever lies below, they would not even carve his name. Cold air breathes up the steps.' },
+      // #83 (only if the Builder gives the mage a skjár): the frame of Aldous's "wind-eye" over his hearth
+      { id: 'wind_eye', name: 'The Mage’s Wind-Eye', placement: 'mage_roof',
+        description: 'A skjár: a wooden frame over the smoke-hole with thin, stretched skin. Smoke slips out at the edges; at night it glows violet.',
+        inscription: 'HE ASKS WHO WOULD KNOW',
+        onInspect: 'Small notches are cut along one side of the frame, each with a year beside it. Aldous marks where the first midsummer sunbeam falls through the skin.' },
       { id: 'defaced', name: 'Defaced Sun-Bearer', placement: 'story_event', hidden: true,
         description: 'A black ring is painted over her face. The Hearth-Flame is out.',
         inscription: 'VESLA EVERDAWN\n(beneath it, scratched: REST COMES)',
@@ -288,6 +313,36 @@
         title: 'VESLA WATCHES OVER YOU', body: 'Keep your hearth lit.', footer: '— The Sunsworn', scrawl: 'REST COMES' },
       { id: 'wanted_vandal', style: 'wanted', vandalized: true, base: 'wanted_unlit', overlay: 'torn',
         title: 'WANTED: AGENTS OF THE UNLIT', body: '(torn away)', footer: '', scrawl: 'AND THE DARK IS KIND' }
+    ],
+
+    // TOWN BOARD TASKS (#75): notes pinned on the town board, each in the giver's own voice.
+    // giver: a LORE.people id (the game finds them with PERS.ent(giver)). kind: 'kill' (monster ids),
+    // 'mine' (item ids), 'grow' (crop ids). Each title has a Dawn-staves line in tongue.phrases.
+    tasks: [
+      { id: 'rats_gate', giver: 'erik', title: 'Rats at the Gate',
+        body: 'Officially I am to clear the rats from the gate. Unofficially, you look a good deal keener than I do. Six ought to satisfy the captain.',
+        thanks: 'Six rats! Thordis will assume I did it. Let us not correct her. Here, your pay.',
+        kind: 'kill', what: ['rat'], n: 6, gold: 40 },
+      { id: 'wolves_road', giver: 'ellen', title: 'Wolves on the Road',
+        body: 'Three carters on my table this week, all bitten on the road. Drive off four of the wolves, and I will pay you in coin and clean bandages.',
+        thanks: 'Four fewer wolves, and nobody on my table tonight. Peace be with you. Bind your own cuts tight.',
+        kind: 'kill', what: ['wolf'], n: 4, gold: 80, items: [['bandage', 5]] },
+      { id: 'orc_scouts', giver: 'thordis', title: 'Orc Scouts',
+        body: 'Orc scouts are watching our road from the southeast hills. Put down five of them, and leave their captain for another day.',
+        thanks: 'Five scouts. Your name goes in the Wardens’ book tonight. Walk in the sun.',
+        kind: 'kill', what: ['orc'], n: 5, gold: 150 },
+      { id: 'ore_for_smith', giver: 'garrick', title: 'Ore for the Smithy',
+        body: 'My iron is running low and my knees are done with hills. Bring me ten ore from the rocks southeast of town. No pickaxe? I sell those too.',
+        thanks: 'Ten! I can hear the swords in it already. Come back when you want to learn what to do with the stuff.',
+        kind: 'mine', what: ['ore'], n: 10, gold: 90 },
+      { id: 'carrots_hallgerd', giver: 'hallgerd', title: 'Carrots for Holt Farm',
+        body: 'Eight carrots, grown by your own hand in my field. The seed is at my stall. The soil does the rest.',
+        thanks: 'They came up. Good. Coin for you, and seed for the next row. A few carrots for Gyllir, too. He has been asking.',
+        kind: 'grow', what: ['carrot'], n: 8, gold: 60, items: [['seed_carrot', 4]] },
+      { id: 'bones_crypt', giver: 'ingvar', title: 'The Bones Rise',
+        body: 'The dead are walking under the hills again. Put five of them back down. Do not let anything stand behind you.',
+        thanks: 'Five. ...Good. Found this scroll on the crypt stair years ago. Never could read it. Maybe you can.',
+        kind: 'kill', what: ['skeleton'], n: 5, gold: 250, items: [['scroll_protect', 1]] }
     ],
 
     chatter: {
@@ -931,9 +986,11 @@
             'I studied in the north, yes. With whom is my business.', 'Spider silk binds, black pearl reaches, ash burns. Reagents are words the world already knows.'],
           dawn: ['The Kindlers sing at dawn. I listen from here. The tune is older than the words, you know.'],
           day: ['Sunlight fades the inks. Hence the shutters. Hence my complexion.'],
-          dusk: ['Dusk is when the staves read clearest. Do not ask me why. I stopped asking.'],
+          dusk: ['Dusk is when the staves read clearest. Do not ask me why. I stopped asking.',
+            'Every midsummer I cut a notch where the first sunbeam falls through my wind-eye. The notches are creeping. Draw your own conclusions. I have drawn mine.'],
           night: ['At night the crystals hum a little. Or my ears do. At my age it is hard to say which.',
-            'Stars. Each one a coal somebody forgot to carry. That is not doctrine. Do not repeat it.', 'Something under the hills is dreaming. Can you not feel it in your teeth?'],
+            'Stars. Each one a coal somebody forgot to carry. That is not doctrine. Do not repeat it.', 'Something under the hills is dreaming. Can you not feel it in your teeth?',
+            'The skin over my roof-hole? A skjár. A wind-eye. The smoke goes out, the stars come in, and the Kindlers’ questions stay outside.'],
           greet: ['Reagents, scrolls and spellbooks. Knowledge is power.', 'Ah. Another seeker. Mind the cauldron.', 'Speak plainly and quickly; the potion is reducing.'],
           again: ['Back again? Curiosity is a good sign. Or a bad habit.'],
           pester: ['Poke a mage often enough and he turns you into a newt. So the children believe. Let us not test it.'],

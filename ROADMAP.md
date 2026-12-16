@@ -3,7 +3,7 @@
 ## Now: polish the base game
 - Sound (ambience, monsters, combat, spells)
 - Virtual joystick and Bluetooth/Xbox controller
-- Clearer attacking
+- Clearer attacking (v1.13.0: swing-ready ring, threat colours, Space to attack, faster pace on a dev slider; tune the pace from play)
 - Random character names
 - 8-direction character sprites
 - Higher-quality sprites and objects
@@ -22,4 +22,9 @@
 - Archery (bowcraft, bows and arrows)
 - Fishing
 - Tailoring (cloth, sewing your own clothes)
-- Quests
+- Quests (v1.13.0: the Town Board is a first step: short tasks from Brightvale's people)
+- Owl-hole (*uglehul*) gable vents as another smoke-hole style, for a future building with plain gables (#83)
+- Two rough pillars framing the Shadecrypt's "To the surface" stair inside the crypt (#79)
+- More place sounds: a soft market murmur by day, hens clucking at the farm, the well rope creaking (#78)
+- A soft darkening band over the edge forest, if the line where it ends still shows (#80)
+- Norse lines for the ~1,000 voice lines (#58/#59) and the Town Board notes (Language Advisor)

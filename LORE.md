@@ -1,6 +1,6 @@
 # Veslandia: Lore Bible
 
-**Lore version 1.7** (matches `LORE_VERSION` in `lore.js`; bump both together)
+**Lore version 1.8** (matches `LORE_VERSION` in `lore.js`; bump both together)
 
 This is the story behind the world. For now it drives **statues, banners, posters, and NPC chatter**. Later it becomes the main plot and the quests. The in-game text lives in `js/lore.js`. This document is the source of truth behind it.
 
@@ -20,7 +20,7 @@ But the Hollow King only sleeps. When he dreams, monsters stir. And in the towns
 
 ## 1b. How this fits the game as it is now
 - **Brightvale** is one of Vesla's **Seven Hearths**, the first towns she founded. Its Hearth-Flame (and the Sun-Bearer statue) belongs in the town square beside the market stalls.
-- **Shadecrypt's Bone King** is a lesser servant of Hrimgar: a jarl who betrayed his people for the Hollow King's promise of rest and was buried beneath Brightvale's hills. His galdr, "Langa nótt, kom!" ("Long Night, come!"), is a prayer to the Long Night.
+- **Shadecrypt's Bone King** is a lesser servant of Hrimgar: a jarl who betrayed his people for the Hollow King's promise of rest and was buried beneath Brightvale's hills. His galdr, "Langa nótt, kom!" ("Long Night, come!"), is a prayer to the Long Night. His name was struck from every stone; even his grave calls him only *níðingr* (§10).
 - **The Frostdeep** sits closer to the Rime Gate, which is why it holds draugr, frost trolls and ice wraiths. **The Draugr Jarl** commanded part of Hrimgar's army in the Frost War.
 - **The day/night sun** is Vesla carrying the Ember across the sky.
 
@@ -171,6 +171,14 @@ A secret cult that serves, or thinks it serves, the Hollow King.
 4. **The Wolf-Singer** (farm or rural area). Vesla sits with a wolf resting its head on her knee.
    *Plaque:* "SHE SANG, AND THE COLD ONES SLEPT"
 5. **Defaced statue** (for later, a story beat). A Sun-Bearer statue with a black ring painted over its face and the Hearth-Flame out.
+- **The Shadecrypt Lintel** (over the crypt stair). Not Vesla's work. After the Frost War, the folk the Bone King
+  betrayed buried him beneath the hills and cut a warning over the door in Long Staves. They called him a
+  *níðingr*, one who betrays his own, and would not carve his name.
+  *Carved:* "HÉR LIGGR NÍÐINGR · LÁT HANN LIGGJA" ("Here lies an oathbreaker. Let him lie.")
+- **Aldous's wind-eye** (the mage's roof). A *skjár*, a frame with stretched skin over the smoke-hole; *vindauga*,
+  "wind-eye", is the Old Norse word that became "window". The frame is carved in Long Staves: *Sá spyrr er vita
+  vill*, "He asks who would know." Every midsummer Aldous notches the frame where the first sunbeam falls through.
+  The notches are creeping (see plot seed 1; nothing decided).
 
 ---
 
@@ -198,6 +206,7 @@ These are possible twists to grow into quests. Pick, mix, or discard.
 5. **The Quiet Mother** is someone the player trusts: a kindly innkeeper, a Kindler, or even the High Kindler's own sister.
 6. **The Thousandth Dawn.** The AD 1000 celebration is the night the Unlit plan to put out every Hearth-Flame at once. It would make a great first major event.
 7. **The player as the Second Dawn?** NPCs start whispering that the stranger who arrived from the sea (the player) might be Vesla's sign.
+8. **The Bone King's name.** No stone in Veslandia carries it. A stone that does would be worth finding (a treasure-hunt hook).
 
 ---
 
@@ -341,3 +350,17 @@ What people say lives in `LORE.voices` (read by the personality engine):
   as soon as they have a personality card.
 - Voice lines follow the usual rules: family-friendly, no god names in oaths beyond "By Vesla's light", no job tied
   to a gender. Most voice lines have no Norse twin yet, so they show as English in runes (see §16).
+
+## 18. The Town Board (v1.8)
+- The notice board in Brightvale's square is where townsfolk pin work for newcomers. Each note is written
+  by a real person in their own voice (`LORE.tasks`), and they thank you in person when you collect.
+- Givers fit their work, not their gender (§15): Erik (rats at the gate he's meant to be guarding), Ellen
+  (wolves biting the carters she stitches), Thordis (orc scouts in the southeast hills), Garrick (ore for
+  his forge), Hallgerd (carrots from her field), Ingvar (the dead walking under the hills).
+- Task titles are everyday notices, so they show in Dawn-staves. A new task needs: a giver from
+  `LORE.people`, a title with a `tongue.phrases` line, 1–2 sentences in the giver's voice, and a thank-you.
+- Word notes: Old Norse texts have no common word for rat; *rotta* is a later Norse word, as is *gulrót*
+  (carrot, "yellow root"). *Rauði* is the real Old Norse word for iron ore. *Orki* (pl. *orkar*) is
+  Veslandia's own loan-word for orcs. The board itself is the *Bœjarfjǫl*, the "town plank".
+- **The HUD (v1.8):** underground the status line says **"Below"** (*niðri*), read from `world.places.below`. Plain English on
+  purpose: the HUD is read at a glance; the Northern Tongue lives on signs, carvings, speech and the Journal.
