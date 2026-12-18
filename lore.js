@@ -1,11 +1,11 @@
 // Veslandia lore data: statues, banners, posters, NPC chatter.
-// Lore version 2.0. Source of truth for the story: LORE.md (bump LORE_VERSION and LORE.md together)
+// Lore version 2.1. Source of truth for the story: LORE.md (bump LORE_VERSION and LORE.md together)
 // Usage: VESLANDIA_LORE.randomChatter('guard')  -> a random line
 //        VESLANDIA_LORE.posters / .banners / .statues for placing props
 
 (function (root) {
   const LORE = {
-    LORE_VERSION: '2.0',
+    LORE_VERSION: '2.1',
     year: 'AD 1000',
     // The Northern Tongue (Old Norse) and its runes. See LORE.md section 16.
     // phrases: exact English text the game shows -> how it is said/carved in Veslandia.
@@ -45,6 +45,7 @@
         'Ashby': { norse: 'Askbýr' },
         'Lantern Row': { norse: 'Ljósgata' },
         'Home': { norse: 'Heima' },
+        'The Bowyer': { norse: 'Bogsmiðr' },
         'Ulfshellir': { norse: 'Úlfshellir' },
         'Daylight': { norse: 'Dagsljós' },
         'Wolfskins. Turn back.': { norse: 'Úlfheðnar. Snú aptr.' },
@@ -198,11 +199,12 @@
       signs: {
         bank: 'Bank of Brightvale', smithy: 'Smithy', tailor: 'Tailor', mage: 'Mage', hall: 'The Mead Hall',
         town: 'Brightvale', crypt: 'Shadecrypt', farm: 'Holt Farm', farmstall: 'Seeds and Soil', stables: 'Holt Stables',
-        village: 'Ashby', lanternRow: 'Lantern Row', home: 'Home',
+        village: 'Ashby', lanternRow: 'Lantern Row', home: 'Home', bowyer: 'The Bowyer',
         cave: 'Ulfshellir', caveOut: 'Daylight', caveCamp: 'Wolfskins. Turn back.',
         cryptUp: 'To the surface', frostUp: 'Up to the Shadecrypt', cryptDown: 'Deeper still'
       },
       npcs: {
+        bowyer: { name: 'Gudrun', body: 'f', title: 'the Bowyer', greet: 'Yew for the stave, goose for the fletch. What will it be?' },
         banker: { name: 'Tobias', body: 'm', title: 'the Banker', greet: 'Welcome to the Bank of Brightvale. Your coin is safe with us.' },
         smith: { name: 'Garrick', body: 'm', title: 'the Blacksmith', greet: 'Steel for the brave! Have a look.' },
         tailor: { name: 'Mira', body: 'f', title: 'the Tailor', greet: 'Fine cloth in every color. Dye tubs too!' },
@@ -222,6 +224,7 @@
       // names of creatures that are not bosses (the Wolfskins, and what lives in the deep of Ulfshellir)
       creatures: {
         marauder: 'a wolfskin raider', berserker: 'a berserker', seeress: 'a raider seer',
+        harpy: 'a harpy', harpyqueen: 'the Eyrie Mother',
         crawler: 'a cave crawler', olm: 'a pale olm', lurker: 'a stone lurker'
       },
       // galdr shouted by monsters when casting, in the Northern Tongue (LORE.md §16)
@@ -236,11 +239,66 @@
       uniques: {
         frostbite: { name: 'Frostbite', desc: 'Legendary blade of the Draugr Jarl' }
       },
+      // treasure maps (index.html TSITES): one clue per site, shown under the map; and what the earth tells you
+      treasure: {
+        mapTitle: 'Treasure Map', chestName: 'a buried chest',
+        howTo: 'The cross marks the area, not the spot. Find the place and dig round about with a shovel.',
+        digging: 'You start to dig...', noDig: 'The ground here is too hard to dig.',
+        found: 'Your shovel strikes wood. You heave up an old iron-bound chest!',
+        keepers: 'The earth heaves. Whoever buried this left keepers behind!',
+        nothing: 'Only dirt and stones.', coin: 'You turn up an old coin, green with age.',
+        hot: 'The earth here is loose and freshly turned... it must be right here somewhere!',
+        warm: 'Nothing, but you are getting warm. It is very near.',
+        close: 'You are in the right area. Keep digging round about.',
+        near: 'Nothing here. The place on the map is somewhere about, though.',
+        far: 'Nothing. This is nowhere near the place on the map.',
+        clues: {
+          lakeSouth: 'Where the water ends and the reeds begin, south of the still lake.',
+          lakeNorth: 'Above the lake, where the horses run. Count your steps from the shore.',
+          farmWest: 'Below the farm, near the west edge of the world. Mind the hens.',
+          northWood: 'North of the walls, in the old wood. Not far from the road.',
+          pineRidge: 'North of the lantern village, among the dark pines.',
+          bearWood: 'In the bear wood, east. Go quietly.',
+          eastEdge: 'Far east, where the forest meets the edge of everything.',
+          oldRoad: 'South of the lantern village, by the old east road.',
+          orcEdge: 'At the south edge of the orc valley, where the dirt meets the grass.',
+          southFern: 'Deep in the southern ferns, a long walk from any wall.',
+          farSouth: 'In the far south-west, where no road goes.',
+          deepWood: 'In the deep wood of the south, under the oldest trees.',
+          mountFoot: 'At the foot of the wolf mountain, on its western side.',
+          cornerWood: 'In the farthest south-east corner of the land.',
+          eastFells: 'East of the wolf mountain, in the wild fells.',
+          cryptWalk: 'A stone\'s throw from the mouth of the crypt, where the dead keep their own.'
+        }
+      },
+      // birds are honoured in Veslandia: no god names (LORE.md §16): the ravens are the old watchers, said to have seen the First Dawn first; the doves luck at the door.
+      // {bird} becomes the kind. child_/adult_/greet_/gift_ plus a kind overrides the general lines for that kind.
+      birds: {
+        kinds: { robin: 'robin', sparrow: 'sparrow', bluetit: 'blue tit', goldfinch: 'goldfinch', dove: 'white dove', magpie: 'magpie', raven: 'raven', swallow: 'swallow', owl: 'owl', duck: 'duck', heron: 'heron' },
+        child: ['Look! A {bird}!', 'Hello, little {bird}!', 'Shh, don\'t scare it...', 'It\'s looking at me!', 'I\'m going to call it Pip.', 'Can I hold it? Please?', 'Come here, {bird}... I won\'t hurt you.', 'Mama says birds carry wishes.'],
+        child_raven: ['A raven! Did your great-great-grandma see the First Dawn?', 'Hello, Mister Raven. Are you watching us?', 'Raven, raven, what did you see?'],
+        child_owl: ['An owl! I\'m meant to be in bed...', 'Whoo! Whoo!'],
+        adult: ['Good day to you, little {bird}.', 'A {bird} at the door. Good luck today.', 'Mind your step, friend: a {bird}.', 'The birds keep watch over us.', 'Sing on, little one.', 'There\'s seed by the well if you want it, {bird}.'],
+        adult_raven: ['The ravens keep watch over us today.', 'Greetings, raven. We keep the hearth lit.', 'A raven. Best be honest today.'],
+        adult_dove: ['A white dove. Someone will have good news.', 'Peace on this house, little dove.'],
+        adult_owl: ['The owl is out. Time I was abed.', 'Wise one. Keep the rats down for us.'],
+        greet: ['The {bird} cocks its head at you and sings.', 'The {bird} hops closer and chirps, as if to say hello.', 'The {bird} looks you over, then sings a little song.'],
+        greet_raven: ['The raven studies you with one black eye, then croaks softly.', 'The raven bobs its head at you, three times. A greeting, maybe.'],
+        greet_owl: ['The owl turns its head all the way round to look at you. Hoo.'],
+        greet_duck: ['The duck paddles over and quacks politely.'],
+        greet_heron: ['The heron stays perfectly still, but you are sure it knows you are there.'],
+        gift: ['The {bird} leaves a feather at your feet. A gift.', 'A feather drifts down from the {bird}. You keep it.'],
+        onWing: 'It is on the wing.',
+        kin10: 'The birds of Veslandia have begun to know you.',
+        kin30: 'Wherever you walk now, birds come down to see you.',
+        kin60: 'The ravens follow you now. One day, perhaps, one will carry word for you.'
+      },
       messages: {
         titleSub: 'The Brightvale lands await. Make your adventurer.',
         welcome: 'Welcome to Veslandia, {name}.',
         welcomeBack: 'Welcome back, {name}.',
         townSafe: 'Brightvale is safe. Beyond its walls, beware.',
+        wearCos: 'You put on the {item}. It changes nothing but how you look, and that is enough.',
         healerWelcome: 'Welcome, traveler! Visit the shops, then test your mettle outside the walls.',
         revive: 'Rise, friend. Your corpse still holds your belongings.',
         enterCrypt: 'You enter the Shadecrypt. It is cold and dark.',
@@ -248,6 +306,12 @@
         rest: 'You lie down for a while and listen to the house settle. You feel rested.',
         restDanger: 'You cannot rest with enemies nearby.',
         enterFrost: 'You descend into the Frostdeep. Your breath turns to mist.',
+        noArrows: 'You are out of arrows.',
+        outOfReach: 'It is flying out of reach. You need a bow, or a spell.',
+        fletchFail: 'Your knife slips, and some of the wood is spoiled.',
+        henFeather: 'The hen fluffs herself up and a feather drifts down. You keep it.',
+        // harpies scream as they come down off the mountain
+        harpyCalls: ['Skreee!', 'Mine! Mine!', 'Soft thing! Soft meat!', 'Off our mountain!', 'Ha-ha-ha!', 'Down! Down on it!'],
         enterCave: 'You step into Ulfshellir. Woodsmoke on the cold air, and somewhere ahead, voices.',
         surface: 'You return to the surface.',
         mapHint: 'Brightvale is the walled town, Holt Farm lies west, Ashby is up the lane past the east gate, and the Shadecrypt entrance is in the rocky hills to the southeast. Far to the southeast stands the mountain Ulfsfell; a track runs south to it from the east road.',
@@ -1408,7 +1472,7 @@
     names: {
       feminine: [
         'Astrid', 'Sigrid', 'Ingrid', 'Ragnhild', 'Thyra', 'Helga',
-        'Hilda', 'Liv', 'Ylva', 'Runa', 'Eira', 'Dagny', 'Embla', 'Gudrun',
+        'Hilda', 'Liv', 'Ylva', 'Runa', 'Eira', 'Dagny', 'Embla',
         'Brynja', 'Saga', 'Tove', 'Signe', 'Linnea', 'Asta', 'Inga',
         'Kari', 'Hedda', 'Maren', 'Ragna', 'Siv', 'Tora', 'Valdis', 'Yrsa',
         'Svala', 'Hildur', 'Unn', 'Eydis', 'Jorunn', 'Katla',
@@ -1427,7 +1491,7 @@
         'Eskil', 'Torbjorn'
       ],
       // canon characters (lore.js / LORE.md); never handed out at random
-      reserved: ['Vesla', 'Hrimgar', 'Oswin', 'Tobias', 'Garrick', 'Mira', 'Aldous', 'Sigrun', 'Ellen', 'Harald',
+      reserved: ['Gudrun', 'Vesla', 'Hrimgar', 'Oswin', 'Tobias', 'Garrick', 'Mira', 'Aldous', 'Sigrun', 'Ellen', 'Harald',
         // Brightvale's townsfolk (LORE.people)
         'Thordis', 'Erik', 'Ingvar', 'Geir', 'Ottar', 'Halvard', 'Solveig', 'Aslaug', 'Alva', 'Gunnhild', 'Oddny', 'Hallgerd']
     },

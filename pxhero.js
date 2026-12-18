@@ -7,8 +7,8 @@
    heroKnown(eq)          true if every equipped design has pixel art (else the game falls back to drawHuman) */
 Object.assign(PXS,(()=>{const{Spr}=PXS;
 const HAS={shirt:['shirt','fshirt'],pants:['pants','skirt','kilt'],chest:['ltunic','ctunic','pchest'],legs:['llegs','clegs','plegs'],
- robe:['robe'],head:['lcap','coif','phelm','what','fhat','shat','bandana'],feet:['boots','shoes','sandals'],
- hand:['dagger','broadsword','longsword','katana','axe','mace','hammer','club','staff','book'],shield:['buckler','heater'],cloak:['cloak'],gloves:['lgloves','rgloves','pgloves']};
+ robe:['robe'],head:['lcap','coif','phelm','what','fhat','shat','bandana','circlet','ravenhelm','wolfhood'],feet:['boots','shoes','sandals'],
+ hand:['dagger','broadsword','longsword','katana','axe','mace','hammer','club','staff','book','shortbow','longbow'],shield:['buckler','heater'],cloak:['cloak'],gloves:['lgloves','rgloves','pgloves']};
 const heroKnown=eq=>Object.entries(eq||{}).every(([k,v])=>!v||!v.d||(HAS[k]&&HAS[k].includes(v.d)));
 const DEF={ltunic:'#8a5a32',ctunic:'#8c96a2',pchest:'#aab4c0',llegs:'#6a4428',clegs:'#8c96a2',plegs:'#9aa4b0',coif:'#8c96a2',phelm:'#aab4c0',
  shat:'#d8b860',what:'#2c4f9e',fhat:'#7a2a2a',bandana:'#9e2b2b',boots:'#5a3a22',shoes:'#3a2a1e',sandals:'#8a6040',buckler:'#7a5230',heater:'#3a5a8a',
@@ -100,11 +100,19 @@ function hero(f=0,look={},eq={},o={}){const s=new Spr(44,67,61),back=!!o.back,G=
  if(hd==='fhat'){s.ell(22,8.4+b,6.4,3.4,'head',{lo:0,hi:4,ymax:9.6+b});s.rect(16,9+b,28,9.6+b,'head',3);for(let i=0;i<9;i++)s.put(26+i*.5,7.6-i*.9+b,'plume',i<4?1:0),s.put(26.8+i*.5,7.8-i*.9+b,'plume',2)}
  if(hd==='shat'){s.ell(22,9.2+b,10,2.4,'head',{lo:0,hi:4});s.ell(22,6.8+b,4.8,3,'head',{lo:0,hi:3,ymax:8.6+b});s.line(17.4,8.2+b,26.6,8.2+b,'strap',3);
   for(let x=13;x<32;x+=2)if(s.at(x,9+b)==='head')s.put(x,9+b,'head',3)}
+ // cosmetics from buried treasure (looks only): a gilded circlet, a raven-winged helm, a wolf's-head hood
+ if(hd==='circlet'){s.rect(17,8.6+b,27,9.6+b,'head',1);s.rect(17,9.6+b,27,9.6+b,'head',3);for(const[x,hh]of[[18.6,2],[22,3],[25.4,2]])for(let k=0;k<hh;k++)s.put(x,8.4-k+b,'head',k?0:1);if(!back)s.put(22,9+b,'plume',1)}
+ if(hd==='ravenhelm'){s.ell(22,10.6+b,5.8,5.4,'metal',{lo:0,hi:4,ymax:10+b});s.rect(16.4,9.6+b,27.6,10.4+b,'metal',3);for(const sd of[-1,1]){const x0=22+sd*5.4;s.poly(P([[x0,9.6],[x0+sd*3.8,2.6],[x0+sd*2.6,5.8],[x0+sd*4.6,4.4],[x0+sd*1.4,9]]),'head',{lo:0,hi:3})}if(!back)s.rect(21.6,10.4+b,22.4,13.4+b,'metal',2)}
+ if(hd==='wolfhood'){s.ell(22,10.4+b,6.8,6,'head',{lo:0,hi:4,ymax:12+b});s.rect(15.4,10+b,17.2,18+b,'head',3);s.rect(26.8,10+b,28.6,18+b,'head',3);for(const x of[18,26])s.poly(P([[x-1.6,6],[x,1.4],[x+1.6,6]]),'head',{lo:1,hi:3});
+  if(back)s.ell(22,13+b,6,5,'head',{lo:1,hi:4});else{s.ell(22,7.8+b,3,1.6,'head',{lo:0,hi:2});s.put(22,7+b,'eye',4);for(const x of[19.6,24.4])s.put(x,6.4+b,'trim',1)}}
  if(hd==='bandana'){s.rect(17,8.4+b,27,9.6+b,'head',2);s.rect(17,8.4+b,27,8.4+b,'head',1);s.poly(P([[26.4,9],[29.6,11.6],[28.6,12.6],[26,10.4]]),'head',{lo:1,hi:3});for(let x=18;x<27;x+=3)s.put(x,9+b,'head',0)}
  // ---- weapon arm (near side) + weapon, rotated around the hand for swings
  const hx=13.6+ax*.5,hy=33+b,c=Math.cos(ang),sn=Math.sin(ang),R=(x,y)=>[hx+(x-hx)*c-(y-hy)*sn,hy+(x-hx)*sn+(y-hy)*c];
  const Wl=(x0,y0,x1,y1,m,sh)=>{const[a,e]=R(x0,y0+b),[g,h]=R(x1,y1+b);s.line(a,e,g,h,m,sh)},Wp=(pts,m,o)=>s.poly(pts.map(([x,y])=>R(x,y+b)),m,o),We=(x,y,rx,ry,m,o)=>{const[a,e]=R(x,y+b);s.ell(a,e,rx,ry,m,o)};
  const wd=d('hand');
+ if(wd==='shortbow'||wd==='longbow'){// a bow held upright in the near hand: the stave curves out away from the body, the string runs straight
+  const L2=wd==='longbow'?17:13,x0=hx-1.2,bel=wd==='longbow'?3.6:3;let pv=null;for(let i=0;i<=12;i++){const u=i/12,py=hy-b-L2+2*L2*u,px=x0-Math.sin(u*Math.PI)*bel-(u<.08||u>.92?-.6:0);if(pv){Wl(pv[0],pv[1],px,py,'wood',u>.42&&u<.58?4:2);Wl(pv[0]+.6,pv[1],px+.6,py,'wood',1)}pv=[px,py]}
+  Wl(x0,hy-b-L2,x0,hy-b+L2,'page',2);Wl(x0-bel-.4,hy-b-1.6,x0-bel-.4,hy-b+1.6,'strap',3)}
  if(wd==='staff'){Wl(14.6,42,8.4,4,'wood',3);Wl(15.2,42,9,4,'wood',2);We(8.6,3,2.4,2.4,'rune',{lo:0,hi:3});We(8.2,2.5,.8,.8,'rune',{lo:0,hi:0})}
  // bare-handed punch: the swing angle drives a jab (pull back on the wind-up, then the fist drives forward and up)
  const pj=!wd&&ang?clamp(ang/1.9,-.25,1):0,ex=-4*pj,ey=-3*pj,fx=-9*pj,fy=-7*pj;

@@ -1,6 +1,6 @@
 # Veslandia: Lore Bible
 
-**Lore version 2.0** (matches `LORE_VERSION` in `lore.js`; bump both together)
+**Lore version 2.1** (matches `LORE_VERSION` in `lore.js`; bump both together)
 
 This is the story behind the world. For now it drives **statues, banners, posters, and NPC chatter**. Later it becomes the main plot and the quests. The in-game text lives in `js/lore.js`. This document is the source of truth behind it.
 
@@ -434,4 +434,19 @@ close.
 
 **Treasure maps:** the Wolfskins very rarely carry one (Hrafnkel more often). Where they lead is for the
 treasure-hunting proposal.
+
+## 21. Birds, bows, harpies and buried treasure (v2.1)
+- **Birds are honoured in Veslandia.** Nobody throws a stone at a robin; a white dove at the door is luck. The
+  **ravens are the old watchers**: folk say they saw the First Dawn before anyone did, and still keep watch. Ravens
+  are *not* anyone's messengers or eyes: no gods in Veslandia's sayings (§16). Townsfolk and children greet birds
+  (`LORE.birds`), and the birds slowly come to know you (groundwork for a messenger bird one day).
+  *(Builder wrote the "old watchers" line in place of the proposal's Allfather framing; Lore Advisor to confirm.)*
+- **Gudrun the Bowyer** (f) lives in Ashby and sells bows, arrows and the Fletcher's Kit ("Yew for the stave, goose
+  for the fletch"). Her name is reserved. Archery is open to anyone; the Ranger is a path, not a class.
+- **Harpies** nest on top of Ulfsfell, led by **the Eyrie Mother**. Like every monster they stir with the Hollow
+  King's dreams.
+- **Treasure maps** are drawn from the real land. The cross marks an area, not a spot; you dig with a shovel, warmer
+  and colder, and some chests have keepers. Rare cosmetics from treasure (circlet, raven-wing helm, wolf hood, cloaks,
+  auras) change only how you look.
+- **Remains:** every creature now leaves its own remains rather than a shared bone pile.
 
