@@ -1,11 +1,11 @@
 // Veslandia lore data: statues, banners, posters, NPC chatter.
-// Lore version 1.9. Source of truth for the story: LORE.md (bump LORE_VERSION and LORE.md together)
+// Lore version 2.0. Source of truth for the story: LORE.md (bump LORE_VERSION and LORE.md together)
 // Usage: VESLANDIA_LORE.randomChatter('guard')  -> a random line
 //        VESLANDIA_LORE.posters / .banners / .statues for placing props
 
 (function (root) {
   const LORE = {
-    LORE_VERSION: '1.9',
+    LORE_VERSION: '2.0',
     year: 'AD 1000',
     // The Northern Tongue (Old Norse) and its runes. See LORE.md section 16.
     // phrases: exact English text the game shows -> how it is said/carved in Veslandia.
@@ -45,6 +45,10 @@
         'Ashby': { norse: 'Askbýr' },
         'Lantern Row': { norse: 'Ljósgata' },
         'Home': { norse: 'Heima' },
+        'Ulfshellir': { norse: 'Úlfshellir' },
+        'Daylight': { norse: 'Dagsljós' },
+        'Wolfskins. Turn back.': { norse: 'Úlfheðnar. Snú aptr.' },
+        'WOLF HALL': { norse: 'Úlfs salr', script: 'elder' },
         'To the surface': { norse: 'Upp til ljóss' },
         'Up to the Shadecrypt': { norse: 'Upp til Skuggagrafar' },
         'Deeper still': { norse: 'Dýpra enn' },
@@ -188,12 +192,14 @@
         bank: 'the Bank of Brightvale',
         below: 'Below',
         board: 'Town Board',
-        village: 'Ashby'
+        village: 'Ashby',
+        cave: 'Ulfshellir'
       },
       signs: {
         bank: 'Bank of Brightvale', smithy: 'Smithy', tailor: 'Tailor', mage: 'Mage', hall: 'The Mead Hall',
         town: 'Brightvale', crypt: 'Shadecrypt', farm: 'Holt Farm', farmstall: 'Seeds and Soil', stables: 'Holt Stables',
         village: 'Ashby', lanternRow: 'Lantern Row', home: 'Home',
+        cave: 'Ulfshellir', caveOut: 'Daylight', caveCamp: 'Wolfskins. Turn back.',
         cryptUp: 'To the surface', frostUp: 'Up to the Shadecrypt', cryptDown: 'Deeper still'
       },
       npcs: {
@@ -210,7 +216,13 @@
       townsfolkTitles: { guard: 'the Ember Warden', farmer: 'the Farmer', child: '' },
       bosses: {
         boneking: { name: 'the Bone King', death: 'The Bone King crumbles! A great treasure awaits.' },
-        jarl: { name: 'the Draugr Jarl', death: 'The Draugr Jarl falls! The Frostdeep is quiet at last.' }
+        jarl: { name: 'the Draugr Jarl', death: 'The Draugr Jarl falls! The Frostdeep is quiet at last.' },
+        hersir: { name: 'Hrafnkel Wolfcoat', death: 'Hrafnkel Wolfcoat falls across his own high seat. The Wolfskins have lost their chief.' }
+      },
+      // names of creatures that are not bosses (the Wolfskins, and what lives in the deep of Ulfshellir)
+      creatures: {
+        marauder: 'a wolfskin raider', berserker: 'a berserker', seeress: 'a raider seer',
+        crawler: 'a cave crawler', olm: 'a pale olm', lurker: 'a stone lurker'
       },
       // galdr shouted by monsters when casting, in the Northern Tongue (LORE.md §16)
       // boneking: a prayer to the Long Night; frost: ice wraiths; shadow: bone mages
@@ -236,8 +248,9 @@
         rest: 'You lie down for a while and listen to the house settle. You feel rested.',
         restDanger: 'You cannot rest with enemies nearby.',
         enterFrost: 'You descend into the Frostdeep. Your breath turns to mist.',
+        enterCave: 'You step into Ulfshellir. Woodsmoke on the cold air, and somewhere ahead, voices.',
         surface: 'You return to the surface.',
-        mapHint: 'Brightvale is the walled town, Holt Farm lies west, Ashby is up the lane past the east gate, and the Shadecrypt entrance is in the rocky hills to the southeast.',
+        mapHint: 'Brightvale is the walled town, Holt Farm lies west, Ashby is up the lane past the east gate, and the Shadecrypt entrance is in the rocky hills to the southeast. Far to the southeast stands the mountain Ulfsfell; a track runs south to it from the east road.',
         taskReady: '{t}: done. Take word back to the town board.'
       }
     },
@@ -1360,6 +1373,31 @@
         farmer: ['Morning.'],
         child: ['Morning!'],
         guard: ['On watch.']
+      }
+    },
+
+
+    // ---------------------------------------------------------------------------
+    // RAIDERS: the Wolfskins (úlfheðnar), who camp in Ulfshellir under Ulfsfell. They wear wolf pelts and take what
+    // they want from the roads. aggro: when they see you (the whole camp takes it up). idle: round the fire, before
+    // they've seen you. Their chief is Hrafnkel Wolfcoat, a hersir who lost his lord and kept the war-band.
+    // ---------------------------------------------------------------------------
+    raiders: {
+      raider: {
+        aggro: ['Wolves! To me!', 'A guest! Lay another place. On the floor.', 'You walked a long way to die in the dark.', 'Skin it!', 'Hah! Fresh meat for the fire!', 'Up, up! Someone came in!'],
+        idle: ['Pass the horn. No, the full one.', 'Who let the fire go low?', 'Rain on the mountain again. Good. Keeps the farmers home.', 'My share was short. Again.', 'Hrafnkel says spring. Spring, and then the coast.', 'Stop gnawing that bone, it\'s mine.', 'Did you hear the stones move last night? Down in the deep.', 'I want a horse. A big one. From that stable by the lake.']
+      },
+      berserker: {
+        aggro: ['RRRAAAH!', 'The bear wakes!', 'Bite! BITE!', 'I feel nothing! Come!'],
+        idle: ['...', 'Hrrm.', 'Too quiet. Too quiet.', 'I could eat a whole sheep. Again.']
+      },
+      seeress: {
+        aggro: ['I saw you coming three nights ago.', 'The threads of your fate are short.', 'Your spirit is already walking out the door.', 'Hear me, dark below!'],
+        idle: ['The bones say: wait.', 'Something old is waking under the lake.', 'Hush. The mountain is listening.', 'I cast the staves. They all fell face down.']
+      },
+      chief: {
+        aggro: ['Who comes into Hrafnkel\'s hall uninvited?', 'Kneel, and you may keep your head. Probably.', 'You will make a fine new rug.', 'Wolfskins! This one is mine!'],
+        idle: ['A hersir without a lord is still a hersir.', 'More mead. And find out who took my good knife.']
       }
     },
 

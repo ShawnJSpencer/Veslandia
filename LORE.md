@@ -1,6 +1,6 @@
 # Veslandia: Lore Bible
 
-**Lore version 1.9** (matches `LORE_VERSION` in `lore.js`; bump both together)
+**Lore version 2.0** (matches `LORE_VERSION` in `lore.js`; bump both together)
 
 This is the story behind the world. For now it drives **statues, banners, posters, and NPC chatter**. Later it becomes the main plot and the quests. The in-game text lives in `js/lore.js`. This document is the source of truth behind it.
 
@@ -397,3 +397,41 @@ of town. A lane climbs north from the east road just past the east gate.
 
 **Holt Stables (v1.9):** the barn now stands clear of the town wall, with a lane behind it, and the paddock runs down
 round the lake's east shore (the lake is larger), with room for the draft horses to canter.
+
+## 20. Ulfsfell, Ulfshellir and the Wolfskins (v2.0)
+**Ulfsfell** (*Úlfsfell*, "wolf's fell"): a lone grey mountain in the far south-east of the Brightvale lands. A track runs
+south to it from the east road. At its foot, behind a boulder, is the mouth of **Ulfshellir** (*Úlfshellir*, "wolf's
+cave"), with a sign and, beside it, a **níðstöng**: a scorn-pole with a horse's skull, set up by the Wolfskins as a
+warning. Nothing is carved on it (keep it that way: no god names, no curse words in the game's text).
+
+**Ulfshellir** is a great limestone cave: a gallery, the Wolfskins' camp in the great cavern, the chief's hall up a
+short passage, and, deeper in, a west tunnel, a crystal grotto (amethyst and white rock crystal; never ice-blue light,
+which belongs to the Hollow King alone), a black underground lake, the hall of stones and the hollow. Glowing fungus
+lights the damp places green.
+
+| Place card | |
+|---|---|
+| **Purpose** | Outlaw camp and wild deep: the first big dungeon that isn't a crypt |
+| **Wealth** | Plunder: chests, kegs and pelts taken from the roads |
+| **Modernity** | Rough camp: hide tents, drying racks, fires on the stone |
+| **Climate and terrain** | Cold, damp limestone under a mountain |
+| **Mood** | Woodsmoke and voices near the mouth; silence and dripping water deeper in |
+| **Signature** | Three campfires ringed with pelts, and Hrafnkel's carved high seat |
+| **Sounds and life** | Raiders' talk round the fire, the crackle of fires, drips, the grind of stone in the deep |
+
+*(Place card written by the Builder from proposals #88–#91; Lore Advisor to confirm or amend.)*
+
+**The Wolfskins** (*úlfheðnar*) are outlaws, not monsters: people in wolf pelts who take what they want from the roads.
+Their chief is **Hrafnkel Wolfcoat**, a *hersir* "without a lord", who sits on a high seat with a bearskin over it.
+Raiders, berserkers (in bearskins) and seers ride with him; **any of those roles can be held by a woman or a man**
+(section 15). Their lines live in `LORE.raiders`. Hooks left open for later: Hrafnkel plans to raid "the coast" in
+spring; one raider covets the Holt Stables horses; the seer says "something old is waking under the lake". None of
+these is decided story yet.
+
+**What lives in the deep** (nowhere else): the **cave crawler** (a giant centipede), the **pale olm** (a huge blind
+salamander from the black lake) and the **stone lurker**, which sleeps curled up like a mossy boulder until you come
+close.
+
+**Treasure maps:** the Wolfskins very rarely carry one (Hrafnkel more often). Where they lead is for the
+treasure-hunting proposal.
+

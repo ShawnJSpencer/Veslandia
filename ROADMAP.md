@@ -17,9 +17,11 @@
 - Sun-angled shadows for pixel characters
 - Pixel corpses (a fallen version of each creature instead of the shared bone pile); every living monster is pixel art as of v1.8.0
 - Settings toggle for pixel vs. drawn characters (`PXHERO_ON`) (from #12)
-- More towns across Veslandia (v1.14.0: the world is 192 × 192 and Ashby is the first village; the new east and south country is open for the next town)
+- More towns across Veslandia (v1.15.0: Ulfsfell and Ulfshellir fill the far south-east; v1.14.0: the world is 192 × 192 and Ashby is the first village; the new east and south country is open for the next town)
 - Rideable horses (the Holt Stables paddock and canter gait are ready for it)
 - Furnish the empty house on Lantern Row, and decorate your own house (#86/#87)
+- Treasure hunting: where the Wolfskins' treasure maps lead, and a shovel to dig (#90; the map item ships in 1.15.0)
+- Story hooks from the Wolfskins (#90): Hrafnkel's spring raid on the coast, the raider who wants the Holt horses, "something old is waking under the lake" (Lore Advisor to decide)
 - Archery (bowcraft, bows and arrows)
 - Fishing
 - Tailoring (cloth, sewing your own clothes)
