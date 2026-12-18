@@ -1,11 +1,11 @@
 // Veslandia lore data: statues, banners, posters, NPC chatter.
-// Lore version 1.8. Source of truth for the story: LORE.md (bump LORE_VERSION and LORE.md together)
+// Lore version 1.9. Source of truth for the story: LORE.md (bump LORE_VERSION and LORE.md together)
 // Usage: VESLANDIA_LORE.randomChatter('guard')  -> a random line
 //        VESLANDIA_LORE.posters / .banners / .statues for placing props
 
 (function (root) {
   const LORE = {
-    LORE_VERSION: '1.8',
+    LORE_VERSION: '1.9',
     year: 'AD 1000',
     // The Northern Tongue (Old Norse) and its runes. See LORE.md section 16.
     // phrases: exact English text the game shows -> how it is said/carved in Veslandia.
@@ -42,6 +42,9 @@
         'Holt Farm': { norse: 'Holtsbœr' },
         'Seeds and Soil': { norse: 'Fræ ok mold' },
         'Holt Stables': { norse: 'Hesthús Holts' },
+        'Ashby': { norse: 'Askbýr' },
+        'Lantern Row': { norse: 'Ljósgata' },
+        'Home': { norse: 'Heima' },
         'To the surface': { norse: 'Upp til ljóss' },
         'Up to the Shadecrypt': { norse: 'Upp til Skuggagrafar' },
         'Deeper still': { norse: 'Dýpra enn' },
@@ -184,11 +187,13 @@
         frost: 'The Frostdeep',
         bank: 'the Bank of Brightvale',
         below: 'Below',
-        board: 'Town Board'
+        board: 'Town Board',
+        village: 'Ashby'
       },
       signs: {
         bank: 'Bank of Brightvale', smithy: 'Smithy', tailor: 'Tailor', mage: 'Mage', hall: 'The Mead Hall',
         town: 'Brightvale', crypt: 'Shadecrypt', farm: 'Holt Farm', farmstall: 'Seeds and Soil', stables: 'Holt Stables',
+        village: 'Ashby', lanternRow: 'Lantern Row', home: 'Home',
         cryptUp: 'To the surface', frostUp: 'Up to the Shadecrypt', cryptDown: 'Deeper still'
       },
       npcs: {
@@ -227,9 +232,12 @@
         healerWelcome: 'Welcome, traveler! Visit the shops, then test your mettle outside the walls.',
         revive: 'Rise, friend. Your corpse still holds your belongings.',
         enterCrypt: 'You enter the Shadecrypt. It is cold and dark.',
+        sleep: 'You sleep in your own bed, under your own roof, and wake at first light. Rested.',
+        rest: 'You lie down for a while and listen to the house settle. You feel rested.',
+        restDanger: 'You cannot rest with enemies nearby.',
         enterFrost: 'You descend into the Frostdeep. Your breath turns to mist.',
         surface: 'You return to the surface.',
-        mapHint: 'Brightvale is the walled town, Holt Farm lies west, and the Shadecrypt entrance is in the rocky hills to the southeast.',
+        mapHint: 'Brightvale is the walled town, Holt Farm lies west, Ashby is up the lane past the east gate, and the Shadecrypt entrance is in the rocky hills to the southeast.',
         taskReady: '{t}: done. Take word back to the town board.'
       }
     },
@@ -1316,6 +1324,42 @@
           roan: 'Hrímnir, a blue-roan gelding, frost-coloured. He hates thunder.',
           brown: 'Brúnn, a dark brown mare of the old Norwegian kind. She pulled the plough before Halvard came.'
         }
+      }
+    },
+
+
+    // ---------------------------------------------------------------------------
+    // HOMEWARD: what the townsfolk say as they walk home to Ashby at dusk, and back out at dawn.
+    // Keyed by name (lowercase), or by job (farmer, child, guard) as a fallback.
+    // ---------------------------------------------------------------------------
+    homeward: {
+      dusk: {
+        ottar: ['Come, Oddny. Home, before the dark gets ideas.', 'Lamps are lit on the Row. Time we were too.'],
+        oddny: ['Wait for me, Grandpa!', 'My wolf wants to go home now.'],
+        halvard: ['Home. Finally.', 'Same road home. Same road back. Every day.'],
+        solveig: ['Alva! Alva, supper! ...She will come when she smells it.', 'Lanterns are lit. Home we go.'],
+        alva: ['Five more minutes! ...Fine. Coming, Mama!', 'Race you home!'],
+        aslaug: ['The bees are settling. So should I.', 'Night walks with me. It always has.'],
+        gunnhild: ['Patrol over. Going home. Report in the morning.', 'Lantern Row is all lit. Good. I checked.'],
+        erik: ['Shift is done! Bed! Glorious bed!', 'Somebody else can watch the dark tonight.'],
+        geir: ['Is it dark already? Home. Quickly. Walking quickly is not running.', 'I am not scared of the dark. I just like my blanket.'],
+        farmer: ['Home before full dark.', 'That is enough for one day.'],
+        child: ['Coming home!', 'I am not tired. I am just going home.'],
+        guard: ['Off duty. Home.']
+      },
+      dawn: {
+        ottar: ['Morning. My knees say rain. My knees are often wrong.'],
+        oddny: ['The sun came back. Grandpa said it would.'],
+        halvard: ['Back to it.'],
+        solveig: ['Morning! First bell soon. Walk in the sun!'],
+        alva: ['MORNING! Can I go play? I am going to play.'],
+        aslaug: ['Dew on the yarrow. Good morning.'],
+        gunnhild: ['Reporting for the day!'],
+        erik: ['Is it morning already? It cannot be morning already.'],
+        geir: ['Made it through another night. I mean, good morning.'],
+        farmer: ['Morning.'],
+        child: ['Morning!'],
+        guard: ['On watch.']
       }
     },
 

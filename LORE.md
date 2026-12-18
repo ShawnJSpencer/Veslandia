@@ -1,6 +1,6 @@
 # Veslandia: Lore Bible
 
-**Lore version 1.8** (matches `LORE_VERSION` in `lore.js`; bump both together)
+**Lore version 1.9** (matches `LORE_VERSION` in `lore.js`; bump both together)
 
 This is the story behind the world. For now it drives **statues, banners, posters, and NPC chatter**. Later it becomes the main plot and the quests. The in-game text lives in `js/lore.js`. This document is the source of truth behind it.
 
@@ -364,3 +364,36 @@ What people say lives in `LORE.voices` (read by the personality engine):
   Veslandia's own loan-word for orcs. The board itself is the *Bœjarfjǫl*, the "town plank".
 - **The HUD (v1.8):** underground the status line says **"Below"** (*niðri*), read from `world.places.below`. Plain English on
   purpose: the HUD is read at a glance; the Northern Tongue lives on signs, carvings, speech and the Journal.
+
+## 19. Ashby and the wider Brightvale lands (v1.9)
+The overworld is four times larger since game 1.14: new woods and meadows to the east and south, the east road running
+on to the edge of the map, and the wildwood band along the whole north. Brightvale, Holt Farm, the Shadecrypt and the
+orc valley are where they always were.
+
+**Ashby** (*Askbýr*, "ash-tree farmstead"): the village where Brightvale's people live, cut into the forest north-east
+of town. A lane climbs north from the east road just past the east gate.
+
+| Town card | |
+|---|---|
+| **Purpose** | Homes for Brightvale's townsfolk, outside the walls (the town is for work, the village for living) |
+| **Wealth** | Modest |
+| **Modernity** | Old ways: log walls, turf and thatch, with a few newer shingle and falu-red houses |
+| **Climate and terrain** | Forest edge, north-east of the river valley |
+| **Faith and mood** | Quiet, homely, close-knit; a Sun-Cairn on the green |
+| **Signature** | **Lantern Row** (*Ljósgata*), the main street, lit by **horn lanterns**: carved pine posts with small iron-framed boxes of scraped-horn panes, warm amber at dusk |
+| **Sounds and life** | Hens, Aslaug's bees, children called in for supper |
+
+*(Town card written by the Builder from proposal #86's description; Lore Advisor to confirm or amend.)*
+
+**Who lives where**
+- North side: Ottar and his granddaughter Oddny · Halvard (and his children) · the Wardens' house (Erik and Geir;
+  Thordis and Ingvar keep the night watch in town) · Gunnhild's family.
+- South side: Solveig and Alva · Aslaug, with her bee skeps and herb garden · Ingvar's house, set back toward the trees
+  (he rarely sleeps there: he keeps the night watch) · one empty house, for a new neighbour one day.
+- East of the green: **your house** ("Home", *Heima*), with a bed and a chest of your own.
+
+**Their day:** at dusk the townsfolk walk home along the road and up Lantern Row (children first), with a line each
+(`LORE.homeward.dusk`), and come back out at first light (`LORE.homeward.dawn`).
+
+**Holt Stables (v1.9):** the barn now stands clear of the town wall, with a lane behind it, and the paddock runs down
+round the lake's east shore (the lake is larger), with room for the draft horses to canter.
