@@ -1,6 +1,6 @@
 # Veslandia: Lore Bible
 
-**Lore version 2.1** (matches `LORE_VERSION` in `lore.js`; bump both together)
+**Lore version 2.2** (matches `LORE_VERSION` in `lore.js`; bump both together)
 
 This is the story behind the world. For now it drives **statues, banners, posters, and NPC chatter**. Later it becomes the main plot and the quests. The in-game text lives in `js/lore.js`. This document is the source of truth behind it.
 
@@ -449,4 +449,11 @@ treasure-hunting proposal.
   and colder, and some chests have keepers. Rare cosmetics from treasure (circlet, raven-wing helm, wolf hood, cloaks,
   auras) change only how you look.
 - **Remains:** every creature now leaves its own remains rather than a shared bone pile.
+
+## 22. Small things (v2.2)
+- **Kindness to birds is repaid:** a bird you've fed may leave a feather, which you see fall into your pack. Each kind
+  of bird now has many more lines (`LORE.birds`). Ravens remain the old watchers, nobody's messengers (§21).
+- **Fireflies at the Hearth-Flame:** fireflies gather round Brightvale's Hearth-Flame, thickest at night, with a few
+  even by day. Their light is warm gold, the hearth's colour (STYLE_GUIDE: gold = home, hearth, Vesla). Folk may
+  take it as a good sign; nothing more is decided.
 

@@ -1,11 +1,11 @@
 // Veslandia lore data: statues, banners, posters, NPC chatter.
-// Lore version 2.1. Source of truth for the story: LORE.md (bump LORE_VERSION and LORE.md together)
+// Lore version 2.2. Source of truth for the story: LORE.md (bump LORE_VERSION and LORE.md together)
 // Usage: VESLANDIA_LORE.randomChatter('guard')  -> a random line
 //        VESLANDIA_LORE.posters / .banners / .statues for placing props
 
 (function (root) {
   const LORE = {
-    LORE_VERSION: '2.1',
+    LORE_VERSION: '2.2',
     year: 'AD 1000',
     // The Northern Tongue (Old Norse) and its runes. See LORE.md section 16.
     // phrases: exact English text the game shows -> how it is said/carved in Veslandia.
@@ -275,23 +275,78 @@
       // {bird} becomes the kind. child_/adult_/greet_/gift_ plus a kind overrides the general lines for that kind.
       birds: {
         kinds: { robin: 'robin', sparrow: 'sparrow', bluetit: 'blue tit', goldfinch: 'goldfinch', dove: 'white dove', magpie: 'magpie', raven: 'raven', swallow: 'swallow', owl: 'owl', duck: 'duck', heron: 'heron' },
+        // what children say when they spot one (general, then by kind)
         child: ['Look! A {bird}!', 'Hello, little {bird}!', 'Shh, don\'t scare it...', 'It\'s looking at me!', 'I\'m going to call it Pip.', 'Can I hold it? Please?', 'Come here, {bird}... I won\'t hurt you.', 'Mama says birds carry wishes.'],
-        child_raven: ['A raven! Did your great-great-grandma see the First Dawn?', 'Hello, Mister Raven. Are you watching us?', 'Raven, raven, what did you see?'],
-        child_owl: ['An owl! I\'m meant to be in bed...', 'Whoo! Whoo!'],
+        child_robin: ['The robin\'s following me! He likes me best.', 'Robin, robin, show me your red!', 'He\'s puffing up like Old Harald after supper!'],
+        child_sparrow: ['There\'s a whole gang of them! They took my crust!', 'Sparrows! Sparrows! Chip-chip-chip!', 'That one\'s the boss. Look, he\'s shoving.'],
+        child_bluetit: ['It\'s hanging upside down! How does it DO that?', 'A tiny blue one! It\'s like a bit of sky.', 'It\'s doing tricks for me!'],
+        child_goldfinch: ['A gold one! A real gold one!', 'It jingles when it sings. Like little bells.', 'If I catch a goldfinch, am I rich?'],
+        child_dove: ['A white dove! I\'m making a wish. Don\'t look!', 'It sounds like it\'s humming.', 'Is it looking for its friend? They always come in twos.'],
+        child_magpie: ['One for sorrow... wait, where\'s the other one?', 'It wants my button! You can\'t have it!', 'It\'s laughing at me. I can tell.'],
+        child_raven: ['A raven! Did your great-great-grandma see the First Dawn?', 'Hello, Mister Raven. Are you watching us?', 'Raven, raven, what did you see?', 'It\'s so big. Is it older than the Kindler?'],
+        child_swallow: ['Look how fast! I want to fly like that!', 'The swallows are back! That means summer, Mama said.', 'Catch me, swallow! Ha, you can\'t!'],
+        child_owl: ['An owl! I\'m meant to be in bed...', 'Whoo! Whoo!', 'It turned its whole head! Do it again!'],
+        child_duck: ['Its bottom is up in the air!', 'Quack! Quack! It answered me!', 'Can we bring it bread? Please?'],
+        child_heron: ['It\'s standing on one leg. Is it sleeping?', 'It\'s taller than me!', 'It\'s not moving at all. Is it real?'],
+        // what grown-ups say (birds are honoured here: no stones, no shooing)
         adult: ['Good day to you, little {bird}.', 'A {bird} at the door. Good luck today.', 'Mind your step, friend: a {bird}.', 'The birds keep watch over us.', 'Sing on, little one.', 'There\'s seed by the well if you want it, {bird}.'],
-        adult_raven: ['The ravens keep watch over us today.', 'Greetings, raven. We keep the hearth lit.', 'A raven. Best be honest today.'],
-        adult_dove: ['A white dove. Someone will have good news.', 'Peace on this house, little dove.'],
-        adult_owl: ['The owl is out. Time I was abed.', 'Wise one. Keep the rats down for us.'],
+        adult_robin: ['Ah, my old friend. Come to see what I\'ve dug up?', 'A robin\'s red breast. My mother said it was from carrying a spark from the hearth.', 'Bold as a jarl, that one.'],
+        adult_sparrow: ['Thieves, the lot of you. Go on, take the crumbs.', 'Noisy little neighbours. I\'d miss them, though.', 'They argue more than the council.'],
+        adult_bluetit: ['A blue tit in the yard. The frost is far off yet.', 'Upside down again, you silly thing.', 'Small and fearless. Good for you.'],
+        adult_goldfinch: ['A goldfinch. They say one brings coin to the house.', 'Listen to it. Like a little bell.', 'Gold on its wings and thistle in its belly.'],
+        adult_dove: ['A white dove. Someone will have good news.', 'Peace on this house, little dove.', 'Where\'s your mate, then? Never far.'],
+        adult_magpie: ['Good morning, Master Magpie. And how is your lady?', 'Don\'t you dare take my thimble again.', 'Clever bird. Too clever by half.'],
+        adult_raven: ['The ravens keep watch over us today.', 'Greetings, raven. We keep the hearth lit.', 'A raven. Best be honest today.', 'They say a raven saw the First Dawn before any of us. It never forgets a face.'],
+        adult_swallow: ['The swallows are home. Fair weather coming.', 'Nesting in my eaves again. I wouldn\'t have it otherwise.', 'Never still, those. Not for a moment.'],
+        adult_owl: ['The owl is out. Time I was abed.', 'Wise one. Keep the rats down for us.', 'Hush now. The owl is listening.'],
+        adult_duck: ['Silly thing. Mind the reeds.', 'Bottoms up! Ha.', 'Fat and happy. Good.'],
+        adult_heron: ['The old fisherman is patient today.', 'Leave him be. He\'s working.', 'A heron at the shore. The water\'s good this year.'],
+        // what you see when you greet one
         greet: ['The {bird} cocks its head at you and sings.', 'The {bird} hops closer and chirps, as if to say hello.', 'The {bird} looks you over, then sings a little song.'],
-        greet_raven: ['The raven studies you with one black eye, then croaks softly.', 'The raven bobs its head at you, three times. A greeting, maybe.'],
-        greet_owl: ['The owl turns its head all the way round to look at you. Hoo.'],
-        greet_duck: ['The duck paddles over and quacks politely.'],
-        greet_heron: ['The heron stays perfectly still, but you are sure it knows you are there.'],
+        greet_robin: ['The robin hops right up to your boot and puffs out its red breast. It seems to approve of you.', 'The robin follows you a few hops, singing as if this is its yard and you are its guest.', 'The robin tilts its head, then gives you a short, bright warble.'],
+        greet_sparrow: ['The sparrow chirps at you, then chirps at its friends about you.', 'The sparrow hops closer, eyeing your pockets for crumbs.', 'The sparrow fluffs up and chatters, very pleased with itself.'],
+        greet_bluetit: ['The blue tit swings upside down from a twig, looking at you the wrong way up.', 'The blue tit flits about you, chattering "tsee-tsee-tsee".', 'The blue tit hops closer, bold as can be for something so small.'],
+        greet_goldfinch: ['The goldfinch flashes the gold on its wings and sings like a little bell.', 'The goldfinch twitters softly, then preens, showing off its red face.', 'The goldfinch sings a tinkling song just for you.'],
+        greet_dove: ['The white dove coos softly and bows its head to you.', 'The dove settles close beside you, warm and calm.', 'The dove looks at you with gentle dark eyes and coos.'],
+        greet_magpie: ['The magpie chatters at you and eyes your belt buckle with great interest.', 'The magpie struts in a circle round you, very full of itself.', 'The magpie cackles, as if you have told a good joke.'],
+        greet_raven: ['The raven studies you with one black eye, then croaks softly.', 'The raven bobs its head at you, three times. A greeting, maybe.', 'The raven clacks its beak, then makes a sound almost like your name.', 'The raven looks at you for a long time. You have the feeling you have been weighed, and found worth remembering.'],
+        greet_owl: ['The owl turns its head all the way round to look at you. Hoo.', 'The owl blinks at you, slow and wise.', 'The owl ruffles its feathers and hoots once, low and soft.'],
+        greet_duck: ['The duck paddles over and quacks politely.', 'The duck tips its bottom up in the water, which you decide is a greeting.', 'The duck quacks at you twice, very sure of something.'],
+        greet_heron: ['The heron stays perfectly still, but you are sure it knows you are there.', 'The heron turns one golden eye toward you, then goes back to fishing.', 'The heron lifts one foot, thinks about it, and puts it down again.'],
+        // a feather, given in return for kindness
         gift: ['The {bird} leaves a feather at your feet. A gift.', 'A feather drifts down from the {bird}. You keep it.'],
+        gift_robin: ['The robin shakes itself and a little brown feather floats down to you. A thank-you, robin-style.'],
+        gift_sparrow: ['The sparrow drops a feather at your feet and chirps as if it is doing you a great favour.'],
+        gift_bluetit: ['A tiny blue-edged feather drifts down from the blue tit. It is very proud of it.'],
+        gift_goldfinch: ['A feather flecked with gold falls from the goldfinch, light as a breath.'],
+        gift_dove: ['The dove preens, and a soft white feather drifts into your hand.'],
+        gift_magpie: ['The magpie leaves you a black-and-white feather... and looks hard at your coin purse, as if it expects to be paid.'],
+        gift_raven: ['The raven pulls a glossy black feather from its wing and lays it before you. Ravens do not give such things lightly.'],
+        gift_owl: ['A soft, silent owl feather drifts down to you. Not a sound as it falls.'],
+        gift_duck: ['The duck shakes water all over you, and a feather with it.'],
+        gift_heron: ['A long grey feather floats down from the heron. It does not look at you. It does not need to.'],
+        // greeted again too soon after a gift: they keep their feathers, thank you
+        shy: ['The {bird} sings for you, but keeps its feathers close for now.', 'The {bird} is glad to see you. It has given you a feather already, though.'],
+        shy_robin: ['The robin puffs up so round it looks like a ball. It is keeping the rest of its feathers, thank you.'],
+        shy_sparrow: ['The sparrow chirps, "Again? Greedy!" Or something very like it.'],
+        shy_magpie: ['The magpie looks at you, then at your purse. No coin, no feather.'],
+        shy_raven: ['The raven gives you a long look. It remembers what it gave you.'],
+        shy_duck: ['The duck quacks firmly. That is a no.'],
         onWing: 'It is on the wing.',
+        onWing_swallow: 'The swallow is far too busy for greetings. It never lands.',
         kin10: 'The birds of Veslandia have begun to know you.',
         kin30: 'Wherever you walk now, birds come down to see you.',
         kin60: 'The ravens follow you now. One day, perhaps, one will carry word for you.'
+      },
+      // fireflies gather round the Hearth-Flames as they do nowhere else, and a few stay even by day. Nobody knows why.
+      // (Plot seed, nothing decided: where fireflies gather, the light holds. They could mark places the light has
+      // blessed; m.blessed in index.html lists them.) No names in these lines (LORE.md 16): the light, not her.
+      fireflies: {
+        hearth: ['Fireflies drift round the Hearth-Flame, far more than anywhere else in town. Nobody seems to know why.',
+                 'The fireflies circle the Hearth-Flame slowly, as if they are keeping watch.',
+                 'A firefly settles on your sleeve, glows once, and drifts back to the flame.',
+                 'Even the fireflies come home to the Hearth-Flame. The old folk say they always have.',
+                 'In the dark, the fireflies round the Hearth-Flame glow in time with it, like a slow breath.']
       },
       messages: {
         titleSub: 'The Brightvale lands await. Make your adventurer.',
