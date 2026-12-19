@@ -169,6 +169,16 @@ body.mmon #mm{display:block}
 .slot{position:relative;aspect-ratio:1;border-radius:8px;background:rgba(90,58,34,.16);border:1px solid rgba(60,35,15,.35);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .slot{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.slot img{pointer-events:none;-webkit-user-drag:none}
 #pbody{overflow-anchor:none}
+#bagwrap{position:relative}
+.ipop{position:absolute;z-index:5;width:136px;padding:8px;border-radius:4px;background:#2a1c10;border:2px solid #1a0f07;box-shadow:inset 0 0 0 1px #b8913a,0 6px 16px rgba(0,0,0,.45);color:#f1e6cc;font-size:12px;user-select:none}
+.ipop::before{content:'';position:absolute;width:10px;height:10px;background:#2a1c10;border:2px solid #1a0f07;transform:rotate(45deg)}
+.ipop.r::before{left:-7px;top:calc(var(--ay) - 6px);border-right:0;border-top:0}
+.ipop.l::before{right:-7px;top:calc(var(--ay) - 6px);border-left:0;border-bottom:0}
+.ipop.b::before{top:-7px;left:calc(var(--ax) - 6px);border-right:0;border-bottom:0}
+.ipop b{display:block;font:700 13px/1.2 Cinzel,serif}.ipop .ir{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.9}
+.ipop .id{color:#cdbb95;margin:4px 0 6px;line-height:1.3;max-height:4.2em;overflow:hidden}
+.ipop .acts{display:flex;flex-direction:column;gap:5px;margin:0}.ipop .acts .btn{width:100%;margin:0}
+.ipop .acts .btn.disc{background:linear-gradient(#6a2a1e,#4a1a12);color:#ffd8cc}
 @property --ga{syntax:'<angle>';inherits:false;initial-value:0deg}
 @keyframes gspin{to{--ga:360deg}}
 @keyframes gbreathe{0%,100%{opacity:.6}50%{opacity:1}}
@@ -347,8 +357,8 @@ body.welcomeon #jbook,body.welcomeon #hud,body.welcomeon #bag,body.welcomeon #mm
 <div id="mm" class="orn sm" role="button" aria-label="Map" title="Map"><canvas id="mmc" width="460" height="244"></canvas><span class="cmp">N ↖</span></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="inkw" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter></svg>
 <div id="bar">
- <div id="pins" class="off"></div>
  <div class="row" id="qlootrow"></div>
+ <div id="pins" class="off"></div>
  <div class="row" id="quick"></div>
  <div class="row">
   <button class="btn" data-p="skills">Skills</button><button class="btn" data-p="book">Spells</button><button class="btn" data-p="map">Map</button><button class="btn" data-p="menu">Menu</button>
@@ -369,7 +379,7 @@ body.welcomeon #jbook,body.welcomeon #hud,body.welcomeon #bag,body.welcomeon #mm
 {
 'use strict';
 // GAME VERSION: bump on every push (see CLAUDE.md). Format MAJOR.MINOR.PATCH
-const GAME_VERSION='1.17.0';
+const GAME_VERSION='1.18.0';
 const LORE=window.VESLANDIA_LORE||null;
 // Runes (runes.js): signs, carvings and speech. Five modes (Menu → Runes):
 // both = Norse runes → English · norse = Norse runes only · engboth = English runes → English · eng = English runes only · off = English only
@@ -2868,7 +2878,9 @@ const floatTxt=(e,t,col)=>floaters.push({map:e.map,x:e.rx,y:e.ry,t,col,t0:now});
 // so their gain chance is scaled by the same number in gain(): mastery time stays ~9 hours at any pace (#57).
 let SWING_PACE=.75;try{const v=parseFloat(localStorage.getItem('veslandia_pace'));if(v>=.5&&v<=1)SWING_PACE=v}catch(e){}
 const MELEE_SK=new Set(['swords','mace','wrestling','tactics','parrying']);
-const SKILL_PACE={swords:.4,mace:.4,wrestling:.4,tactics:1,parrying:.8,magery:2,meditation:1.7,healing:1.75,resist:3,mining:.5,blacksmith:1.1,farming:1.6};
+// skill pace: skills that cost something to use (magic eats reagents, smithing eats ingots) rise fastest; archery eats
+// arrows, so it sits in the middle; melee costs nothing and swings on its own, so it is the slowest to train.
+const SKILL_PACE={swords:.2,mace:.2,wrestling:.2,archery:.4,tactics:.6,parrying:.5,magery:2,meditation:1.7,healing:1.75,resist:3,mining:.5,blacksmith:1.1,farming:1.6};
 function gain(sk,mult=1){if(!P)return;const v=P.sk[sk];if(v>=100)return;const tot=SK.reduce((s,k)=>s+P.sk[k],0);if(tot>=700)return;
  const ch=Math.min(.95,(.45*Math.pow(1-v/100,1.2)+.02)*mult*(SKILL_PACE[sk]??1)*(MELEE_SK.has(sk)?SWING_PACE:1));
  if(R()<ch){P.sk[sk]=Math.round((v+.1)*10)/10;sfx('skill');vxSkill(P);logSkill(sk);
@@ -3058,14 +3070,17 @@ function digTick(){const d=P.dig;if(!d)return;if(P.x!==d.x||P.y!==d.y||P.dead){P
  const k=!maps.length?'nothing':best<=3?'hot':best<=6?'warm':best<=14?'close':best<=28?'near':'far';
  if(k==='nothing'&&R()<.06){addItem(P.pack,mkItem('gold',rint(1,6)));log(LW('treasure.coin','You turn up an old coin, green with age.'),'loot');return}
  log(LW('treasure.'+k,{nothing:'Only dirt and stones.',hot:'The earth here is loose and freshly turned... it must be right here somewhere!',warm:'Nothing, but you are getting warm. It is very near.',close:'You are in the right area. Keep digging round about.',near:'Nothing here. The map\u2019s place is somewhere about, though.',far:'Nothing. This is nowhere near the place on the map.'}[k]),'sys')}
-function genLoot(tier){const L=[];const g=[[2,8],[10,40],[30,90],[300,600],[700,1100]][tier];L.push(mkItem('gold',rint(g[0],g[1])));
+// how generous loot is, by creature tier (0 rats and slimes ... 3 bosses, 4 the great bosses). Lowered in Dec 2026: gold
+// about 40% less, gear (weapons and armour) about half as often, fewer and weaker magic pieces, fewer gems.
+const LOOT={gold:[[1,5],[6,24],[18,55],[180,360],[420,660]],gear:[.02,.08,.16],bossGear:[0,0,0,2,3],magic:[0,.2,.35,.8,1],gems:[0,.04,.12,.6,1],bossGems:2};
+function genLoot(tier){const L=[];const g=LOOT.gold[tier];L.push(mkItem('gold',rint(g[0],g[1])));
  if(tier===0&&R()<.25)L.push(mkItem(pick(['bread','apple']),1));
- if(tier>=1&&R()<.6)L.push(mkItem(pick(REAGS)[0],rint(1,tier>=2?6:3)));
- if(tier>=2&&R()<.4)L.push(mkItem(pick(REAGS)[0],rint(2,6)));
- const nItems=tier===4?4:tier===3?3:(R()<[.03,.16,.32][tier]?1:0);
- for(let i=0;i<nItems;i++){const d=pick(EQPOOL),it=mkItem(d,1);const mc=[0,.3,.5,1,1][tier];
-  if(R()<mc){const mt=tier===4?rint(3,5):tier===3?rint(2,5):rint(1,tier+1);it.m={tier:Math.min(5,mt)};if(ID[d].t==='weapon'&&R()<.5)it.m.hit=rint(1,mt)*5}L.push(it)}
- if(R()<[0,.06,.2,1,1][tier])for(let k=0;k<(tier>=3?3:1);k++)L.push(mkItem(pick(['ruby','sapphire','emerald','amber','diamond']),rint(1,tier)));
+ if(tier>=1&&R()<.5)L.push(mkItem(pick(REAGS)[0],rint(1,tier>=2?4:2)));
+ if(tier>=2&&R()<.3)L.push(mkItem(pick(REAGS)[0],rint(1,4)));
+ const nItems=tier>=3?LOOT.bossGear[tier]:(R()<LOOT.gear[tier]?1:0);
+ for(let i=0;i<nItems;i++){const d=pick(EQPOOL),it=mkItem(d,1);const mc=LOOT.magic[tier];
+  if(R()<mc){const mt=tier===4?rint(3,5):tier===3?rint(2,4):rint(1,tier);it.m={tier:Math.min(5,mt)};if(ID[d].t==='weapon'&&R()<.5)it.m.hit=rint(1,mt)*5}L.push(it)}
+ if(R()<LOOT.gems[tier])for(let k=0;k<(tier>=3?LOOT.bossGems:1);k++)L.push(mkItem(pick(['ruby','sapphire','emerald','amber','diamond']),rint(1,tier)));
  if(tier===4&&R()<.6)L.push(mkItem('katana',1,{m:{tier:5,hit:25},un:LW('uniques.frostbite.name','Legendary Katana'),ex:1}));
  if(R()<[0,.1,.2,.7,.8][tier])L.push(mkItem(pick(['hpot','mpot']),rint(1,2)));
  if(tier>=2&&R()<(tier>=3?.6:.07)){const s=pick(SP.filter(x=>x.c>1));L.push(mkItem('scroll_'+s.id))}
@@ -3376,8 +3391,8 @@ function devTap(e,tile){if(!DEV.on)return false;
 function devVersionTap(){if(now-DEV.tapT>1500)DEV.taps=0;DEV.tapT=now;DEV.taps++;if(DEV.on){if(DEV.taps===1)toast('Developer mode is already on.',1200);return}
  if(DEV.taps>=3&&DEV.taps<7)toast(`${7-DEV.taps} more…`,600);if(DEV.taps>=7){DEV.taps=0;devSet(true);refresh()}}
 function refresh(){updHUD();sfSync();if(!openP)return;const T=$('#ptitle');let h='';
- if(openP==='pack'){T.textContent='Backpack';const g=count(P.pack,'gold');h+=`<div class="muted">Gold in pack: <b>${g}</b> · Bank: <b>${count(P.bank,'gold')}</b> · ${P.pack.length} items</div><div class="grid" style="margin-top:8px">${P.pack.map((it,i)=>slotHTML(it,'pack',i)).join('')||'<div class="muted">Empty</div>'}</div>`;
-  if(selItem&&selItem.src==='pack'){const it=selItem.it,d=ID[it.d];h+=`<div class="detail"><b style="color:${rarity(it)?shade(RCOL[rarity(it)],-.35):'inherit'}">${esc(iname(it))}</b>${rarity(it)?` <span class="muted">${RNAME[rarity(it)]}</span>`:''}<div class="muted">${esc(itemDesc(it))}</div><div class="acts">${d.slot?'<button class="btn sm" data-a="equip">Equip</button>':''}${(['potion','bandage','food','scroll','tool','seed','soil'].includes(d.t)||it.d==='ore')?'<button class="btn sm" data-a="use">'+({seed:'Plant',soil:'Spread',food:'Eat'}[d.t]||'Use')+'</button>':''}${d.t==='food'||d.t==='feed'?'<button class="btn sm" data-a="feedit">Feed</button>':''}${nearBanker()?'<button class="btn sm" data-a="dep">Deposit</button>':''}<button class="btn sm" data-a="drop">Discard</button></div></div>`}}
+ if(openP==='pack'){T.textContent='Backpack';const g=count(P.pack,'gold');h+=`<div class="muted">Gold in pack: <b>${g}</b> · Bank: <b>${count(P.bank,'gold')}</b> · ${P.pack.length} items</div><div id="bagwrap" style="margin-top:8px"><div class="grid">${P.pack.map((it,i)=>slotHTML(it,'pack',i)).join('')||'<div class="muted">Empty</div>'}</div>`;
+  if(selItem&&selItem.src==='pack'&&P.pack.includes(selItem.it)){const it=selItem.it,d=ID[it.d];h+=`<div id="ipop" class="ipop r" role="menu"><b style="color:${rarity(it)?RCOL[rarity(it)]:'#f1e6cc'}">${esc(iname(it))}</b>${rarity(it)?`<span class="ir" style="color:${RCOL[rarity(it)]}">${RNAME[rarity(it)]}</span>`:''}<div class="id">${esc(itemDesc(it))}</div><div class="acts">${d.slot?'<button class="btn sm" data-a="equip">Equip</button>':''}${(['potion','bandage','food','scroll','tool','seed','soil','tmap','cosmetic'].includes(d.t)||it.d==='ore')?'<button class="btn sm" data-a="use">'+({seed:'Plant',soil:'Spread',food:'Eat',tmap:'Read',cosmetic:'Wear'}[d.t]||'Use')+'</button>':''}${d.t==='food'||d.t==='feed'?'<button class="btn sm" data-a="feedit">Feed</button>':''}${nearBanker()?'<button class="btn sm" data-a="dep">Deposit</button>':''}<button class="btn sm disc" data-a="drop">Discard</button></div></div>`}h+='</div>'}
  else if(openP==='doll'){T.textContent=P.name;h+=`<canvas id="doll" width="320" height="380" style="width:160px;height:190px;display:block;margin:0 auto;border-radius:10px;background:radial-gradient(ellipse at 50% 80%,#c9b483,#e9dab3)"></canvas>
   <div class="stats" style="margin-top:8px"><div>Strength<b>${P.str}</b></div><div>Hit points<b>${P.hp}/${maxHP()}</b></div><div>Dexterity<b>${P.dex}</b></div><div>Mana<b>${P.mana}/${maxMana()}</b></div><div>Intelligence<b>${P.int}</b></div><div>Armor<b>${armor()}</b></div><div>Damage<b>${(()=>{const w=weap();return Math.round(w.dmg[0]+w.bd)+'–'+Math.round(w.dmg[1]*(1+P.sk.tactics/200+P.str/300)+w.bd)})()}</b></div><div>Gold<b>${totalGold()}</b></div></div>
   <h3>Equipped (tap to remove)</h3>${['head','chest','shirt','robe','cloak','gloves','legs','pants','feet','hand','shield'].filter(s=>P.eq[s]).map(s=>`<div class="row2" data-a="uneq" data-s="${s}" style="cursor:pointer"><img alt="" src="${icon(P.eq[s])}"><div class="grow">${esc(iname(P.eq[s]))}</div><span class="muted">${s}</span></div>`).join('')}
@@ -3418,6 +3433,7 @@ function refresh(){updHUD();sfSync();if(!openP)return;const T=$('#ptitle');let h
  if(h!==pbody._h||openP!==pbody._p){const keep=openP===pbody._p,y=pbody.scrollTop;pbody.innerHTML=h;pbody._h=h;pbody.scrollTop=keep?y:0;pbody._p=openP}
  if(openP==='doll'){const c=$('#doll'),g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,320,380);drawHero(g,160,350,6,P.look,wearEq(P),{d8:1})}
  if(openP==='map')drawMapPanel();
+ if(openP==='pack')placeIpop();
  if(openP==='tmap')drawTmap();
  if(openP==='journal'&&JR.tab==='feed'){const f=$('#jfeed');if(f)f.scrollTop=f.scrollHeight}}
 /* ---------- press-and-hold to inspect an item (bank, pack, corpse, shop) ---------- */
@@ -3475,12 +3491,12 @@ pbody.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const
 pbody.addEventListener('pointerout',e=>{if(e.pointerType!=='mouse')return;const el=e.target.closest('.slot[data-src]');if(el&&!el.contains(e.relatedTarget)){clearTimeout(ICARD.hov);icardHide()}});
 pbody.addEventListener('scroll',icardHide,{passive:true});
 pbody.addEventListener('input',e=>{if(devInput(e))return;if(e.target.id==='jname'){JR.name=e.target.value;$('#jny').textContent=RUNES.translit(JR.name,'younger');$('#jne').textContent=RUNES.translit(JR.name,'elder');return}if(e.target.id==='jx'){JOY.x=+e.target.value;joyApply()}if(e.target.id==='jy'){JOY.y=+e.target.value;joyApply()}if(e.target.id==='js'){JOY.size=+e.target.value;joyApply()}if(e.target.id==='vsfx'){AUD.sfx=+e.target.value;audVol();saveAud();sfx('swing')}if(e.target.id==='vamb'){AUD.amb=+e.target.value;audVol();saveAud()}if(e.target.id==='vmus'){AUD.mus=+e.target.value;audVol();saveAud()}});
-pbody.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a;if(a==='dvver'){devVersionTap();return}if(a==='dvopen'){openPanel('dev');return}if(a.startsWith('dv')&&devAct(a,el))return;if(boardAct(a,el)){refresh();updHUD();return}
+pbody.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el){if(openP==='pack'&&selItem&&!e.target.closest('.ipop')){selItem=null;refresh()}return}const a=el.dataset.a;if(a==='dvver'){devVersionTap();return}if(a==='dvopen'){openPanel('dev');return}if(a.startsWith('dv')&&devAct(a,el))return;if(boardAct(a,el)){refresh();updHUD();return}
  if(a==='sel'){const src=el.dataset.src,i=+el.dataset.i;const list=src==='pack'?P.pack:src==='bank'?P.bank:src==='home'?P.home:panel.corpse.items;const it=list[i];if(!it)return;
   if(openP==='chest'){if(src==='home'){P.home.splice(i,1);addItem(P.pack,it)}else{P.pack.splice(i,1);addItem(P.home,it)}dirty=true}
   else if(openP==='bank'){if(src==='bank'){P.bank.splice(i,1);addItem(P.pack,it)}else{P.pack.splice(i,1);addItem(P.bank,it)}dirty=true}
   else if(openP==='corpse'){list.splice(i,1);addItem(P.pack,it);sfx(it.d==='gold'?'coin':'loot');if(it.d==='gold')vxGold(P);log('You take '+iname(it)+'.','',rcol(it));dirty=true}
-  else selItem={it,src}}
+  else selItem=selItem&&selItem.it===it?null:{it,src}}
  else if(a==='equip'){equip(selItem.it);selItem=null;dirty=true}
  else if(a==='use'){const it=selItem.it;selItem=null;useItem(it);return}
  else if(a==='feedit'){const it=selItem.it;selItem=null;feedTarget(it.d);refresh();return}
@@ -3562,7 +3578,26 @@ function updPot(){const b=$('#qpot');if(!b)return;const on=potT>now&&potT>potS;l
    <rect ${r} fill="none" class="pt"/><rect ${r} fill="none" class="pd" mask="url(#pcdm)"/></svg>`);s=b.querySelector('svg.pcd');b.classList.add('cd')}
  const p=clamp((now-potS)/(potT-potS),0,1)*100;s.querySelector('.pm').setAttribute('stroke-dasharray',`${p.toFixed(2)} ${(100-p+.001).toFixed(2)}`)}
 /* Take everything from one corpse (used by the corpse window's Take all and the action-bar Take all) */
-function lootAll(c){if(!c||!c.items.length)return;log('You loot:','sys');for(const it of [...c.items].sort((a,b)=>rarity(b)-rarity(a))){log('  '+iname(it)+(rarity(it)>=2?'  ('+RNAME[rarity(it)]+')':''),'',rcol(it));addItem(P.pack,it)}sfx('coin');vxGold(P);c.items=[];dirty=true;lootCheck()}
+// Take All: empties every body within reach (2 steps), not just the nearest, and reports it once, added up:
+// three bodies with 50, 40 and 10 gold read "100 gold coins". Like plain things (gold, reagents, gems, arrows) are
+// totalled; magic, exceptional, unique or dyed pieces are listed one by one. Best things first.
+function lootAll(c){if(!P)return;const reach=ents.filter(o=>o.kind==='corpse'&&o.map===P.map&&o.items.length&&cheb(P,o)<=2);
+ const list=c&&c.items&&c.items.length?[c,...reach.filter(o=>o!==c)]:reach;if(!list.length)return;
+ const got=[];for(const b of list){for(const it of b.items){got.push({...it});addItem(P.pack,it)}b.items=[]}
+ const sum=new Map(),solo=[];for(const it of got){if(ID[it.d].stack&&!it.m&&!it.ex&&!it.un&&!it.h){if(sum.has(it.d))sum.get(it.d).n+=it.n;else sum.set(it.d,{...it})}else solo.push(it)}
+ const all=[...sum.values(),...solo].sort((a,b)=>rarity(b)-rarity(a)||(b.d==='gold')-(a.d==='gold'));
+ log(list.length>1?`You loot ${list.length} bodies:`:'You loot:','sys');
+ for(const it of all)log('  '+iname(it)+(rarity(it)>=2?'  ('+RNAME[rarity(it)]+')':''),'',rcol(it));
+ sfx('coin');vxGold(P);dirty=true;lootCheck()}
+/* Bag item menu: tapping an item opens its actions right beside it (it scrolls with the item).
+   Right of the slot if there's room, else left, else just below. Tap the item again, or empty space, to close. */
+let ipopFor=null;
+function placeIpop(){const pop=$('#ipop');if(!pop){ipopFor=null;return}const w=$('#bagwrap'),s=w&&w.querySelector('.slot.sel');if(!s)return;
+ const W=pop.offsetWidth,H=pop.offsetHeight,ww=w.clientWidth,sx=s.offsetLeft,sy=s.offsetTop,sw=s.offsetWidth,sh=s.offsetHeight;
+ let x=sx+sw+6,y=sy,side='r';if(x+W>ww){x=sx-W-6;side='l'}if(x<0){x=Math.max(0,Math.min(ww-W,sx+sw/2-W/2));y=sy+sh+6;side='b'}
+ pop.style.left=x+'px';pop.style.top=y+'px';pop.className='ipop '+side;
+ const arrowY=side==='b'?0:Math.max(10,Math.min(H-10,sh/2));pop.style.setProperty('--ay',arrowY+'px');pop.style.setProperty('--ax',(sx+sw/2-x)+'px');
+ if(ipopFor!==selItem.it){ipopFor=selItem.it;pop.scrollIntoView({block:'nearest'})}} // only when a new item is picked, so fights don't move the bag
 function buildQuick(){const q=$('#quick');$('#qlootrow').innerHTML=lootNear?'<button class="btn gold" id="qloot">Loot</button><button class="btn gold" id="qtake">Take all</button>':'';q.innerHTML=`<button class="btn atk" id="qatk">${P&&P.atk?'Next target':'Attack'}</button>${P&&P.atk?'<button class="btn" id="qstop">Stop</button>':''}<button class="btn" id="qband">Bandage</button><button class="btn" id="qpot">Heal Potion</button>`;
  const pn=$('#pins');pinCaster=!!P&&(hasBook()||P.spells.length>0);pn.classList.toggle('off',!pinCaster);pn.innerHTML=P?[0,1,2,3].map(i=>{const s=P.pins[i];return s?`<button class="pin" data-q="${s}" title="${i+1}. ${SPM[s].n}" aria-label="Cast ${SPM[s].n} (${i+1})">${spIcon(s)}<span class="n">${i+1}</span></button>`:`<button class="pin empty" data-empty="1" title="Empty slot — pin a spell from your spellbook" aria-label="Empty spell slot ${i+1}"><span class="es"></span><span class="n">${i+1}</span></button>`}).join(''):'';
  pn.querySelectorAll('[data-empty]').forEach(b=>b.onclick=()=>openPanel('book'));
